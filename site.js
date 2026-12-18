@@ -1,21 +1,8 @@
 (()=>{
 const CFG={correo:"tucorreo@ejemplo.com",github:"https://github.com/AuroraNegocio/Mi-Aula-Academica"}; // EDITA ESTOS DOS DATOS
 const $=(q,r=document)=>r.querySelector(q);
-const sp='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+[...document.querySelectorAll('symbol')].map(x=>x.outerHTML).join('')+'</defs></svg>';
-const hd=$('#hd');if(hd)hd.outerHTML=`<header><div class="w"><a class="logo" href="index.html"><b><svg class="i" viewBox="0 0 24 24"><path d="M12 6c-2.5-1.5-5.5-1.5-8-.5v13c2.5-1 5.5-1 8 .5 2.5-1.5 5.5-1.5 8-.5v-13c-2.5-1-5.5-1-8 .5zM12 6v13"/></svg></b>Mi Aula Académica</a>
-<button class="mb" aria-expanded="false" id="mb">Menú</button>
-<nav aria-label="Principal"><div class="dd"><a href="index.html#funciones">Aplicación</a><div><a href="index.html#demo">Demostración</a><a href="index.html#funciones">Funciones</a><a href="index.html#empezar">Cómo empezar</a></div></div>
-<div class="dd"><a href="documentacion.html">Documentación</a><div><a href="documentacion.html#guias">Manual de uso</a><a href="documentacion.html#documentos">Documentos</a></div></div>
-<div class="dd"><a href="recursos.html">Recursos</a><div><a href="recursos.html#noticias">Noticias</a><a href="recursos.html#descargas">Descargas</a><a href="recursos.html#videos">Videos</a></div></div>
-<a href="soporte.html">Soporte</a><a class="mo" href="recursos.html#descargas">Descargar</a></nav><a class="btn s" href="recursos.html#descargas">Descargar</a></div></header>`;
-const ft=$('#ft');if(ft)ft.outerHTML=`<footer><div class="fc"><div><h4>Mi Aula Académica</h4><p>Tu cuaderno de estudio. Funciona sin internet y sin cuenta.</p></div>
-<div><h4>Aplicación</h4><a href="index.html#funciones">Funciones</a><a href="index.html#demo">Demostración</a><a href="index.html#empezar">Cómo empezar</a></div>
-<div><h4>Recursos</h4><a href="documentacion.html">Documentación</a><a href="recursos.html#noticias">Noticias</a><a href="recursos.html#descargas">Descargas</a></div>
-<div><h4>Ayuda</h4><a href="soporte.html">Soporte</a><a href="privacidad.html">Privacidad</a><a href="${CFG.github}">GitHub</a></div></div>
-<div class="w sub"><p>Mi Aula Académica es una herramienta independiente de estudio. No es un producto oficial de ninguna universidad ni está afiliada a ellas.</p><p>© 2026 Mi Aula Académica</p></div></footer>`;
+const _sp='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+[...document.querySelectorAll('symbol')].map(x=>x.outerHTML).join('')+'</defs></svg>';
 const mb=$('#mb');if(mb)mb.onclick=()=>{const o=$('nav').classList.toggle('open');mb.setAttribute('aria-expanded',o)};
-document.body.insertAdjacentHTML('afterbegin','<a class="skip" href="#main">Saltar al contenido</a>');const mn=$('main');if(mn)mn.id='main';
-if(!$('link[rel=icon]'))document.head.insertAdjacentHTML('beforeend','<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 64 64\'%3E%3Crect width=\'64\' height=\'64\' rx=\'16\' fill=\'%233f43d9\'/%3E%3Cpath d=\'M32 20c-5-3-11-3-16-1v26c5-2 11-2 16 1 5-3 11-3 16-1V19c-5-2-11-2-16 1z\' fill=\'none\' stroke=\'%23fff\' stroke-width=\'4\' stroke-linejoin=\'round\'/%3E%3C/svg%3E"><meta name="theme-color" content="#3f43d9">');
 const pg=location.pathname.split('/').pop()||'index.html';document.querySelectorAll('nav>a,.dd>a').forEach(a=>{if(a.getAttribute('href').split('#')[0]===pg)a.setAttribute('aria-current','page')});
 const e=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fd=d=>{try{return new Date(d+'T00:00').toLocaleDateString('es-VE',{day:'numeric',month:'long',year:'numeric'})}catch{return d}};

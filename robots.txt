@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://auroranegocio.github.io/Mi-Aula-Academica/sitemap.xml

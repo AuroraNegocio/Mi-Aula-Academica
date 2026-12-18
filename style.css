@@ -172,3 +172,7 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .sr figcaption{margin-top:14px}.sr figcaption b{display:block;font-size:1.02rem}.sr figcaption span{display:block;color:var(--mut);font-size:.92rem;margin-top:2px}
 .shots{padding-bottom:40px}.sr{scrollbar-width:thin}
 @media(max-width:900px){.vs .w{grid-template-columns:1fr;gap:32px}.vf{justify-self:center}}
+
+.mf{float:right;margin:0 0 20px 32px;width:230px}.mf img{width:100%;height:auto;display:block;border-radius:28px;border:7px solid #0f1030;box-shadow:0 30px 50px -30px rgba(40,44,160,.5)}.mf figcaption{font-size:.85rem;color:var(--mut);text-align:center;margin-top:10px}
+.prose h2{clear:none;scroll-margin-top:80px}.prose{max-width:820px}.nt{clear:both;margin-top:40px;font-size:.9rem;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:700px){.mf{float:none;margin:0 auto 24px}}

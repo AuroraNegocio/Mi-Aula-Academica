@@ -1,1 +1,10 @@
-[]
+[
+ {
+  "titulo": "Guía rápida de Mi Aula Académica",
+  "descripcion": "Lo esencial en dos hojas: primeros pasos, las cinco pestañas, respaldo y preguntas rápidas.",
+  "categoria": "Guías",
+  "tipo": "PDF",
+  "fecha": "2026-12-18",
+  "archivo": "guia-rapida.pdf"
+ }
+]

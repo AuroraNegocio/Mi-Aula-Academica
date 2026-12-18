@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi Aula Académica: tu cuaderno de estudio en el teléfono</title>
+<meta name="description" content="Organiza clases, notas, tareas y repasos en un solo lugar. Funciona sin internet y sin cuenta: todo se guarda en tu teléfono. Para universitarios y adultos en cursos independientes de Venezuela.">
+<meta property="og:title" content="Mi Aula Académica">
+<meta property="og:description" content="Tu cuaderno de estudio. Funciona sin internet y sin cuenta.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#3f43d9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233f43d9'/%3E%3Cpath d='M32 20c-5-3-11-3-16-1v26c5-2 11-2 16 1 5-3 11-3 16-1V19c-5-2-11-2-16 1z' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-2.5-1.5-5.5-1.5-8-.5v13c2.5-1 5.5-1 8 .5 2.5-1.5 5.5-1.5 8-.5v-13c-2.5-1-5.5-1-8 .5zM12 6v13"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></symbol>
+<symbol id="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-3-5.5 3 1-6.2L3 9.6l6.2-.9z"/></symbol>
+<symbol id="spk" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/></symbol>
+<symbol id="cards" viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></symbol>
+<symbol id="cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></symbol>
+<symbol id="off" viewBox="0 0 24 24"><path d="M2 2l20 20M8.5 16a5 5 0 0 1 7 0M5 12.5a10 10 0 0 1 3-2M12 20h.01"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="es" viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2M6 5c0 4 2.5 7 6 8M11 5c0 3-2.5 6-6 8M13 21l4-10 4 10M14.5 18h5"/></symbol>
+</defs></svg>
+
+<div id="hd"></div>
+
+<main>
+<div class="hero"><div class="w">
+<div>
+<h1>Tu aula completa cabe en el teléfono</h1>
+<p class="lead">Mi Aula Académica junta tus clases, notas, tareas y repasos en un solo lugar. Funciona sin internet y sin cuenta: todo se guarda en tu teléfono.</p>
+<div class="cta"><a class="btn" href="#descargar">Descargar para Android</a><a class="btn o" href="#funciones">Ver qué hace</a></div>
+<div class="sw"><p>¿Estudias de otra forma? Cambia la maqueta y mira cómo se adapta:</p>
+<div class="tabs" role="group" aria-label="Perfil de estudio">
+<button aria-pressed="true" data-p="sem">Universidad por semestres</button>
+<button aria-pressed="false" data-p="mod">Curso por módulos</button>
+<button aria-pressed="false" data-p="tri">Universidad por trimestres</button></div></div>
+</div>
+<div class="stage">
+<div class="phone" role="img" aria-label="Pantalla Hoy de la app con datos de ejemplo"><div class="scr">
+<div class="top"><div><small>¡Buenas noches, Ana!</small><strong>Mi Aula Académica</strong></div><span class="av">A</span></div>
+<div class="st"><div><small>PROMEDIO</small><b>—</b></div><div><small>APROBADAS</small><b id="ap">0 UC</b></div><div><small id="pl">SEMESTRE</small><b id="pv">2 de 8</b></div></div>
+<div class="hc"><div class="r"><span id="cl">Avance del semestre</span><em id="bd">Semestre 2 de 8</em></div>
+<strong><span id="pc">39</span>%<span> de las clases</span></strong><div class="bar"><i id="pb" style="width:39%"></i></div>
+<div class="r"><span>Notas puestas <b>0 de 22</b></span><span>Tu meta <b id="mt">16</b></span></div></div>
+<div class="two"><div><small>Tareas para hoy</small>0</div><div><small>Próxima evaluación</small>24 días</div></div>
+<div class="sg"><span style="--c:#e0defa">Preguntar IA</span><span style="--c:#dcebfb">Tareas</span><span style="--c:#d5f1e9">Notas</span><span style="--c:#fbe4e4" id="mm">Materias</span></div>
+<div class="tb"><b>Hoy</b><span>Agenda</span><span>Materias</span><span>Estudiar</span><span>Repasar</span></div>
+</div></div>
+<p class="note" id="nt">Datos de ejemplo. Escala de 0 a 20.</p>
+</div>
+</div></div>
+
+<div class="strip"><div class="w"><ul>
+<li><svg class="i"><use href="#off"/></svg>Funciona sin internet</li>
+<li><svg class="i"><use href="#lock"/></svg>Sin cuenta ni contraseña</li>
+<li><svg class="i"><use href="#cloud"/></svg>Respaldo cuando quieras</li>
+<li><svg class="i"><use href="#es"/></svg>Todo en español</li>
+</ul></div></div>
+
+<section style="padding:72px 0 0"><div class="w"><div class="hd"><h2>Todo en un solo portal</h2><p>La app, su documentación, las novedades y el soporte, en el mismo lugar.</p></div><div class="qa">
+<a href="recursos.html#descargas"><svg class="i"><use href="#cloud"/></svg><h3>Descargas</h3><p>La última versión de la app y las anteriores.</p></a>
+<a href="documentacion.html"><svg class="i"><use href="#doc"/></svg><h3>Documentación</h3><p>Manual de uso y documentos para descargar.</p></a>
+<a href="recursos.html#noticias"><svg class="i"><use href="#spk"/></svg><h3>Noticias</h3><p>Novedades y cambios de cada versión.</p></a>
+<a href="soporte.html"><svg class="i"><use href="#chk"/></svg><h3>Soporte</h3><p>Escríbenos o reporta un problema.</p></a></div></div></section>
+<section class="demo" id="demo"><div class="w">
+<div><div class="hd" style="margin:0"><h2>Recorre la app sin instalarla</h2><p>Toca una pestaña o deja que la demostración avance sola. Son datos de ejemplo.</p></div>
+<div class="dt" role="tablist" id="dt"></div></div>
+<div class="phone" aria-live="polite"><div class="scr"><div id="ds"></div><div class="tb" id="dtb"></div></div></div>
+</div></section>
+<section id="funciones"><div class="w">
+<div class="hd"><h2>Todo lo que haces como estudiante, en orden</h2><p>Cinco pestañas fijas abajo, siempre en el mismo sitio: Hoy, Agenda, Materias, Estudiar y Repasar.</p></div>
+<div class="bento">
+<article class="c a dk"><svg class="i"><use href="#chk"/></svg><h3>Hoy: lo que importa ahora</h3><p>Abres la app y ves tu avance del período, las tareas del día, cuántos días faltan para tu próxima evaluación y los primeros pasos para dejar todo configurado. Desde ahí llegas en un toque a Preguntar IA, Tareas, Notas y Materias.</p></article>
+<article class="c b"><svg class="i"><use href="#cal"/></svg><h3>Agenda</h3><p>Semana, mes y tareas. Separa lo que falta por anotar, lo próximo y lo que no tiene fecha. Pasa tus fechas a tu calendario.</p></article>
+<article class="c a"><svg class="i"><use href="#star"/></svg><h3>Notas y metas</h3><ul><li>Escala editable y mínimo aprobatorio propio por materia</li><li>Cuánto necesitas sacar para aprobar</li><li>Modo aprobado o no aprobado</li><li>Promedio y simulador de honores</li></ul></article>
+<article class="c b"><svg class="i"><use href="#book"/></svg><h3>Materias y carrera</h3><p>Cada materia con su cuaderno, su portafolio y su horario. Carga tu pensum desde Excel, texto o a mano.</p></article>
+<article class="c e"><svg class="i"><use href="#spk"/></svg><h3>Estudiar con IA</h3><p>Chat para preguntar sobre tu material, examen oral y un narrador. La IA propone y tú confirmas; lo guardado se puede deshacer.</p></article>
+<article class="c e"><svg class="i"><use href="#cards"/></svg><h3>Repasar</h3><p>Repaso del día, tests y banco de preguntas por materia, con tu progreso a la vista.</p></article>
+<article class="c e"><svg class="i"><use href="#star"/></svg><h3>Logros y prácticas</h3><p>Celebra tus avances. Si tu carrera lo pide, como Educación Física, registra horas de prácticas y crea el informe.</p></article>
+<article class="c a"><svg class="i"><use href="#doc"/></svg><h3>Documentos que sí puedes entregar</h3><p>Exporta a Word y PDF, convierte archivos a PDF y genera constancias y boletines con tu institución. Redacta tus trabajos con la norma que uses, como APA 7. Y si algo se borra por error, está en la papelera.</p></article>
+<article class="c b"><svg class="i"><use href="#cloud"/></svg><h3>Respaldo y tus datos</h3><p>Guarda un respaldo, exporta, importa y revisa tus datos cuando quieras.</p></article>
+<article class="c d"><svg class="i"><use href="#spk"/></svg><h3>Búsqueda y atajos</h3><p>Una búsqueda para llegar a cualquier pantalla y ocho atajos en Hoy que cambian según tu perfil.</p></article>
+<article class="c d"><svg class="i"><use href="#chk"/></svg><h3>Tu estilo, claro u oscuro</h3><p>Cambia la apariencia y los textos: lo que para otros es «semestre», para ti puede ser «módulo».</p></article>
+</div></div></section>
+
+<section class="princ" id="tu-mando"><div class="w">
+<h2>Herramientas a tu favor, tú al mando</h2>
+<dl>
+<div><dt>La app prepara, tú decides</dt><dd>Cuando la app lee tu horario o tu pensum, te muestra lo que entendió y tú confirmas antes de guardar. Nunca inventa materias.</dd></div>
+<div><dt>La IA redacta borradores, no trabajos</dt><dd>Los borradores aparecen marcados en el Editor. Tú los editas y los firmas.</dd></div>
+<div><dt>Lo local no necesita señal</dt><dd>Notas, agenda y repasos funcionan sin conexión. Lo que sí usa internet, como la IA, te avisa.</dd></div>
+<div><dt>La app se adapta a ti</dt><dd>Lo que respondes al registrarte cambia lo que ves: semestres, módulos o trimestres; tu escala de notas; tus atajos.</dd></div>
+</dl></div></section>
+
+<section style="padding-top:0"><div class="w">
+<div class="hd"><h2>Una app, tres formas de estudiar</h2><p>Al registrarte eliges la tuya y la app ajusta período, escala y atajos.</p></div>
+<div class="pf">
+<div class="c"><h3>Universidad por semestres</h3><p>Semestre actual, unidades de crédito, notas de 0 a 20 y tu carrera completa en un solo lugar.</p></div>
+<div class="c"><h3>Universidad por trimestres</h3><p>El mismo orden, con trimestres y una escala de 1 a 10.</p></div>
+<div class="c"><h3>Curso independiente</h3><p>Módulos, escala de 0 a 100 y atajos pensados para quien estudia sin carrera.</p></div>
+</div></div></section>
+<section id="empezar"><div class="w">
+<div class="hd"><h2>Lista en unos minutos</h2></div>
+<ol class="steps">
+<li><h3>Instala la app</h3><p>Descarga el APK desde esta página y ábrelo en tu Android.</p></li>
+<li><h3>Cuéntale cómo estudias</h3><p>Ocho pantallas cortas: quién eres, tu institución, tu escala de notas y tus clases. Puedes elegir «Completar después».</p></li>
+<li><h3>Empieza a estudiar</h3><p>Anota tu primera nota, guarda tu primer respaldo o toca «Probar con ejemplos» para recorrer la app con datos ficticios.</p></li>
+</ol></div></section>
+
+<section id="preguntas" style="padding-top:0"><div class="w faq">
+<div class="hd"><h2>Preguntas frecuentes</h2></div>
+<details><summary>¿Necesito crear una cuenta?</summary><p>No. Abres la app y empiezas; tus datos se guardan en tu teléfono.</p></details>
+<details><summary>¿Funciona sin internet?</summary><p>Sí. Todo lo que es local sigue funcionando. Las funciones que necesitan internet, como la IA, te avisan.</p></details>
+<details><summary>¿Y si cambio de teléfono?</summary><p>Haz un respaldo desde Ajustes y restáuralo en el equipo nuevo con «Tengo un respaldo».</p></details>
+<details><summary>¿La IA es obligatoria?</summary><p>No. Es opcional y necesita internet. Todo lo demás funciona sin ella.</p></details>
+<details><summary>¿Puedo probarla sin cargar mis datos?</summary><p>Sí. Toca «Probar con ejemplos» y, cuando termines, usa «Borrar los ejemplos» en Hoy.</p></details>
+<details><summary>¿Sirve si no estudio en la universidad?</summary><p>Sí. También está pensada para adultos en cursos independientes, con módulos en lugar de semestres y una escala que tú defines.</p></details>
+<details><summary>¿Es una app oficial de alguna universidad?</summary><p>No. Es una herramienta independiente de estudio.</p></details>
+<details><summary>¿Hay versión para iPhone?</summary><p>Por ahora solo Android, con instalación desde esta página. La tienda de aplicaciones viene después.</p></details>
+</div></section>
+
+<section style="padding-top:0"><div class="w"><div class="hd"><h2>Lo que viene</h2></div><div class="nx">
+<div class="c"><h3>Tienda de aplicaciones</h3><p>Además del APK, la app llegará a Play Store.</p></div>
+<div class="c"><h3>Membresías</h3><p>Planes trimestral, semestral y anual. Los detalles se anunciarán aquí.</p></div></div></div></section>
+<section id="descargar" style="padding-top:0"><div class="w"><div class="dl">
+<h2>Empieza hoy con tu primer respaldo</h2>
+<p>Instala Mi Aula Académica en tu Android y ten tus clases, notas y repasos en un solo lugar.</p>
+<!-- EDITA ESTE ENLACE: pon aquí la dirección de tu APK (por ejemplo, la de GitHub Releases). -->
+<a class="btn" href="https://github.com/TU_USUARIO/TU_REPOSITORIO/releases/latest">Descargar el APK</a>
+<small>Si Android lo pide, permite la instalación desde este navegador.</small>
+</div></div></section>
+</main>
+
+<div id="ft"></div>
+
+<script>
+const P={
+sem:{pl:"SEMESTRE",pv:"2 de 8",cl:"Avance del semestre",bd:"Semestre 2 de 8",pc:39,mt:16,mm:"Materias",nt:"Datos de ejemplo. Escala de 0 a 20."},
+mod:{pl:"MÓDULO",pv:"3 de 6",cl:"Avance del curso",bd:"Módulo 3 de 6",pc:50,mt:80,mm:"Módulos",nt:"Datos de ejemplo. Escala de 0 a 100, sin carrera."},
+tri:{pl:"TRIMESTRE",pv:"2 de 4",cl:"Avance del trimestre",bd:"Trimestre 2 de 4",pc:33,mt:7,mm:"Materias",nt:"Datos de ejemplo. Escala de 1 a 10."}};
+const $=id=>document.getElementById(id);
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{
+document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+const d=P[b.dataset.p];
+for(const k of["pl","pv","cl","bd","mt","mm","nt"])$(k).textContent=d[k];
+$("pc").textContent=d.pc;$("pb").style.width=d.pc+"%";}));
+const D={Hoy:["Tu día de un vistazo","Avance, tareas y primeros pasos.",'<div class="top"><div><small>¡Buenas noches, Ana!</small><strong>Hoy</strong></div><span class="av">A</span></div><div class="row"><span>Nota<small>5 evaluaciones sin nota</small></span><span class="chip">Pendiente</span></div><div class="row"><span>Repaso<small>Repaso del día: 52 preguntas</small></span><span class="chip">10 min</span></div><div class="hc"><div class="r"><span>Primeros pasos</span><em>2 de 5</em></div><strong style="font-size:1.1rem">Así queda lista tu app</strong><div class="bar"><i style="width:40%"></i></div></div>'],
+Agenda:["Fechas que no se te pasan","Semana, mes y tareas por fecha.",'<div class="top"><strong>Agenda</strong><span class="av">A</span></div><div class="row"><span>Trabajo escrito<small>9 ene · vale 15 %</small></span><span class="chip">24 días</span></div><div class="row"><span>Mapa conceptual<small>16 ene · vale 10 %</small></span><span class="chip">31 días</span></div><div class="row"><span>Análisis grupal<small>30 ene · vale 15 %</small></span><span class="chip">45 días</span></div>'],
+Materias:["Cada materia en su lugar","Notas, carrera y portafolio.",'<div class="top"><strong>Materias</strong><span class="av">A</span></div><div class="row"><span>Biología I<small>Próxima: sáb 16</small></span><span class="chip">Notas</span></div><div class="row"><span>Redacción<small>Próxima: sáb 16</small></span><span class="chip">Notas</span></div><div class="row"><span>Estadística<small>Próxima: dom 17</small></span><span class="chip">Notas</span></div>'],
+Estudiar:["Estudia con ayuda de la IA","La IA propone; tú confirmas.",'<div class="top"><strong>Estudiar</strong><span class="av">A</span></div><div class="bub me">Hazme 10 preguntas de la unidad 2</div><div class="bub">Listo. Revisa las preguntas y confirma antes de guardarlas.</div><div class="row"><span>Lo último que guardó<small>Puedes deshacer</small></span><span class="chip">Deshacer</span></div>'],
+Repasar:["Repasa lo que toca hoy","Test, banco y progreso.",'<div class="top"><strong>Repasar</strong><span class="av">A</span></div><div class="row"><span>Hoy<small>Repaso del día</small></span><span class="chip">52</span></div><div class="row"><span>Biología I<small>34 preguntas · 0 %</small></span><span class="chip">34 hoy</span></div><div class="row"><span>Redacción<small>54 preguntas · 0 %</small></span><span class="chip">54 hoy</span></div>']};
+const K=Object.keys(D);let cur=0,tm;
+$("dt").innerHTML=K.map((k,i)=>`<button role="tab" data-i="${i}"><b>${D[k][0]}</b><span>${D[k][1]}</span></button>`).join("");
+function show(i){cur=i;$("ds").style.animation="none";$("ds").offsetWidth;$("ds").style.animation="";$("ds").innerHTML=D[K[i]][2];
+$("dtb").innerHTML=K.map((k,j)=>j==i?`<b>${k}</b>`:`<span>${k}</span>`).join("");
+document.querySelectorAll("#dt button").forEach((b,j)=>b.setAttribute("aria-selected",j==i));}
+function play(){clearInterval(tm);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)tm=setInterval(()=>show((cur+1)%K.length),5000);}
+$("dt").addEventListener("click",e=>{const b=e.target.closest("button");if(b){show(+b.dataset.i);play();}});
+show(0);play();
+</script>
+<script src="site.js" defer></script>
+</body>
+</html>

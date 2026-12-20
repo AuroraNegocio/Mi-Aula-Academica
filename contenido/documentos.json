@@ -1,5 +1,13 @@
 [
  {
+  "titulo": "Mi Aula Académica: el libro del proyecto",
+  "descripcion": "Cómo se diseñó, construyó y probó la app: método de trabajo, privacidad, licencias, resultados y qué falta por comprobar. 51 páginas, versión 2.1.124.",
+  "categoria": "Proyecto",
+  "tipo": "PDF",
+  "fecha": "2026-12-19",
+  "archivo": "mi-aula-academica-libro.pdf"
+ },
+ {
   "titulo": "Guía rápida de Mi Aula Académica",
   "descripcion": "Lo esencial en dos hojas: primeros pasos, las cinco pestañas, respaldo y preguntas rápidas.",
   "categoria": "Guías",

@@ -14,5 +14,16 @@
   "titulo": "Hoja de ruta publicada",
   "resumen": "Mira qué ya trae la app, qué estoy construyendo y qué viene después.",
   "enlace": "index.html#hoja-de-ruta"
+ },
+ {
+  "fecha": "2026-12-19",
+  "titulo": "Ya puedes leer el libro del proyecto",
+  "resumen": "Cuenta cómo se hizo Mi Aula Académica, con qué método y qué está probado y qué no.",
+  "enlace": "documentacion.html#como-se-hizo"
+ },
+ {
+  "fecha": "2026-12-19",
+  "titulo": "Licencia con prueba de 30 días e IA por servidor",
+  "resumen": "La versión 2.1.127 ya los trae en el código. Falta probarlos en teléfonos reales y publicar el servidor antes de lanzar el APK."
  }
 ]

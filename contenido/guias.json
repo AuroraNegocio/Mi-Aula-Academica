@@ -92,5 +92,24 @@
    "Ve a Agenda y abre Mes.",
    "Toca «Pasar fechas a mi calendario» al final de la pantalla."
   ]
+ },
+ {
+  "titulo": "Licencia, prueba de 30 días y solo lectura",
+  "resumen": "Solo en la edición pública. Tienes 30 días para usar todo. Después, la app pasa a solo lectura hasta activar tu membresía.",
+  "pasos": [
+   "Ve a Ajustes y abre Licencia y planes para ver los días que te quedan.",
+   "La app avisa a los 7 días, a los 3 y el último día, sin bloquearte.",
+   "En solo lectura puedes ver todo, hacer respaldo y exportar, pero no crear ni editar.",
+   "Reinstalar no reinicia la prueba: el respaldo conserva la fecha de inicio."
+  ]
+ },
+ {
+  "titulo": "Borrar todo y empezar de cero",
+  "resumen": "Elimina datos, archivos, respaldos y claves de tu teléfono. No se puede deshacer.",
+  "pasos": [
+   "Ve a Ajustes y abre Mis datos.",
+   "Elige «Borrar todo y empezar de cero». La app te ofrece primero un respaldo.",
+   "Escribe BORRAR para confirmar."
+  ]
  }
 ]

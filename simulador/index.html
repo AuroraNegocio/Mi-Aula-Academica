@@ -1,0 +1,1044 @@
+<!doctype html>
+<html lang="es"><head><meta name="robots" content="noindex"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mi Aula · Rediseño</title>
+<meta name="claude:search" content="Prototipo interactivo de Mi Aula, una app de estudio, con su diseño actual pulido. Se navega por Hoy, Agenda, Materias, Estudiar y Repasar, con modo claro y oscuro.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{--bg:#e4e6f1;--s:#f5f6fc;--c:#fff;--t:#171a30;--m:#5b607e;--p:#404ac6;--ps:#eaecfd;--l:#e6e8f4;--k:1}
+:root[data-d]{color-scheme:dark;--bg:#06070d;--s:#10111c;--c:#1a1c2c;--t:#eef0fc;--m:#a8acc9;--p:#a6adff;--ps:#272b4e;--l:#2a2d44}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--t);font:500 14px/1.35 Figtree,system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.ph{width:min(390px,100%);height:min(800px,100vh);background:var(--s);border:8px solid #171a30;border-radius:36px;overflow:hidden;display:flex;flex-direction:column}
+svg{width:20px;height:20px;stroke-width:1.9;flex:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:48px}
+button:active{transform:scale(.96)}button:focus-visible{outline:3px solid var(--p)}
+header{display:flex;gap:8px;align-items:center;padding:14px 16px 10px}header>div{flex:1}
+h1{font-size:23px;font-weight:800;letter-spacing:-.025em;line-height:1.15}
+small{display:block;color:var(--m);font-size:12px}
+h2{font-size:14px;font-weight:800;margin:16px 2px 8px}
+.ib{width:48px;border-radius:14px;background:var(--c);border:1px solid var(--l);display:grid;place-items:center;color:var(--p)}
+main{flex:1;overflow:auto;padding:2px 14px 20px}
+.card{background:var(--c);border:1px solid var(--l);border-radius:18px;padding:12px;margin-bottom:8px;overflow:hidden}
+.flush{padding:0}
+.seg{display:flex;background:var(--c);border:1px solid var(--l);border-radius:18px;padding:4px;margin-bottom:10px}
+.seg button{flex:1;border-radius:14px;color:var(--m);font-size:12px;display:grid;justify-items:center;padding:5px}
+.seg .on{background:var(--ps);color:var(--p);font-weight:800}
+.row{display:flex;gap:11px;align-items:center;width:100%;text-align:left;padding:10px 12px;border-top:1px solid var(--l)}.row:first-child{border:0}
+.row div{flex:1;min-width:0}.row b{display:block;font-weight:700}
+.ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:var(--h);background:color-mix(in srgb,var(--h) 14%,var(--c));flex:none}
+.chev{color:var(--m);width:16px}
+.hero{background:linear-gradient(135deg,#3b46c4,#6b4fc9);color:#fff;border-radius:20px;padding:14px 16px;margin-bottom:8px}
+.hero small{color:#e4e6ff}.big{font-size:38px;font-weight:800;letter-spacing:-.04em}
+.tag{background:#ffc247;color:#2b1d00;border-radius:99px;padding:3px 9px;font-size:12px;font-weight:800;float:right}
+.bar{height:6px;background:#ffffff38;border-radius:9px;margin:6px 0 10px}.bar i{display:block;width:39%;height:100%;background:#ffc247;border-radius:9px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tri b{font-size:17px;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two .card{display:flex;gap:9px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);padding:6px}.grid button{display:grid;justify-items:center;gap:4px;font-size:12px;font-weight:600;padding:6px 0}
+.week{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}.week div{padding:4px 0;border-radius:12px;font-weight:800}.week .on{background:var(--p);color:var(--c)}.week .on small{color:var(--c)}
+.btn{display:flex;gap:8px;align-items:center;justify-content:center;width:100%;border-radius:14px;border:1px solid var(--l);background:var(--c);color:var(--p);font-weight:700;padding:0 10px}
+.solid{background:#404ac6;border-color:#404ac6;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.chips button{border:1px solid var(--l);border-radius:99px;padding:0 14px;font-size:13px}.chips .on{background:var(--ps);border-color:var(--p);color:var(--p);font-weight:800}
+nav{display:flex;background:var(--c);border-top:1px solid var(--l);padding:5px}nav button{flex:1;display:grid;justify-items:center;font-size:12px;color:var(--m);border-radius:14px}nav .on{background:var(--ps);color:var(--p);font-weight:800}
+.center{text-align:center;padding:22px}
+#toast{position:fixed;bottom:90px;background:#171a30;color:#fff;padding:10px 16px;border-radius:12px;max-width:300px;opacity:0;pointer-events:none}#toast.on{opacity:1}
+main{scrollbar-width:none}main::-webkit-scrollbar{display:none}
+.seg{position:sticky;top:0;z-index:2}
+body{font-variant-numeric:tabular-nums}
+.card,.hero{box-shadow:0 1px 2px #1b1f4d0a,0 6px 18px -12px #1b1f4d30}
+.hero{background:radial-gradient(circle at 92% 8%,#ffffff2e 0 60px,transparent 61px),linear-gradient(135deg,#3440bd,#6d4cc8)}
+.row:hover,.tile:hover{background:var(--ps)}
+.tile{background:var(--c);border:1px solid var(--l);border-radius:18px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:2px;border-bottom:3px solid var(--h)}
+.tile .ic{margin-bottom:8px}
+.feat,.goal{display:flex;gap:12px;align-items:center;width:100%;text-align:left}
+.feat{background:#404ac6;color:#fff;border-radius:18px;padding:16px}.feat span,.goal>span:nth-child(2){flex:1}.feat b{display:block;font-size:16px}.feat small{color:#e4e6ff}
+.ring{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:radial-gradient(var(--c) 58%,transparent 60%),conic-gradient(#1f8f66 26%,var(--l) 0)}
+.task{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--c);border:1px solid var(--l);border-left:4px solid var(--h);border-radius:16px;padding:10px 10px 10px 12px;margin-bottom:8px}
+.task>div{flex:1;min-width:0}.task b{display:block;line-height:1.25}
+.pill{display:inline-block;background:var(--ps);color:var(--p);border-radius:99px;padding:2px 8px;font-size:12px;font-weight:800;margin:5px 4px 0 0;vertical-align:middle}.pill.off{background:var(--l);color:var(--m)}h2 .pill{margin:0 0 0 4px}
+.time{font-weight:800;font-size:13px;width:62px;color:var(--h)}
+.note{display:flex;gap:8px;align-items:center;background:var(--ps);color:var(--p);border-radius:14px;padding:9px 12px;font-size:12px;font-weight:700;margin-bottom:8px}
+.month{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;row-gap:2px}
+.d{border-radius:12px;font-weight:700;display:grid;place-content:center;justify-items:center}.d span{display:flex;gap:2px;height:5px}.d i{width:5px;height:5px;border-radius:5px}
+.d.on{background:var(--ps);color:var(--p);box-shadow:inset 0 0 0 2px var(--p)}
+.alert{display:flex;gap:11px;align-items:center;width:100%;text-align:left;background:var(--c);border:1px solid #c9841066;border-radius:18px;padding:10px 12px}.alert>span:nth-child(2){flex:1}
+.mat{min-height:62px;gap:10px;box-shadow:inset 4px 0 var(--h)}.mat b{font-size:13.5px;line-height:1.25}.hr{font-size:12px;font-weight:800;text-align:right;white-space:nowrap}
+.bar.n i{width:23%}.steps{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:10px 0}.steps span{height:30px;border-radius:9px;background:#ffffff24;display:grid;place-items:center;font-size:12px;font-weight:800}.steps .on{background:#ffc247;color:#2b1d00}
+.find{display:flex;gap:8px;align-items:center;background:var(--c);border:1px solid var(--l);border-radius:14px;padding:0 12px;color:var(--m)}.find:focus-within{border-color:var(--p)}.find input{flex:1;min-width:0;height:44px;border:0;background:none;outline:0;font:inherit;color:var(--t)}
+.crumb{display:flex;gap:7px;align-items:center;font-size:12px;color:var(--m);margin:10px 2px 0}.crumb svg{width:16px}.row.file.card{border:1px solid var(--l);margin-bottom:8px}
+.hero.subj{background:linear-gradient(135deg,color-mix(in srgb,var(--h) 85%,#000),color-mix(in srgb,var(--h) 60%,#14163a))}h1.long{font-size:18px}
+[hidden]{display:none!important}.books .tile b{font-size:13px;line-height:1.25;min-height:33px}.books .tile:last-child:nth-child(odd){grid-column:1/-1}
+.voz{display:block;font-size:30px}.wave{display:flex;align-items:center;justify-content:space-between;height:40px;margin:8px 0}.wave i{width:5px;border-radius:5px;background:#ffc247}.play{background:#fff;color:#2f3ab0}input[type=range]{width:100%;height:44px;accent-color:var(--p)}
+.ico .seg button{font-size:0;min-height:48px;align-content:center}.ico .seg svg{width:22px;height:22px}
+.conv{min-height:68px}.conv time{font-size:12px;color:var(--m);align-self:flex-start;margin-top:4px}.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--h);background:color-mix(in srgb,var(--h) 14%,var(--c))}
+.empty{text-align:center;padding:40px 20px}.empty .ic{margin:auto}.sug{display:grid;gap:6px;justify-items:start}.sug button{background:var(--c);border:1px solid var(--l);border-radius:16px;padding:0 14px;color:var(--p);font-weight:700}
+.msg{width:fit-content;max-width:82%;background:var(--c);border:1px solid var(--l);border-radius:16px 16px 16px 4px;padding:9px 12px;margin-bottom:8px;overflow-wrap:anywhere}.msg.me{margin-left:auto;background:var(--ps);border-radius:16px 16px 4px 16px}
+#cm{background:var(--c);border-top:1px solid var(--l);padding:4px 8px 8px}#cm>div{display:flex;gap:6px;align-items:center}#cm>div:first-of-type button{display:flex;gap:6px;align-items:center;color:var(--m);font-size:12px;padding:0 8px}#tx{flex:1;min-width:0;height:44px;border-radius:22px;border:1px solid var(--l);background:var(--s);color:var(--t);font:inherit;padding:0 14px}.ib.solid{background:#404ac6;color:#fff}
+.sems{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:2px}.sems button{flex:none;min-width:52px;border-radius:99px;border:1px solid var(--l);background:var(--c);color:var(--m);font-weight:700}.sems .on{background:#404ac6;border-color:#404ac6;color:#fff}
+.sems{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}.sems button{min-width:0}.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr))}.chips button{padding:0 6px}
+.nb{min-height:56px;padding-block:6px}.nb .ic{width:36px;height:36px}.nb b{font-size:13px}
+input[type=range]{appearance:none;background:none}input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,#404ac6 var(--v),var(--l) var(--v))}input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#fff;border:6px solid #404ac6;box-shadow:0 2px 8px #0003}
+.prev{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.msg small{margin-top:4px}.msg.err{border-color:#c2465f88}.msg.err button{display:flex;gap:6px;align-items:center;color:var(--p);font-weight:800}
+.dots{display:flex;gap:5px;padding:14px}.dots i{width:7px;height:7px;border-radius:7px;background:var(--m);animation:d 1s infinite alternate}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}@keyframes d{to{opacity:.25}}@media(prefers-reduced-motion:reduce){.dots i{animation:none}}
+.btn.onh{background:#fff;border-color:#fff;color:#2f3ab0}.row.card{border:1px solid var(--l)}
+.chips.c2{grid-template-columns:1fr 1fr}.chips.c4{grid-template-columns:repeat(4,1fr)}.chips.c5{grid-template-columns:2fr repeat(4,1fr)}.card .chips{margin-bottom:0}.chips button{white-space:nowrap}
+.qq{font-size:19px;line-height:1.3;margin:10px 0 2px}.op{display:flex;gap:12px;align-items:center;width:100%;min-height:56px;text-align:left;background:var(--c);border:1.5px solid var(--l);border-radius:16px;padding:8px 12px;margin-bottom:8px;font-weight:700}.op span{width:30px;height:30px;border-radius:10px;background:var(--ps);color:var(--p);display:grid;place-items:center;flex:none}.op.ok{border-color:#1f8f66;background:color-mix(in srgb,#1f8f66 14%,var(--c))}.op.ok span{background:#1f8f66;color:#fff}.op.no{border-color:#c2465f;background:color-mix(in srgb,#c2465f 14%,var(--c))}.op.no span{background:#c2465f;color:#fff}
+.dock{position:sticky;bottom:-20px;background:var(--s);padding:8px 0 12px;margin-bottom:-20px;text-align:center}.dock small{margin-bottom:6px}
+.track{display:block;height:6px;border-radius:6px;background:var(--l);margin-top:6px}.track.q{background:linear-gradient(90deg,var(--p) var(--w),var(--l) var(--w));margin:0 0 10px}
+.sl{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--l);background:var(--c);color:var(--t);font:inherit;padding:0 8px;margin-bottom:6px}.sw{display:flex;gap:10px;align-items:center;margin:8px 0}.sw span{flex:1}.sw input{width:24px;height:24px;accent-color:var(--p)}.fb{display:flex;gap:6px}.fb .find{flex:1;min-width:0}.scr{display:flex;gap:6px;overflow:auto;margin:8px 0}.scr button{flex:none;border:0;padding:0 14px;margin:0}summary{cursor:pointer;min-height:48px}.cd{padding:8px 0;border-radius:10px}.cd.si{background:#1f8f6630}.cd.hoy{background:#1f8f66;color:#fff}
+.qh{display:flex;align-items:center;text-align:center}.qh div{flex:1}.qh>span{width:44px}.segs{display:flex;gap:3px;margin:8px 0 14px}.segs i{flex:1;height:5px;border-radius:5px;background:var(--l)}.segs i.on{background:var(--p)}.dot{display:inline-block;width:8px;height:8px;border-radius:8px;background:var(--h);margin-right:6px}.qb{display:flex;gap:6px}.qb .btn{flex:1;width:auto}.qb :disabled{opacity:.4}
+
+:root{--m:#4f5473}:root[data-d]{--m:#b6bad6}
+h2{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:18px}
+.row{min-height:58px}.row small,.tile small,.card small{line-height:1.4}
+.op{line-height:1.35;font-size:14.5px}.op:disabled{opacity:1;cursor:default}
+.qq{text-wrap:balance}.seg button{min-height:52px}.seg .on{box-shadow:inset 0 -3px var(--p)}
+.btn{min-height:48px}.card b{text-wrap:pretty}summary{display:flex;flex-direction:column;justify-content:center;list-style:none;position:relative;padding-right:22px}summary:after{content:'⌄';position:absolute;right:2px;top:8px;color:var(--m)}details[open] summary:after{content:'⌃'}
+.lg{display:flex;gap:12px;align-items:center}.lg div{flex:1}.lg .track{margin:6px 0 0}
+.sim{display:flex;gap:10px;align-items:center;border-left:4px solid var(--h)}.sim span{flex:1}.sim input{width:76px;height:44px;border-radius:12px;border:1px solid var(--l);background:var(--s);color:var(--t);font:inherit;text-align:center}
+.month button.cd{min-height:48px}h2 button.pill{margin:0}
+.ph{position:relative}#sh{position:absolute;inset:0;background:#0007;display:flex;align-items:flex-end;z-index:5}#sh>div{background:var(--s);width:100%;max-height:86%;overflow:auto;border-radius:24px 24px 0 0;padding:14px}#sh input,#sh textarea{margin-bottom:8px;padding:10px}#sh .btn{margin-top:8px}
+.msg.ai{width:auto;max-width:100%}.msg.ai p{margin:8px 0}.iat{display:inline-flex;gap:5px;align-items:center;font-size:12px;font-weight:800;background:var(--ps);border-radius:99px;padding:3px 10px}.iat svg,.acc svg{width:16px;height:16px}.acc{display:flex;gap:8px;align-items:center;min-height:48px;color:var(--m);font-weight:700}.hora{display:flex;gap:4px;align-items:center;font-size:12px;color:var(--m);margin-bottom:6px}.espera{display:flex;gap:10px;align-items:center;margin-bottom:8px}.espera button{min-height:48px;color:var(--p);font-weight:800}#ideas{display:flex;flex-wrap:wrap;padding:4px 0}#ideas[hidden]{display:none}#ideas button{min-height:48px}#cm [data-m="Ideas"].on{background:#232a8f;color:#fff;border-radius:99px}#cm button:disabled{opacity:.45}
+.nar .sl{width:100%;margin-bottom:8px}.nar textarea{padding:12px;margin:0}.vz{display:flex;gap:10px;align-items:center}.vz div{flex:1}.vz button{min-height:48px;padding:0 8px;color:var(--p);font-weight:800}.pie{display:block;margin-top:8px}
+.plan .sl{width:100%;margin-bottom:8px}.plan label small{display:block}
+.car{display:flex;gap:14px;align-items:center}.an30{width:72px;height:72px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(var(--c) 58%,#0000 60%),conic-gradient(var(--p) calc(var(--p30,0)*1%),var(--l) 0)}.cr30{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;margin-top:12px;gap:4px}.cr30 b{display:block;font-size:20px}
+:root{--amb:#946200;--grn:#1b7a4a}:root[data-d]{--amb:#f2b84b;--grn:#5fd39a}
+[style*="--h:#c98410" i] .time{color:var(--amb)}
+[data-n26]{margin:10px 0 8px}
+.ph:has(.qh [data-zx])>header,.ph:has(.qh [data-zx])>nav{display:none!important}
+.ph:has(.qh [data-zx]) main{padding-top:14px}
+.pleg>summary{min-height:48px;display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:space-between;margin:-12px!important;padding:0 14px!important;list-style:none;font-weight:800;cursor:pointer}
+.pleg>summary::after{content:"+";color:var(--p);font-size:20px}.pleg[open]>summary::after{content:"−"}.pleg[open]>summary{margin-bottom:8px}
+.bus{display:flex;gap:8px;margin-bottom:12px}.bus input{flex:1;min-width:0;margin:0}.bus .btn{width:auto;flex:none;padding:0 14px}
+.offl{background:var(--c);border:1px solid var(--amb);border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:13px}.offl b{display:block;color:var(--amb)}
+button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:430px){.ph{width:100%;height:100vh;height:100dvh;border:0;border-radius:0}}
+</style></head><body>
+<div class="ph"><header id="hd"></header><main id="v"></main><div id="cm" hidden><div><button data-m="Ideas">Ideas</button><button data-m="Adjuntar"><i data-lucide="paperclip"></i>Adjuntar</button><button data-m="Pensar más"><i data-lucide="brain"></i>Pensar más</button></div><div><input id="tx" placeholder="Escribe tu duda…" aria-label="Escribe tu duda"><button class="ib" data-m="Dictar" aria-label="Dictar"><i data-lucide="mic"></i></button><button class="ib solid" data-send aria-label="Enviar"><i data-lucide="send"></i></button></div></div><nav id="n"></nav></div><div id="toast" role="status"></div>
+<script>
+const i=n=>`<i data-lucide="${n}"></i>`;
+const ic=(n,h)=>`<span class="ic" style="--h:${h}">${i(n)}</span>`;
+const row=(n,h,t,s,e)=>`<button class="row" data-m="${t}">${ic(n,h)}<div><b>${t}</b><small>${s}</small></div>${e||'<span class="chev">›</span>'}</button>`;
+const list=a=>`<div class="card flush">${a.join('')}</div>`;
+const btn=(n,t,c='')=>`<button class="btn ${c}" data-m="${t}">${i(n)}${t}</button>`;
+const seg=a=>`<div class="seg">${a.map((x,k)=>`<button class="${k==sub?'on':''}" data-s="${k}">${i(x[1])}${x[0]}</button>`).join('')}</div>`;
+const chips=a=>`<div class="chips">${a.map((x,k)=>`<button class="${k?'':'on'}" data-c>${x}</button>`).join('')}</div>`;
+const void_=(n,t,s)=>`<div class="card center">${ic(n,'#6b72e0')}<h2>${t}</h2><small>${s}</small></div>`;
+const R='#c2465f',G='#1f8f66',A='#c98410',B='#2b78c5',V='#8a4fc4',C='#0e8c99',I='#4f59d6';
+const M=[['Anatomía y Fisiología Humana','Profesor A · Sáb 9 ene, 7:30',R],['Preparación Física Básica','Profesor B · Sáb 9 ene, 10:30',G],['Fundamentos de la Educación Física','Profesor C · Sáb 16 ene, 2:00 p. m.',A],['Sociedad y Educación','Profesor D · Sáb 16 ene, 7:30',B],['Desarrollo de Procesos Cognitivos','Profesor E · Sáb 16 ene, 10:30',V],['TIC I','Profesor F · Dom 17 ene, 7:30',C],['Investigación I','Profesor G · Dom 17 ene, 10:30',I]];
+const P={
+Hoy:['house',()=>`<div class="card tri"><div><small>Promedio</small><b>100,00</b></div><div><small>Aprobadas</small><b>0 créditos</b></div><div><small>Semestre</small><b>1 de 8</b></div></div>
+<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><small><span style="color:#1f8f66">●</span> Respaldado hace 3 días</small><button class="pill" data-horario>Ver horario</button></div>
+<div class="card week">${[['L',21],['M',22],['X',23],['J',24],['V',25],['S',26],['D',27]].map(d=>`<div class="${d[1]==25?'on':''}"><small>${d[0]}</small>${d[1]}${d[1]==22?'<br>✓':''}</div>`).join('')}</div>
+<div class="hero"><span class="tag">Semestre 1 de 8</span><small>Avance del semestre</small><span class="big">39%</span> de las clases<small>19 de 49 clases dadas</small><div class="bar"><i></i></div><div class="tri"><div><small>Notas puestas</small><b>5 de 22</b></div><div><small>Tu promedio</small><b>100,00</b></div><div><small>Tu meta</small><b>80</b></div></div><small>Próxima clase en 15 días</small></div>
+<div class="two"><div class="card">${ic('circle-check',G)}<div><b>0</b><small>Tareas para hoy</small></div></div><div class="card">${ic('star',A)}<div><b>15 días</b><small>Próxima evaluación</small></div></div></div>
+<div class="card grid">${[['message-square','Preguntar IA',V],['calendar-days','Mes',B],['list-checks','Tareas',V],['star','Notas',G],['book-open','Materias',B],['graduation-cap','Plan',R],['folder','Portafolio',A],['user','Profesores','#66708a'],['dumbbell','Ed. Física',G],['briefcase','Prácticas',A],['file-text','Convertir',V],['trophy','Logros',R]].map(x=>`<button ${x[1]=='Logros'?'data-go="Logros"':`data-m="${x[1]}"`}>${ic(x[0],x[2])}${x[1]}</button>`).join('')}</div>
+<button class="pill off" data-go="Herramientas">Herramientas</button>
+<h2>Para hoy</h2>${list([row('layers',I,'Repaso del día','59 preguntas')])}`],
+Agenda:['calendar',()=>seg([['Tareas','square-check'],['Semana','calendar-range'],['Mes','calendar']])+(sub?void_('calendar','Sin clases estos días','Tu próxima clase es el 9 de enero.'):chips(['Sin fecha','Próximas','Por anotar'])+list([row('calendar-plus',B,'Participación, asistencia y resumen escrito','Sociedad y Educación · 10 %'),row('calendar-plus',V,'Informe de 4 pensadores','Procesos Cognitivos · 15 %'),row('calendar-plus',V,'Discusión socializada: exposición','Procesos Cognitivos · 0 %'),row('calendar-plus',V,'Producción audiovisual','Procesos Cognitivos · 0 %')])+btn('list','Ver todas las evaluaciones'))],
+Materias:['graduation-cap',()=>seg([['Materias','book'],['Notas','star'],['Carrera','graduation-cap'],['Portafolio','folder']])+[matV,
+notasV,carV,porV][sub]()],
+Estudiar:['notebook-pen',()=>seg([['Cuadernos','book'],['Narrador','volume-2'],['Preguntar','message-square']])+[cuaV,narV,preV][sub]()],
+Repasar:['layers',()=>seg([['Hoy','calendar'],['Test','square-check'],['Banco','book'],['Progreso','chart-column']])+[repH,repT,repB,repP][sub]()]};
+const T={Hoy:['Mi Aula Académica','¡Buenos días, Javier!'],Agenda:['Agenda','Clases, evaluaciones y entregas'],Materias:['Materias','Tu carrera, materia por materia'],Estudiar:['Estudiar','Tus apuntes y preguntas'],Repasar:['Repasar','59 por hoy']};
+
+const tile=(n,h,t,d)=>`<button class="tile" style="--h:${h}" data-m="${t}">${ic(n,h)}<b>${t}</b><small>${d}</small></button>`;
+const group=(t,a)=>`<h2>${t}</h2><div class="two">${a.map(x=>tile(...x)).join('')}</div>`;
+P.Herramientas=['layout-grid',()=>`<button class="feat" data-m="Leer de una foto">${i('camera')}<span><b>Leer de una foto</b><small>Pasa una hoja o pizarra a texto</small></span>${i('chevron-right')}</button>`
++group('Para dar clases',[['pencil-line',V,'Planificar clase','Arma tu plan paso a paso'],['list-checks',G,'Instrumento','Crea cómo vas a evaluar'],['briefcase',A,'Diario de práctica','Registra cada jornada'],['book-marked',B,'Libro de consulta','Busca mientras preparas']])
++group('Mi carrera',[['graduation-cap',R,'Plan de carrera','Semestre 1 de 8'],['user',C,'Profesores','Contacto y atención']])
++`<h2>Tus logros</h2><button class="card goal" data-go="Logros"><span class="ring">26%</span><span><b>6 de 23 logros</b><small>Lo más cerca: tres días repasando</small></span>${i('chevron-right')}</button>`];
+T.Herramientas=['Herramientas','Todo para tus clases y tu carrera'];
+
+const MI=['heart-pulse','dumbbell','trophy','users','brain','monitor','microscope'];
+const ORD=[3,4,2,5,6,0,1];
+const matV=()=>list(ORD.map(k=>{const m=M[k],[prof,w]=m[1].split(' · '),[d,h]=w.split(', ');return `<button class="row mat" style="--h:${m[2]}" data-k="${k}">${ic(MI[k],m[2])}<div><b>${m[0]}</b><small>${prof}${k==5?' (suplente: Indira Bravo)':''}</small><small style="font-weight:700">${d} · ${h}${/m\./.test(h)?'':' a. m.'}</small></div><span class="chev">›</span></button>`}))
++[['calendar-check','Poner las evaluaciones','Poner las evaluaciones (falta en 6)'],['graduation-cap','Elegir de mi carrera'],['briefcase','Diario de práctica'],['list-checks','Planificar una clase'],['list-checks','Instrumento','Crear instrumento de evaluación'],['book-open','Libro de consulta'],['camera','Leer de una foto']].map(x=>`<button class="btn" data-m="${x[1]}">${i(x[0])}${x[2]||x[1]}</button>`).join('');
+let notasV=()=>`<div class="hero"><span class="tag">Meta 80</span><small>Período 2026-2 · tu promedio</small><span class="big">100,00</span><small>5 de 22 notas puestas</small><div class="bar n"><i></i></div><small>7 materias · 26 créditos</small></div><h2>Por materia</h2>`
++list(M.map((m,k)=>row(MI[k],m[2],m[0],'Ver evaluaciones y notas').replace('data-m=',`data-k="${k}" data-x=`)))
++`<button class="btn" data-go="Simulador">${i('flask-conical')}Simulador de honores</button><h2>Período</h2>`+list([row('archive',C,'Cerrar este período','Guarda una foto de tus notas')]);
+let carV=()=>`<div class="hero"><span class="tag">En curso</span><small>Tu carrera</small><span class="big">Semestre 1</span> de 8<div class="steps">${[1,2,3,4,5,6,7,8].map(n=>`<span class="${n==1?'on':''}">${n}</span>`).join('')}</div><small>Terminarías hacia 2031-1</small></div>`
++sum([['Aprobados','0 créditos'],['En curso','26 créditos'],['Faltan','215 créditos']])
++`<h2>Explorar</h2>`+list([row('map',R,'Plan de carrera','Materias de los 8 semestres'),row('list-plus',B,'Elegir de mi carrera','Agrega materias del plan'),row('scroll-text',V,'Reglamento UPEL','Consulta las normas'),row('calendar-clock',G,'Mi horario','Tus clases por día')]);
+let porV=()=>`<label class="find">${i('search')}<input id="q" placeholder="Buscar archivo" aria-label="Buscar archivo"></label><div class="crumb">${i('folder-open')}<span>Portafolio › Investigación I › <b>Evaluación 1</b></span></div><h2>Archivos <span class="pill">2</span></h2>`
++[['Investigación I · Video presentación','39,2 KB'],['Guion para grabar estilo televisión','90,9 KB']].map(f=>`<button class="row file card" data-m="${f[0]}">${ic('presentation','#d0662b')}<div><b>${f[0]}</b><small>11 dic 2026 · ${f[1]} · PPTX</small></div><span class="chev">›</span></button>`).join('')
++`<div id="nada" class="card center" hidden><small>Ningún archivo coincide.</small></div>`+btn('plus','Agregar o abrir','solid')+`<div class="two" style="margin-top:8px">${btn('sliders-horizontal','Filtros')}${btn('tags','Clasificar varios')}</div>`;
+document.addEventListener('input',e=>{if(e.target.id!='q')return;const n=x=>x.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase(),q=n(e.target.value);let c=0;document.querySelectorAll('.file').forEach(f=>{const ok=n(f.textContent).includes(q);f.style.display=ok?'':'none';c+=ok});document.getElementById('nada').hidden=c>0});
+let sel=null,chat=null,rate=10;
+const CH=[['Saludo y ayuda','24 dic','1 mensaje',I,['Hola buenas noches como estas'],{0:'¡Buenas noches! Todo bien por aquí, listo para ayudarte. ¿En qué te apoyo hoy: una nota, una entrega, un plan de estudio o resolver dudas de alguna materia?'}],['Aprender juntos','23 dic','1 pregunta',I,[]],['Agenda de la semana','22 dic','1 pregunta',I,[]],['Poema para Diana Milena','14 dic','1 mensaje',V,[]],['Materias del semestre','13 dic','2 preguntas',B,[]],['Ejemplo de conversación','Hoy','',G,['¿Qué es homeostasis?']]];
+const DEMO='Es la capacidad del cuerpo de mantener estable su medio interno. Por ejemplo, sudar al entrenar ayuda a regular la temperatura.';let wait=0;
+let sem=1;
+const semV=()=>`<div class="sems" role="group" aria-label="Semestre">${[1,2,3,4,5,6,7,8].map(n=>`<button class="${n==sem?'on':''}" data-sem="${n}" aria-label="Semestre ${n}" aria-pressed="${n==sem}">${n}.º</button>`).join('')}</div>`;
+let cuaV=()=>semV()+(sem>1?void_('book-dashed',`${sem}.º semestre`,'El prototipo no incluye los cuadernos de este semestre.')+btn('list-plus','Elegir materias de mi carrera'):`<h2>Primer semestre <span class="pill">15 hojas</span></h2>`+list(M.map((m,k)=>row(MI[k],m[2],m[0],(k==4?3:2)+' hojas').replace('data-m="','data-nb="'+k+'" data-x="')).map(x=>x.replace('class="row"','class="row nb"'))));
+let nb=null,hj=null,vp=false,ns=1,txt={};
+const HJ=['Unida 4','Panorama de la materia','Corrección en el horario oficial'];
+let PAN='Anatomía y Fisiología Humana · 1.º semestre · 4 UC\n\nEstudio de la estructura y el funcionamiento del cuerpo humano, base para entender el movimiento, el ejercicio y la salud.\n\nTemas que suelen verse:\n- Niveles de organización y terminología anatómica\n- Sistema óseo y articular\n- Sistema muscular\n- Sistema nervioso\n- Sistemas cardiovascular y respiratorio\n- Adaptaciones al ejercicio';
+function nbV(){const m=M[nb];if(hj==null){hd.innerHTML=`<button class="ib" data-nbx aria-label="Volver">${i('arrow-left')}</button><div><h1 class="long">${m[0]}</h1></div>`;v.innerHTML=btn('file-plus','Escribir hoja nueva','solid').replace('data-m="Escribir hoja nueva"','data-hj="-1"')+chips(['Recientes','Antiguas','Etiqueta'])+(nb?'<div class="card center"><small>El video no muestra las hojas de este cuaderno.</small></div>':list(HJ.map((h,k)=>row('file-text',m[2],h,['25 dic 2026','11 dic 2026','7 dic 2026'][k]).replace('data-m=',`data-hj="${k}" data-x=`))));return}
+const key=nb+'-'+hj,t=txt[key]??(hj==1?PAN:''),w=t.trim()?t.trim().split(/\s+/).length:0;
+hd.innerHTML=`<button class="btn solid" data-hjx style="width:auto;padding:0 18px">${i('check')}Listo</button><div></div><button class="ib" data-m="Opciones de la hoja" aria-label="Opciones de la hoja">${i('ellipsis-vertical')}</button>`;
+v.innerHTML=`<small>Se guarda solo · <span id="pal">${w}</span> palabras</small><div class="seg"><button data-vp="0" class="${vp?'':'on'}">Escribir</button><button data-vp="1" class="${vp?'on':''}">Vista previa</button></div><h2>${hj<0?'Hoja nueva':HJ[hj]}</h2>`+(vp?`<div class="card" style="white-space:pre-wrap">${esc(t)||'Hoja vacía.'}</div>`:`<textarea class="sl" data-tx="${key}" rows="16" placeholder="Escribe aquí…" style="padding:12px">${esc(t)}</textarea>`)}
+let narV=()=>`<div class="seg">${[['Narrar','circle-play'],['Voz','sliders-horizontal'],['Guardadas','folder']].map((x,k)=>`<button class="${k==ns?'on':''}" data-ns="${k}">${i(x[1])}${x[0]}</button>`).join('')}</div>`+[()=>`<textarea class="sl" rows="8" placeholder="Pega o escribe el texto a narrar" style="padding:12px"></textarea>`+btn('play','Narrar','solid')+'<div class="card center" style="margin-top:8px"><small>Aún no hay audio: narra un texto</small></div>',
+()=>vozV()+`<h2>Ajustes finos</h2><div class="card"><label class="sw"><span><b>Saltar [indicaciones] y (apuntes)</b><small>No lee lo que va entre corchetes, paréntesis o llaves.</small></span><input type="checkbox"></label></div>`,
+()=>void_('audio-lines','Aún no hay narraciones guardadas','Lo que narres aparece aquí.')][ns]();
+let vozV=()=>`<div class="hero"><small>Voz del narrador</small><span class="big voz">Sebastián</span><small>Venezuela</small><div class="wave">${[8,16,26,14,30,22,10,18,32,24,12,20,28,16,9,22,14,8].map(x=>`<i style="height:${x}px"></i>`).join('')}</div><button class="btn play" data-m="Escuchar muestra">${i('play')}Escuchar muestra</button></div><h2>Estilo</h2>${chips(['Cuento','Normal','Dramático','Rápido'])}<div class="card"><label for="vel"><b>Velocidad</b><small id="vv">${(rate/10).toFixed(1).replace('.',',')}×</small></label><input type="range" id="vel" min="5" max="20" value="${rate}" style="--v:${(rate-5)/15*100}%"></div>`+list([row('timer',C,'Pausa entre escenas','0,5 s'),row('spell-check',V,'Pronunciación','Siglas y nombres')]);
+let preV=()=>{const sem_=c=>/^(Hoy|2[1-7] dic)$/.test(c[1]);const item=(c,k)=>`<button class="row conv" data-ch="${k}"><span class="av" style="--h:${c[3]}">${i('message-square')}</span><div><b>${c[0]}</b><small>${c[1]} · ${c[2]}</small></div></button>`;return btn('settings','Configurar la IA')+`<div class="two" style="margin:8px 0"><button class="btn solid" data-new>${i('message-square-plus')}Chat nuevo</button>${btn('mic','Examen oral')}</div>`+[['Esta semana',true],['Antes',false]].map(([t,x])=>`<h2>${t}</h2>`+list(CH.map((c,k)=>sem_(c)==x?item(c,k):'').filter(Boolean))).join('')};
+const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function chatV(){const c=CH[chat];hd.innerHTML=`<button class="ib" aria-label="Volver a los chats" data-back>${i('arrow-left')}</button><div><h1 class="long">${esc(c[0])}</h1><small>Todas las materias</small></div><button class="ib" aria-label="Opciones del chat" data-m="Opciones">${i('sliders-horizontal')}</button>`;
+v.innerHTML=c[4].length?c[4].map((t,j)=>`<div class="msg me">${esc(t)}</div>`+(c[0]=='Ejemplo de conversación'&&j==0?`<div class="msg">${DEMO}<small>Respuesta de muestra</small><button class="btn" data-m="Copiar">Copiar</button><button class="btn" data-m="Guardar como apunte">Guardar como apunte</button></div>`:wait&&j==c[4].length-1?`<div class="msg dots" role="status" aria-label="Escribiendo"><i></i><i></i><i></i></div>`:`<div class="msg err"><b>No se pudo responder</b><small>El prototipo no tiene IA conectada.</small><button data-retry>${i('rotate-cw')}Reintentar</button></div>`)).join(''):`<div class="empty">${ic('messages-square',I)}<h2>Pregúntale a tu material</h2><small>${c[2]=='Vacío'?'Usa tus materias y apuntes.':'El prototipo no incluye los mensajes guardados.'}</small></div><div class="sug">${['¿Qué es institución social?','¿Qué es homeostasis?','¿Qué es realidad aumentada?'].map(q=>`<button data-q="${q}">${q}</button>`).join('')}</div>`;v.scrollTop=v.scrollHeight}
+let think=()=>{wait=1;draw();setTimeout(()=>{wait=0;if(chat!=null)draw()},1400)};
+let send=t=>{if(t.trim()&&!wait){CH[chat][4].push(t.trim());think()}};
+document.addEventListener('input',e=>{if(e.target.id=='vel'){rate=+e.target.value;e.target.style.setProperty('--v',(rate-5)/15*100+'%');vv.textContent=(rate/10).toFixed(1).replace('.',',')+'×'}});
+document.addEventListener('input',e=>{const k=e.target.dataset.tx;if(k){txt[k]=e.target.value;pal.textContent=e.target.value.trim()?e.target.value.trim().split(/\s+/).length:0}});
+document.addEventListener('keydown',e=>{if(e.target.id=='tx'&&e.key=='Enter')send(e.target.value)});
+const EV={3:[['Participación, asistencia y resumen escrito',10]],4:[['Informe de 4 pensadores',15],['Discusión socializada: exposición',0],['Producción audiovisual',0]]},Q={3:34,4:54,2:14};
+let qz=null;
+const go=(t,n)=>`<button class="btn solid" data-z="${n}">${i('play')}${t}</button>`;
+let pg=0,fil=false,menu=false,abrir=false,dia=25,mes=11;
+const RM=[[4,16,54],[3,11,34],[0,10],[5,9,29],[6,6,15],[1,4],[2,3,14]];
+const wk=()=>`<div class="card week">${'LMXJVSD'.split('').map((d,k)=>`<div class="${k==4?'on':''}"><small>${d}</small>${21+k}${k==1?'<br>✓':''}</div>`).join('')}</div>`;
+const repH=()=>`<div class="hero"><small>Repaso de hoy</small><span class="big">0</span> de 59 preguntas<div class="bar"></div><button class="btn onh" data-z="Repaso de hoy">${i('play')}Empezar repaso de hoy</button></div><button class="btn" data-z="Repaso rápido">${i('zap')}Repaso rápido · 5 min</button><h2>Tu semana <span class="pill">1 de 5 días</span></h2>${wk()}<h2>Hoy por materia</h2>`+list(RM.map(([k,n])=>row(MI[k],M[k][2],M[k][0],n+' preguntas para hoy')))+`<small>Tu racha se reinició. Hoy empiezas otra.<br>136 nuevas esperan para los próximos días, así no te abruma.</small>`+btn('gauge','Nuevas por día: 10 · cambiar');
+const sel_=(t,a)=>`<label><small>${t}</small><select class="sl">${a.map(x=>`<option>${x}</option>`).join('')}</select></label>`;
+const MS=()=>['Todas',...M.map(m=>m[0])],US=['Todas','Evaluación 1','Unidad 1','Unidad 2','Autoevaluación','Rasgos','Repaso general'];
+const opt=(t,a,on=0)=>`<small style="margin-top:10px">${t}</small><div class="chips">${a.map((x,k)=>`<button class="${k==on?'on':''}" data-c>${x}</button>`).join('')}</div>`;
+const repT=()=>`<button class="feat" data-z="Test rápido">${i('zap')}<span><b>Test rápido · 10 preguntas</b><small>Todas las materias, sin reloj</small></span>${i('chevron-right')}</button><h2>Arma tu test</h2><div class="card"><div class="two">${sel_('Materia',MS())}${sel_('Unidad',US)}</div>${opt('Tipo de pregunta',['V/F y opción múltiple','Solo V/F','Desarrollo','Todas']).replace('class="chips"','class="chips c2"')}<div id="cu">${opt('Cuántas preguntas',['5','10','20','Todas'],1)}</div>${opt('Tiempo · minutos',['Sin límite','5','10','20','30']).replace('class="chips"','class="chips c5"')}<label class="sw"><span><b>Pasar a la siguiente sola</b><small>Un segundo después de contestar</small></span><input type="checkbox" checked></label><small>V/F y opción múltiple se califican solas; las de desarrollo las calificas tú.</small></div><div style="text-align:center"><small>Último test: ${PG[3][3].split(': ')[1]} · </small><button class="pill off" data-hist>Ver historial</button></div><div class="dock"><button class="btn solid" data-z="Test">${i('play')}<span id="res">Empezar test · 10 preguntas</span></button></div>`;
+let repB=()=>`<div class="fb"><label class="find">${i('search')}<input placeholder="Buscar en mis preguntas" aria-label="Buscar en mis preguntas"></label><button class="ib" data-fil aria-label="Filtros y orden" aria-expanded="${fil}">${i(fil?'chevron-up':'sliders-horizontal')}</button><button class="ib" data-menu aria-label="Más opciones">${i('ellipsis-vertical')}</button></div><div class="scr">${['Todas 195','Vencidas y nuevas 195','Nuevas'].map((x,k)=>`<button class="pill ${k?'off':''}" data-m="${x}">${x}</button>`).join('')}</div>`+(fil?`<div class="card">${sel_('Materia',MS())}${sel_('Unidad',US)}${sel_('Orden',['Como las guardé'])}${opt('Tipo',['Todos 195','Desarrollo 114','V/F 34','Opción múltiple 47']).replace('class="chips"','class="chips c2"')}</div>`:(menu?`<div class="card flush">${[['square-plus','Nueva tarjeta V/F u opción múltiple'],['share-2','Compartir con mi grupo'],['download','Traer preguntas'],['copy','Buscar duplicadas'],['list-checks','Elegir varias']].map(x=>`<button class="row" data-m="${x[1]}">${i(x[0])}<div>${x[1]}</div></button>`).join('')}</div>`:'')+`<h2>195 preguntas · 7 materias<button class="pill" data-open>${abrir?'Cerrar':'Abrir'} todas</button></h2>`+[3,4,2,5,6,0,1].map(k=>{const n=(RM.find(r=>r[0]==k)||[])[2];return `<details class="card" ${abrir?'open':''}><summary><b>${M[k][0]}</b><small>${n?n+' preguntas · '+((RM.find(r=>r[0]==k)||[0,0])[1])+' para hoy':'Toca para abrir'} · 0 %</small></summary><small>El video no muestra las preguntas de esta lista.</small></details>`}).join(''));
+const HARD=[['¿Qué tipos de atención existen? Da un ejemplo de cada uno en…','Desarrollo de Procesos Cognitivos'],['¿Qué autor se asocia con el andamiaje y el currículo en espiral?','Desarrollo de Procesos Cognitivos'],['En el descubrimiento guiado, el docente…','Fundamentos de la Educación Física'],['Un foro donde se responde en diferido es comunicación…','TIC I'],['¿Cuál es la interrogante de la investigación?','Investigación I']];
+const PG=[['Constancia','calendar-check',G,'Mejor racha: 2 días'],['Esta semana','flag',I,'1 de 5 días de tu meta'],['Cómo vas','loader',B,'0 % dominado · por materia'],['Aciertos y tests','trending-up',C,'Último test: 70 %'],['Las que más te cuestan','brain',A,'5 preguntas para practicar']];
+const meter=(t,s,w)=>`<div class="card"><b>${t}</b><small>${s}</small><span class="track q" style="--w:${w}%;margin:6px 0 0"></span></div>`;
+function repP(){if(!pg)return sum([['Días seguidos','0'],['Repasos hoy','0'],['Repasos en total','58']])+list(PG.map((p,k)=>row(p[1],p[2],p[0],p[3]).replace('data-m=',`data-pg="${k+1}" data-x=`)));
+const h=`<button class="btn" data-pg="0">${i('arrow-left')}Progreso</button><h2>${PG[pg-1][0]}</h2>`;
+return h+[()=>{const f=new Date(2026,mes,1),N=new Date(2026,mes+1,0).getDate();let c='LMXJVSD'.split('').map(x=>`<small>${x}</small>`).join('')+'<span></span>'.repeat((f.getDay()+6)%7);for(let d=1;d<=N;d++){const si=mes==11&&[13,14,22,25].includes(d);c+=`<button class="cd ${si?'si':''} ${d==dia?'hoy':''}" data-day="${d}">${d}</button>`}
+return `<div class="card"><div class="qh"><button class="ib" data-mes="-1" aria-label="Mes anterior">${i('chevron-left')}</button><div><b>${f.toLocaleDateString('es',{month:'long'})} 2026</b></div><button class="ib" data-mes="1" aria-label="Mes siguiente">${i('chevron-right')}</button></div><div class="month">${c}</div><small role="status">Día ${dia}: ${mes==11&&dia==25?'0 repasos':mes==11&&[13,14,22].includes(dia)?'con repasos':'sin repasos'}</small></div><small>Toca un día para ver cuántos repasos hiciste.<br>Tu mejor racha: 2 días</small>`},
+()=>wk()+`<div class="card center"><b>1 de 5 días de tu meta</b></div>`,
+()=>meter('0 % dominado','Dominadas 0 · Aprendiendo 49 · Sin empezar 146',25)+`<small>Dominada: ya la repasas cada 3 semanas o más.</small><h2>Por materia</h2>`+[[3,34],[4,54],[2,14],[5,29],[6,15]].map(([k,n])=>meter(M[k][0],'0 de '+n,0)).join(''),
+()=>meter('Semana del 7 dic','0 % · 2 repasos',0)+meter('Semana del 14 dic','49 % · 55 repasos',49)+meter('Semana del 21 dic','100 % · 1 repaso',100)+`<h2>Tus tests</h2>`+sum([['Hechos','6'],['Promedio','48 %'],['Tu mejor nota','70 %']])+`<h2>Últimos resultados</h2>`+list([70,30,70,40,40].map(n=>row('clipboard-check',n<50?R:G,'Mezcla','14 dic 2026',`<span class="pill">${n} %</span>`))),
+()=>list(HARD.map(q=>row('brain',A,q[0],q[1])))+go('Practicarlas en un test','Práctica')][pg-1]()}
+const VF=['Verdadero','Falso'];
+const TQ=[[4,'Según Piaget, el niño construye su conocimiento al interactuar con su entorno.',VF,0],
+[1,'Minutos semanales de actividad aeróbica moderada recomendados a adultos:',['30 a 60','60 a 100','150 a 300','500 o más'],2],
+[6,'¿Qué nivel del embudo corresponde a lo institucional y local?',['Macro','Meso','Micro','Ninguno'],1],
+[2,'La recreación es obligatoria y se evalúa en la escuela.',VF,1,'Es voluntaria y libre; lo planificado y evaluado es la educación física.'],
+[5,'¿Cuál es la definición de «Multimedia»?',['Combinación de texto, imágenes, audio, video y animación en un mismo contenido. Ejemplo: Una presentación con videos de ejercicios.','Programa creado para una tarea específica, sobre todo en celulares y tabletas. Ejemplo: Una app para registrar el tiempo de una carrera.','Servicio para enviar y recibir mensajes y archivos por internet. Ejemplo: Enviar la cuartilla a la profesora.','Programa que organiza datos en filas y columnas y permite hacer cálculos. Ejemplo: Excel, registrar las marcas de un grupo.'],0],
+[5,'Moodle es una plataforma de software libre.',VF,0],
+[0,'Flexión y extensión ocurren en el plano…',['sagital','frontal','transversal','ninguno'],0],
+[3,'La educación informal tiene currículo, evaluación y títulos oficiales.',VF,1,'Eso corresponde a la educación formal.'],
+[3,'¿Qué perspectiva sostiene que la escuela puede reproducir las desigualdades?',['Funcionalista','Del conflicto y la reproducción','Interaccionista'],1],
+[3,'Para Freire la educación puede ser un acto de liberación que desarrolla la conciencia crítica.',VF,0]];
+let tq;const UN=['Evaluación 1','Unidad 1','Unidad 1','Unidad 1','Unidad 2','Unidad 2','Unidad 1','Unidad 1','Unidad 1','Unidad 2'];
+let start=(l,auto)=>({l:l||TQ,k:0,a:[],auto,f:{},all:false,t:Date.now()});
+function quizV(){const L=qz.l,N=L.length;if(qz.k>=N)return resV();const [m,t,o,ok,why]=L[qz.k],a=qz.a[qz.k],done=a!=null;
+v.innerHTML=`<div class="qh"><button class="ib" data-zx aria-label="Salir">${i('x')}</button><div><b>Pregunta ${qz.k+1} de ${N}</b><small>${o==VF?'V/F':'Opción múltiple'}</small></div><span></span></div><div class="segs">${L.map((_,j)=>`<i class="${j<=qz.k?'on':''}"></i>`).join('')}</div><small><span class="dot" style="--h:${M[m][2]}"></span>${M[m][0]}</small><h2 class="qq">${t}</h2>`+o.map((x,j)=>{const c=!done?'':j==ok?'ok':j==a?'no':'';return `<button class="op ${c}" ${done?'disabled':`data-o="${j}"`}>${c?`<span>${i(c=='ok'?'check':'x')}</span>`:o==VF?'':`<span>${'ABCD'[j]}</span>`}${x}</button>`}).join('')+(done?`<div class="note" role="status">${i(a==ok?'circle-check':'circle-x')}<span>${a==ok?'¡Correcto!':'No era esa.'} ${why||''}</span></div><button class="btn" data-redo>${i('pencil')}Cambiar mi respuesta</button>`:'')+`<div class="dock qb"><button class="ib" data-prev aria-label="Anterior" ${qz.k?'':'disabled'}>${i('chevron-left')}</button><button class="ib" data-flag aria-label="Marcar" aria-pressed="${!!qz.f[qz.k]}">${i(qz.f[qz.k]?'flag-off':'flag')}</button><button class="btn ${done?'solid':''}" data-next>${qz.k==N-1?'Terminar':done?'Siguiente':'Saltar'}</button></div>`}
+function resV(){const L=qz.l,bad=L.map((q,k)=>[q,qz.a[k]]).filter(x=>x[1]!=x[0][3]),n=L.length-bad.length,pc=Math.round(n/L.length*100);
+qz.fin??=Date.now();const G_=Object.entries(L.reduce((g,q,k)=>{const u=UN[TQ.indexOf(q)];(g[u]??=[]).push([q,qz.a[k]==q[3]]);return g},{}));
+const extra=`<h2>Por unidad</h2><div class="card">${G_.map(([u,x])=>{const ok=x.filter(y=>y[1]).length;return `<b>${u}</b><small>${ok} de ${x.length}</small><span class="track q" style="--w:${ok/x.length*100}%;margin:4px 0 6px"></span><button class="btn" data-un="${u}">${i('rotate-ccw')}${x.length==1?'Repetir la pregunta':'Repetir las '+x.length} de ${u}</button>`}).join('')}</div><h2>Tiempo</h2><div class="card"><small>Promedio: ${Math.max(1,Math.round((qz.fin-qz.t)/1000/L.length))} s por pregunta.</small></div>`;
+const show=qz.all?L.map((q,k)=>[q,qz.a[k]]):bad;
+v.innerHTML=`<div class="card goal"><span class="ring" style="background:radial-gradient(var(--c) 58%,transparent 60%),conic-gradient(#c98410 ${pc}%,var(--l) 0)">${pc}%</span><span><b>Test terminado</b><small>Sabías ${n} de ${L.length}.</small></span></div><div class="chips c2"><button class="${qz.all?'':'on'}" data-all="0">Falladas (${bad.length})</button><button class="${qz.all?'on':''}" data-all="1">Todas (${L.length})</button></div>`+show.map(([q,a])=>{const w=a!=q[3],s=j=>(q[2]==VF?'':'ABCD'[j]+') ')+q[2][j];return `<div class="card"><b>${w?'✗':'✓'} ${q[1]}</b><small>Tu respuesta: ${a==null?'sin contestar':s(a)}</small><small>Correcta: ${s(q[3])}. ${q[4]||''}</small></div>`}).join('')+extra+(bad.length?`<button class="btn solid" data-again="bad">${i('rotate-ccw')}Repetir solo las ${bad.length} falladas</button>`:'')+`<button class="btn" data-again="all" style="margin-top:8px">${i('shuffle')}Repetir todo el test</button><button class="btn" data-zx style="margin-top:8px">Salir del test</button>`}
+const ficha=k=>{const m=M[k],[prof,w]=m[1].split(' · '),[f,h]=w.split(', ');
+return `<div class="hero subj" style="--h:${m[2]}"><small>Próxima clase</small><span class="big">${f}</span><small>${h} · en ${k<2?15:k<5?22:23} días</small></div>`
++list([row('user',C,prof,k==5?'Suplente: Indira Bravo':'Contacto y atención')])
++`<h2>Evaluaciones</h2>`+(EV[k]?list(EV[k].map(e=>row('clipboard-check',m[2],e[0],'Sin fecha',`<span class="pill">${e[1]} %</span>`))):`<div class="card center"><small>El prototipo no incluye las evaluaciones de esta materia.</small></div>`)
++`<h2>Estudiar esta materia</h2><div class="two">`+tile('book-open',m[2],'Cuaderno',(k==4?3:2)+' hojas')+tile('layers',I,'Repasar',Q[k]?Q[k]+' preguntas':'Abrir preguntas')+`</div><div class="two" style="margin-top:8px">${btn('folder','Archivos')}${btn('message-square','Preguntar')}</div>`};
+let flt=0,day=9;
+const days={9:[0,1],16:[2,3,4],17:[5,6]};
+const sum=(a)=>`<div class="card tri">${a.map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}</div>`;
+const task=(h,t,m,w)=>`<div class="task" style="--h:${h}"><div><b>${t}</b><small>${m}</small><span class="pill">${w}</span><span class="pill off">Sin fecha</span></div><button class="ib" aria-label="Poner fecha a ${t}" data-m="Poner fecha">${i('calendar-plus')}</button></div>`;
+const cls=k=>{const m=M[k],p=m[1].split(' · '),h=p[1].split(', ')[1];return `<button class="task" style="--h:${m[2]}" data-m="${m[0]}"><span class="time">${h}</span><div><b>${m[0]}</b><small>${p[0]}</small></div></button>`};
+const upcoming=()=>[[9,'Sábado 9 de enero','en 15 días'],[16,'Sábado 16 de enero','en 22 días'],[17,'Domingo 17 de enero','en 23 días']].map(d=>`<h2>${d[1]} <span class="pill">${d[2]}</span></h2>${days[d[0]].map(cls).join('')}`).join('');
+const agT=()=>`<div class="chips">${['Sin fecha','Próximas','Por anotar'].map((x,k)=>`<button class="${k==flt?'on':''}" data-f="${k}">${x}</button>`).join('')}</div>`+[
+()=>`<div class="note">${i('bell-ring')}<span>Ponles fecha y te avisamos antes de entregar.</span></div>`+task(B,'Participación, asistencia y resumen escrito','Sociedad y Educación','Vale 10 %')+task(V,'Informe de 4 pensadores','Procesos Cognitivos','Vale 15 %')+task(V,'Discusión socializada: exposición','Procesos Cognitivos','Vale 0 %')+task(V,'Producción audiovisual','Procesos Cognitivos','Vale 0 %')+btn('list','Ver todas las evaluaciones'),
+upcoming,()=>void_('pencil-line','Nada por anotar','Aquí verás las evaluaciones que esperan nota.')][flt]();
+let agS=()=>`<div class="card week">${[['L',21],['M',22],['X',23],['J',24],['V',25],['S',26],['D',27]].map(d=>`<div class="${d[1]==25?'on':''}"><small>${d[0]}</small>${d[1]}</div>`).join('')}</div>`+void_('coffee','Semana libre','No hay clases del 21 al 27 de diciembre.')+`<h2>Lo siguiente <span class="pill">en 15 días</span></h2>`+days[9].map(cls).join('');
+let agM=()=>{let c='LMXJVSD'.split('').map(x=>`<small>${x}</small>`).join('')+'<span></span>'.repeat(4);for(let d=1;d<=31;d++)c+=`<button class="d ${d==day?'on':''}" data-d="${d}" aria-label="${d} de enero">${d}<span>${(days[d]||[]).map(k=>`<i style="background:${M[k][2]}"></i>`).join('')}</span></button>`;
+return `<div class="card"><h2 style="margin:0 2px 8px">Enero 2027</h2><div class="month">${c}</div></div><h2>${day} de enero</h2>`+(days[day]?days[day].map(cls).join(''):void_('calendar','Día libre','No hay clases anotadas.'))};
+P.Agenda=['calendar',()=>seg([['Tareas','square-check'],['Semana','calendar-range'],['Mes','calendar']])+(sub==0?sum([['Sin fecha','4 tareas'],['Para hoy','0'],['Próxima clase','15 días']])+agT():sub==1?agS():agM())];
+const BK={Herramientas:'Hoy',Logros:'Hoy',Simulador:'Materias'};
+const lg=([t,d,a,b])=>`<div class="card lg">${ic(a>=b?'trophy':'lock',a>=b?G:'#66708a')}<div><b>${t}</b><small>${a>=b?'Logrado':a+' de '+b} · ${d}</small>${a>=b?'':`<span class="track q" style="--w:${a/b*100}%"></span>`}</div></div>`;
+P.Logros=['trophy',()=>`<div class="card goal"><span class="ring">26%</span><span><b>6 de 23 logros</b><small>Lo más cerca: tres días repasando</small></span></div>`+[['Notas y materias',[['Primera nota','notas anotadas',1,1],['Diez notas','notas anotadas',5,10],['Materia terminada','materias con todas sus notas',0,1],['Tres materias aprobadas','materias aprobadas',0,3]]],['Repaso',[['Tres días repasando','días seguidos, mejor racha',2,3],['Cien repasos','repasos hechos',58,100],['Una semana repasando','mejor racha',2,7]]],['Estudio',[['Nivel 5','tu nivel de estudiante',1,1],['Una semana estudiando','días seguidos',3,7],['Diez horas de estudio','horas estudiadas',0,10]]]].map(g=>`<h2>${g[0]}</h2>`+g[1].map(lg).join('')).join('')];
+T.Logros=['Logros','Lo que has conseguido con tu estudio'];
+P.Simulador=['flask-conical',()=>`<div class="note">${i('info')}<span>Escribe con cuántos puntos (de 100) terminarías. Deja vacías las que no quieras probar. No se guarda nada.</span></div>`+M.map((m,k)=>`<label class="card sim" style="--h:${m[2]}"><span><b>${m[0]}</b><small>${k==1?2:4} créditos</small></span><input type="number" min="0" max="100" inputmode="numeric" placeholder="pts" data-cr="${k==1?2:4}"></label>`).join('')+`<div class="card center" role="status"><small>Tu promedio quedaría en</small><span class="big" id="sp">—</span></div>`];
+T.Simulador=['Simulador de honores','Prueba notas finales sin guardar nada'];
+document.addEventListener('input',e=>{if(!e.target.dataset.cr)return;let s=0,c=0;v.querySelectorAll('[data-cr]').forEach(x=>{if(x.value!==''){const n=Math.min(100,Math.max(0,+x.value));s+=n*x.dataset.cr;c+=+x.dataset.cr}});sp.textContent=c?(s/c).toFixed(2).replace('.',','):'—'});
+let tab='Repasar',sub=0,tm;
+function draw(){hd.innerHTML=(BK[tab]?`<button class="ib" aria-label="Volver" data-go="${BK[tab]}">${i('arrow-left')}</button>`:'')+`<div><h1>${T[tab][0]}</h1><small>${T[tab][1]}</small></div><button class="ib" aria-label="${tab=='Hoy'?'Buscar':'Agregar'}" data-m="${tab=='Hoy'?'Buscar':'Agregar'}">${i(tab=='Hoy'?'search':'plus')}</button><button class="ib" aria-label="Cambiar tema" data-th>${i('moon')}</button><button class="ib" aria-label="Ajustes" data-m="Ajustes">${i('settings')}</button>`;
+if(tab=='Estudiar')hd.querySelector('[data-m="Agregar"]').remove();if(tab!='Hoy')hd.querySelector('[data-th]').remove();if(BK[tab])hd.querySelectorAll('[data-m],[data-th]').forEach(e=>e.remove());v.innerHTML=P[tab][1]();n.innerHTML=Object.keys(P).slice(0,5).map(k=>`<button class="${k==tab||(BK[tab]&&k==(tab=='Simulador'?'Materias':'Hoy'))?'on':''}" data-go="${k}">${i(P[k][0])}${k}</button>`).join('');if(sel!=null){hd.innerHTML=`<button class="ib" aria-label="Volver" data-back>${i('arrow-left')}</button><div><h1 class="long">${M[sel][0]}</h1></div>`;v.innerHTML=ficha(sel)}cm.hidden=chat==null;n.hidden=chat!=null;if(chat!=null)chatV();if(qz)quizV();if(nb!=null)nbV();v.classList.toggle('ico',false);v.querySelectorAll('.seg button').forEach(b=>b.ariaLabel=b.textContent);window.lucide&&lucide.createIcons();v.querySelector('.sems .on')?.scrollIntoView({block:'nearest',inline:'nearest'})}
+document.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.nb){nb=+d.nb;draw();v.scrollTop=0}else if('nbx'in d){nb=null;draw()}else if(d.hj){hj=+d.hj;vp=false;draw()}else if('hjx'in d){hj=null;draw()}else if(d.vp){vp=d.vp=='1';draw()}else if(d.ns){ns=+d.ns;draw()}else if('menu'in d){menu=!menu;draw()}else if('open'in d){abrir=!abrir;draw()}else if(d.day){dia=+d.day;draw()}else if(d.mes){mes=Math.min(11,Math.max(0,mes+ +d.mes));dia=1;draw()}else if(d.un){qz=start(qz.l.filter(q=>UN[TQ.indexOf(q)]==d.un),qz.auto);draw();v.scrollTop=0}else if(d.pg){pg=+d.pg;draw();v.scrollTop=0}else if('fil'in d){fil=!fil;draw()}else if(d.z){qz=start(0,v.querySelector('.sw input')?.checked??true);draw();v.scrollTop=0}else if(d.o){const s=qz,k=s.k;s.a[k]=+d.o;draw();if(s.auto&&k<s.l.length-1)s.tm=setTimeout(()=>{if(qz==s&&s.k==k){s.k++;draw();v.scrollTop=0}},1000)}else if('next'in d){clearTimeout(qz.tm);qz.k++;draw();v.scrollTop=0}else if('prev'in d){clearTimeout(qz.tm);qz.k--;qz.auto=false;draw()}else if('redo'in d){clearTimeout(qz.tm);delete qz.a[qz.k];draw()}else if('flag'in d){qz.f[qz.k]=!qz.f[qz.k];draw()}else if(d.all){qz.all=d.all=='1';draw()}else if(d.again){qz=start(d.again=='bad'?qz.l.filter((q,k)=>qz.a[k]!=q[3]):qz.l,qz.auto);draw();v.scrollTop=0}else if('zx'in d){qz=null;draw()}else if('retry'in d){think()}else if(d.sem){sem=+d.sem;draw()}else if(d.ch){chat=+d.ch;draw()}else if('new'in d){CH.unshift(['Chat nuevo','Hoy','Vacío',I,[]]);chat=0;draw()}else if(d.q){send(d.q)}else if('send'in d){send(tx.value);tx.value=''}else if('back'in d&&chat!=null){chat=null;draw()}else if(d.k){sel=+d.k;draw();v.scrollTop=0}else if('back'in d){sel=null;draw()}else if('th'in d)document.documentElement.toggleAttribute('data-d');else if(d.go){nb=null;hj=null;qz=null;sel=null;tab=d.go;sub=0;pg=0;draw();v.scrollTop=0}else if(d.s){sub=+d.s;pg=0;draw()}else if(d.f){flt=+d.f;draw()}else if(d.d){day=+d.d;draw()}else if('c'in d){[...b.parentNode.children].forEach(x=>{x.classList.toggle('on',x==b);x.setAttribute('aria-pressed',x==b)});if(window.res&&b.closest('#cu'))res.textContent='Empezar test · '+(b.textContent=='Todas'?'todas las':b.textContent)+' preguntas'}else if(d.m)abrir_(d.m,b)};
+if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.setAttribute('data-d','');draw();
+const MENU={Ajustes:['Respaldo','Mis datos personales','Notas y asistencia','Hojas y PDF','UPEL Carúpano','Exportar e importar','Convertir a PDF','Tutor IA','Prompts para la IA','Apariencia','Avisos y sonido','Licencia y planes','Ayuda','Acerca de la app'],
+Respaldo:['Completo con archivos','Elegir carpeta','Restaurar un respaldo','Papelera','Revisar mis datos','Borrar todo y empezar de cero'],
+'Exportar e importar':['Importar evaluaciones','Importar horario','Importar preguntas','Constancia de notas','Horario en PDF','Excel con todo','Compartir mi semestre'],
+'Convertir a PDF':['Fotos o imágenes a PDF','Word a PDF','Excel a PDF','PowerPoint a PDF','Página web (HTML) a PDF','Texto o CSV a PDF'],
+'UPEL Carúpano':['Cómo se estudia','Contacto y dirección','Fuente'],Ayuda:['Guía rápida','¿Los avisos no llegan a tiempo?'],
+Ideas:['¿Qué tengo esta semana?','¿Cuánto necesito?','¿En qué voy peor?','Crear preguntas'],
+Adjuntar:['Tomar una foto','Elegir un archivo'],Opciones:['Cambiar el nombre','Borrar el chat'],'Opciones de la hoja':['Compartir la hoja','Exportar a PDF','Borrar la hoja']};
+const FORM={'Mis datos personales':['Nombre','Carrera','Período'],'Notas y asistencia':['Total de puntos','Para aprobar','Mi meta'],'Hojas y PDF':['Mi grupo','Frase'],'Tutor IA':['Materia','Unidad (opcional)','Cuántas preguntas'],'Prompts para la IA':['Tipo de trabajo','Materia','Tema del trabajo'],Agregar:['Título','Fecha','Detalle'],'Poner fecha':['Fecha'],'Poner las evaluaciones':['Evaluación','Porcentaje','Fecha'],'Nueva tarjeta V/F u opción múltiple':['Pregunta','Respuesta correcta','Otras opciones'],'Planificar una clase':['Tema','Grado o grupo','Objetivo'],'Cambiar el nombre':['Nombre nuevo'],'Configurar la IA':['Clave (no escribas una real aquí)']};
+const extra={};let sh=null;
+const cierra=()=>{sh?.remove();sh=null};
+const avisa=t=>{toast.textContent=t;toast.className='on';clearTimeout(tm);tm=setTimeout(()=>toast.className='',1600)};
+function abrir_(t,b){
+if(t=='Copiar'){navigator.clipboard?.writeText(b.closest('.msg')?.childNodes[0]?.textContent||'').catch(()=>{});return avisa('Copiado')}
+if(t=='Pensar más'){const on=b.getAttribute('aria-pressed')!='true';b.setAttribute('aria-pressed',on);return avisa('Pensar más: '+(on?'activado':'desactivado'))}
+if(t=='Escuchar muestra'){if(!window.speechSynthesis)return avisa('Este navegador no tiene voz');const u=new SpeechSynthesisUtterance('Hola, soy la voz del narrador.');u.lang='es';u.rate=rate/10;speechSynthesis.cancel();return speechSynthesis.speak(u)}
+if(MENU.Ideas.includes(t)){cierra();if(chat!=null)send(t);return}
+if(t.startsWith('Borrar')){return hoja(t,'<div class="card">Es un prototipo: no se borra nada real.</div>'+ok('Entendido'))}
+if(MENU[t])return hoja(t,list(MENU[t].map(x=>row('chevron-right',I,x,''))));
+if(t=='Apariencia')return hoja(t,'<button class="btn" data-th>Cambiar claro u oscuro</button>'+ok('Listo'));
+if(t=='Avisos y sonido')return hoja(t,['Aviso diario de repaso','Sonido del pomodoro'].map(x=>`<label class="card sw"><b>${x}</b><input type="checkbox"></label>`).join('')+ok('Guardar'));
+if(t=='Buscar'){hoja(t,'<input class="sl" id="bq" placeholder="Buscar materia">'+M.map((m,k)=>`<button class="btn" data-k="${k}" data-fin>${m[0]}</button>`).join(''));return}
+if(t.startsWith('Nuevas por día'))return hoja('Nuevas por día',['5','10','20','30'].map(n=>`<button class="btn" data-ok="Nuevas por día: ${n}">${n}</button>`).join(''));
+const F=FORM[t]||(/^(Crear|Escribir|Agregar)/.test(t)?FORM.Agregar:null);
+if(F)return hoja(t,F.map(x=>`<input class="sl" data-f aria-label="${x}" placeholder="${x}">`).join('')+ok('Guardar',t));
+hoja(t,`<div class="card center">${ic('construction',A)}<small>Esta pantalla todavía no está diseñada con detalle. La completo cuando revisemos su bloque.</small></div>`+ok('Cerrar'))}
+const ok=(x,t)=>`<button class="btn solid" data-ok="${t?'':x=='Guardar'?'Guardado':''}" ${t?'data-save':''}>${x}</button>`;
+function hoja(t,h){cierra();sh=document.createElement('div');sh.id='sh';sh.innerHTML=`<div role="dialog" aria-label="${t}"><h2>${t}<button class="ib" data-cerrar aria-label="Cerrar">${i('x')}</button></h2>${h}</div>`;document.querySelector('.ph').append(sh);window.lucide&&lucide.createIcons()}
+document.addEventListener('click',e=>{if(!sh)return;const b=e.target.closest('button');if(e.target==sh||b&&('cerrar'in b.dataset||'fin'in b.dataset))return cierra();if(!b||!('ok'in b.dataset))return;
+if('save'in b.dataset){const x=[...sh.querySelectorAll('[data-f]')].map(n=>n.value.trim()).filter(Boolean);if(!x.length)return avisa('Escribe al menos un dato');(extra[tab]??=[]).push((sh.firstChild.getAttribute('aria-label'))+': '+x.join(' · '));cierra();draw();avisa('Guardado')}else{const m=b.dataset.ok;cierra();if(m)avisa(m)}});
+document.addEventListener('input',e=>{if(e.target.id=='bq')sh.querySelectorAll('[data-fin]').forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(e.target.value.toLowerCase()))});
+const draw0=draw;draw=()=>{draw0();if(extra[tab]&&!qz&&chat==null&&sel==null&&nb==null){v.insertAdjacentHTML('beforeend',`<h2>Agregado por ti</h2>`+extra[tab].map(x=>`<div class="card">${esc(x)}</div>`).join(''))}};
+
+/* ===== v6: Agenda, Materias y herramientas ===== */
+const ir=(t,s=0)=>{cierra();nb=null;hj=null;qz=null;sel=null;chat=null;pg=0;tab=t;sub=s;draw();v.scrollTop=0};
+const nota=(n,t)=>`<div class="note">${i(n)}<span>${t}</span></div>`;
+const sub2=(a,on,attr)=>`<div class="chips c${a.length}" style="margin-top:0">${a.map((x,k)=>`<button class="${k==on?'on':''}" data-${attr}="${k}" aria-pressed="${k==on}">${x}</button>`).join('')}</div>`;
+const fld=(t,id,m='decimal')=>`<input class="sl" id="${id}" inputmode="${m}" placeholder="${t}" aria-label="${t}">`;
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const clasesDe=f=>f.getFullYear()==2027&&f.getMonth()==0?days[f.getDate()]||[]:[];
+
+/* Agenda */
+let aw=0,am=0,adia=25;
+agS=()=>{const L=new Date(2026,11,21+aw*7),D=[0,1,2,3,4,5,6].map(k=>new Date(L.getFullYear(),L.getMonth(),L.getDate()+k)),corto=f=>f.getDate()+' '+MESES[f.getMonth()].slice(0,3);
+const hay=D.filter(f=>clasesDe(f).length);
+return `<div class="card"><div class="qh"><button class="ib" data-aw="-1" aria-label="Semana anterior" ${aw<=0?'disabled':''}>${i('chevron-left')}</button><div><b>${corto(D[0])} – ${corto(D[6])}</b><small>${aw?'':'Esta semana'}</small></div><button class="ib" data-aw="1" aria-label="Semana siguiente" ${aw>=4?'disabled':''}>${i('chevron-right')}</button></div><div class="week" style="margin-top:8px">${D.map((f,k)=>`<div class="${!aw&&f.getDate()==25?'on':''}"><small>${'LMXJVSD'[k]}</small>${f.getDate()}</div>`).join('')}</div></div>`
++btn('calendar-range','Próximos semestres')+'<div style="height:8px"></div>'+nota('user-check','Asistencia: aún sin marcar')
++(hay.length?hay.map(f=>`<h2>${'Domingo Lunes Martes Miércoles Jueves Viernes Sábado'.split(' ')[f.getDay()]} ${corto(f)}</h2>`+clasesDe(f).map(cls).join('')).join(''):void_('coffee',aw?'Sin clases esta semana':'Semana libre','Vuelves el sábado 9 de enero.')+(aw?'':`<h2>Lo siguiente <span class="pill">en 15 días</span></h2>`+days[9].map(cls).join('')))};
+agM=()=>{const f=new Date(2026,11+am,1),N=new Date(2026,12+am,0).getDate(),m=MESES[f.getMonth()];
+let c='LMXJVSD'.split('').map(x=>`<small>${x}</small>`).join('')+'<span></span>'.repeat((f.getDay()+6)%7);
+const marcas=d=>am==1?(days[d]||[]).map(k=>M[k][2]):am==0&&[5,6,12].includes(d)?[I]:[];
+for(let d=1;d<=N;d++)c+=`<button class="d ${d==adia?'on':''}" data-ad="${d}" aria-label="${d} de ${m}" ${am==0&&d==25?'aria-current="date" style="text-decoration:underline"':''}>${d}<span>${marcas(d).map(h=>`<i style="background:${h}"></i>`).join('')}</span></button>`;
+const cl=am==1?days[adia]:null;
+return `<div class="card"><div class="qh"><button class="ib" data-am="-1" aria-label="Mes anterior" ${am<=0?'disabled':''}>${i('chevron-left')}</button><div><b>${m[0].toUpperCase()+m.slice(1)} ${f.getFullYear()}</b></div><button class="ib" data-am="1" aria-label="Mes siguiente" ${am>=2?'disabled':''}>${i('chevron-right')}</button></div><div class="month" style="margin-top:8px">${c}</div></div><h2>${adia} de ${m}${am==0&&adia==25?' · hoy':''}</h2>`
++(cl?cl.map(cls).join(''):void_('calendar',marcas(adia).length?'Hay actividad':'Día libre',marcas(adia).length?'El prototipo no incluye el detalle de este día.':'No hay nada anotado.'))};
+
+/* Materias: notas y carrera */
+let nt=0;const PTS={3:30,6:30};
+const notas0=notasV;
+notasV=()=>{const t=sub2(['Resumen','Metas','Períodos'],nt,'nt');
+if(nt==1)return t+nota('flag','Tu meta actual es 80 de 100.')+list(M.map((m,k)=>row(MI[k],m[2],m[0],(PTS[k]||0)+' de 100 · faltan '+(80-(PTS[k]||0))+' para la meta','<span></span>').replace('data-m=',`data-k="${k}" data-x=`)))+btn('pencil','Cambiar mi meta');
+if(nt==2)return t+`<div class="card"><small>Tendencia de tu promedio</small><span class="big">100 %</span><small>Se mantiene desde el 22 dic 2026.</small></div><h2>Comparar períodos</h2><div class="card"><b>2026-2</b><small>7 materias · 26 créditos · 0 cerradas</small></div>`+list([row('archive',C,'Cerrar este período','Guarda una foto de tus notas')]);
+return t+notas0().split('<h2>Por materia</h2>')[0]+`<h2>Puntos por materia</h2><div class="card">${M.map((m,k)=>`<div style="padding:6px 0"><div style="display:flex;justify-content:space-between;gap:8px"><b>${m[0]}</b><small>${PTS[k]||0} de 100</small></div><span class="track q" style="--w:${PTS[k]||0}%;margin:4px 0 0"></span></div>`).join('')}</div><button class="btn" data-go="Simulador">${i('flask-conical')}Simulador de honores</button>`};
+const S2=['Práctica Profesional I','Teoría y Práctica de la Motricidad Humana','Psicología del Aprendizaje','Pensamiento Filosófico y Pedagógico','Expresión Oral y Escrita'];
+carV=()=>`<div class="hero"><span class="tag">En curso</span><small>Tu carrera</small><span class="big">Semestre 1</span> de 8<div class="steps">${[1,2,3,4,5,6,7,8].map(n=>`<span class="${n==1?'on':''}">${n}</span>`).join('')}</div><small>0 % aprobado · terminarías hacia 2031-1</small></div>`
++sum([['En curso','26 créditos'],['Por cursar','189 créditos'],['Del plan','215 créditos']])
++`<h2>Semestre por semestre</h2>`+['Primer','Segundo','Tercer','Cuarto','Quinto','Sexto','Séptimo','Octavo'].map((x,k)=>{const d=['7 materias · 26 créditos','8 materias · 30 créditos','8 materias · 28 créditos'][k],l=k==0?M.map(m=>m[0]):k==1?S2:[];
+return `<details class="card"><summary><b>${x} semestre</b><small>${d||'Toca para abrir'}${k?'':' · En curso'}</small></summary>${l.map(n=>`<small style="padding:4px 0">• ${n}</small>`).join('')||'<small>El video no muestra sus materias.</small>'}${k==1?'<small>Se ven 5 de 8 en el video.</small>':''}</details>`}).join('')
++`<h2>Explorar</h2>`+list([row('list-plus',B,'Elegir de mi carrera','Agrega materias del plan'),row('scroll-text',V,'Reglamento UPEL','Consulta las normas'),row('calendar-clock',G,'Mi horario','Tus clases por día')]);
+
+/* Portafolio: ficha de archivo */
+const FILES={'Investigación I · Video presentación':'39,2 KB','Guion para grabar estilo televisión':'90,9 KB'};let file='';
+P.Archivo=['file',()=>`<div class="card goal">${ic('presentation','#d0662b')}<span><b>${file}</b><span class="pill">PPTX</span></span></div><div class="card">${[['Materia','Investigación I'],['Unidad','Evaluación 1'],['Fecha','11 dic 2026'],['Tamaño',FILES[file]]].map(x=>`<div style="display:flex;justify-content:space-between;padding:5px 0"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}</div>`+btn('file-text','Abrir aquí','solid')+`<div class="two" style="margin-top:8px">${btn('share-2','Compartir')}${btn('folder','Ver su carpeta')}${btn('pencil','Datos')}${btn('copy','Duplicar')}</div><div style="height:8px"></div>`+btn('trash-2','Borrar archivo')];
+T.Archivo=['Archivo','Portafolio'];BK.Archivo='Materias';
+
+/* Profesores */
+P.Profesores=['user',()=>nota('info','Toca un profesor para agregar su correo, teléfono y horario de atención.')+list(M.map((m,k)=>row('user',m[2],m[1].split(' · ')[0],m[0]+' · sin datos de contacto').replace(/data-m="[^"]*"/,`data-prof="${k}"`)))];
+T.Profesores=['Profesores','Contacto y materias de cada uno'];BK.Profesores='Herramientas';
+
+/* Prácticas */
+const J=[];
+P['Prácticas']=['briefcase',()=>{const h=J.reduce((a,x)=>a+x,0);return `<div class="hero"><small>Horas acumuladas</small><span class="big">${String(h).replace('.',',')} h</span><small>${J.length} ${J.length==1?'jornada':'jornadas'} · 0 planificaciones entregadas</small></div><div class="card">${fld('Horas de la jornada','hj_')}<button class="btn solid" data-jornada>${i('plus')}Anotar jornada</button></div>`+btn('pencil','Escuela, tutor y evaluación')+'<div style="height:8px"></div>'+btn('file-text','Crear informe')}];
+T['Prácticas']=['Mis prácticas','Horas, planificaciones y docente guía'];BK['Prácticas']='Herramientas';
+
+/* Educación Física */
+let ef=2,res_='';
+P['Ed. Física']=['dumbbell',()=>`<div class="seg" style="flex-wrap:wrap">${[['Plan','clipboard'],['Pulso','heart'],['IMC','scale'],['Pruebas','timer'],['Equipos','users'],['Circuito','repeat']].map((x,k)=>`<button style="flex:1 0 33%" class="${k==ef?'on':''}" data-ef="${k}">${i(x[1])}${x[0]}</button>`).join('')}</div>`+(ef==2?`<div class="card">${fld('Peso (kg)','a')}${fld('Estatura (1,72 o 172)','b')}<button class="btn solid" data-calc>Calcular IMC</button></div>`:ef==4?`<div class="card">${fld('Cuántos estudiantes','a','numeric')}${fld('Cuántos equipos','b','numeric')}<button class="btn solid" data-calc>Armar equipos</button></div>`:ef==1?`<div class="card">${fld('Latidos contados en 15 segundos','a','numeric')}<button class="btn solid" data-calc>Calcular pulso</button></div>`:void_('construction','Por diseñar','El video no muestra esta pestaña.'))+(res_?`<div class="note" role="status">${i('calculator')}<span>${res_}</span></div>`:'')];
+T['Ed. Física']=['Educación Física','Plan de clase, pulso, IMC y pruebas'];BK['Ed. Física']='Herramientas';
+const calc=()=>{const n=id=>parseFloat((document.getElementById(id)?.value||'').replace(',','.')),a=n('a'),b=n('b'),dec=x=>x.toFixed(1).replace('.',',');
+if(ef==1)return a>0?`${Math.round(a*4)} latidos por minuto.`:'Escribe los latidos contados.';
+if(!(a>0&&b>0))return 'Completa los dos datos con números mayores que cero.';
+if(ef==2){const m=b>3?b/100:b;return `IMC: ${dec(a/(m*m))}. Es una referencia para adultos, no un diagnóstico.`}
+if(!Number.isInteger(a)||!Number.isInteger(b)||b>a)return 'Usa números enteros, sin más equipos que estudiantes.';
+const q=Math.floor(a/b),r=a%b;return r?`${r} ${r==1?'equipo':'equipos'} de ${q+1} y ${b-r} de ${q}.`:`${b} ${b==1?'equipo':'equipos'} de ${q}.`};
+
+/* Rutas: lo que antes mostraba «sin diseñar» */
+const abrir0=abrir_;
+abrir_=(t,b)=>{
+const R_={'Mes':['Agenda',2],'Tareas':['Agenda',0],'Notas':['Materias',1],'Materias':['Materias',0],'Plan':['Materias',2],'Plan de carrera':['Materias',2],'Mi horario':['Agenda',1],'Portafolio':['Materias',3],'Archivos':['Materias',3],'Ver su carpeta':['Materias',3],'Preguntar':['Estudiar',2],'Preguntar IA':['Estudiar',2],'Repaso del día':['Repasar',0],'Profesores':['Profesores'],'Ed. Física':['Ed. Física'],'Prácticas':['Prácticas'],'Diario de práctica':['Prácticas']};
+if(R_[t])return ir(...R_[t]);
+if(t=='Convertir')t='Convertir a PDF';
+if(FILES[t]){file=t;return ir('Archivo')}
+if(t=='Cuaderno'&&sel!=null){const k=sel;ir('Estudiar');nb=k;return draw()}
+if(t=='Repasar'&&sel!=null)return ir('Repasar');
+if(t=='Próximos semestres')return hoja(t,nota('info','Estimado, no oficial. Confírmalo cuando salga el horario.')+`<div class="card"><b>Semestre 2 · 2027-1</b>${S2.map(x=>`<small style="padding:3px 0">• ${x}</small>`).join('')}</div>`+ok('Cerrar'));
+if(t=='Cambiar mi meta')return hoja(t,'<input class="sl" data-f aria-label="Mi meta" placeholder="Mi meta">'+ok('Guardar',t));
+return abrir0(t,b)};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+if(d.aw){aw+=+d.aw;draw()}else if(d.am){am+=+d.am;adia=am?(am==1?9:1):25;draw()}else if(d.ad){adia=+d.ad;draw()}else if(d.nt){nt=+d.nt;draw()}else if(d.ef){ef=+d.ef;res_='';draw()}
+else if('calc'in d){res_=calc();const x=['a','b'].map(k=>document.getElementById(k)?.value);draw();['a','b'].forEach((k,j)=>{const n=document.getElementById(k);if(n)n.value=x[j]||''})}
+else if('jornada'in d){const h=parseFloat(document.getElementById('hj_').value.replace(',','.'));if(!(h>0&&h<=24))return avisa('Escribe entre 0 y 24 horas');J.push(h);draw();avisa('Jornada anotada')}
+else if(d.prof){const n=M[+d.prof][1].split(' · ')[0],t='Contacto de '+n;FORM[t]=['Correo','Teléfono','Horario de atención'];abrir0(t)}});
+
+/* ===== v7: Repasar, Estudiar y Ajustes ===== */
+/* El test respeta materia, unidad, tipo, cantidad y tiempo */
+let lastZ='';
+const elegidas=()=>{const s=v.querySelectorAll('select.sl');if(lastZ!='Test'||s.length<2)return {l:TQ,min:0};
+const m=s[0].value,u=s[1].value,on=[...v.querySelectorAll('.card .chips')].map(c=>c.querySelector('.on')?.textContent||''),tipo=on[0],n=on[1],min=parseInt(on[2])||0;
+let l=TQ.filter((q,k)=>(m=='Todas'||M[q[0]][0]==m)&&(u=='Todas'||UN[k]==u)&&(tipo=='Solo V/F'?q[2]==VF:tipo!='Desarrollo'));
+return {l:n=='Todas'?l:l.slice(0,+n||10),min}};
+start=(l,auto)=>{const c=l?{l,min:0}:elegidas(),o={l:c.l,k:0,a:[],auto,f:{},all:false,t:Date.now(),lim:c.min?Date.now()+c.min*6e4:0};return o};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b?.dataset.z)return;lastZ=b.dataset.z;
+if(lastZ=='Test'&&!elegidas().l.length){e.stopPropagation();avisa('El prototipo no tiene preguntas con ese filtro')}},true);
+const reloj=()=>{const el=document.getElementById('reloj');if(!qz?.lim||qz.k>=qz.l.length)return;const s=Math.ceil((qz.lim-Date.now())/1000);
+if(s<=0){clearTimeout(qz.tm);qz.k=qz.l.length;draw();return avisa('Se acabó el tiempo')}if(el)el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+setInterval(reloj,1000);
+const quiz0=quizV;quizV=()=>{quiz0();if(qz.lim&&qz.k<qz.l.length){v.querySelector('.qh>span').id='reloj';reloj()}};
+/* Progreso se actualiza al terminar un test */
+const hecho={hoy:0,n:0};
+const res0=resV;resV=()=>{res0();if(!qz.contado){qz.contado=1;const c=qz.a.filter(x=>x!=null).length;if(c){hecho.hoy+=c;hecho.n++;const p=Math.round(qz.l.filter((q,k)=>qz.a[k]==q[3]).length/qz.l.length*100);PG[3][3]='Último test: '+p+' %'}}};
+const repP0=repP;
+repP=()=>{if(pg)return repP0();return `<div class="two" style="grid-template-columns:repeat(3,1fr)">${[['flame',A,hecho.hoy?1:0,'Días seguidos'],['circle-check',G,hecho.hoy,'Repasos hoy'],['history',I,58+hecho.hoy,'En total']].map(x=>`<div class="card" style="display:block">${ic(x[0],x[1])}<span class="big" style="display:block;font-size:24px">${x[2]}</span><small>${x[3]}</small></div>`).join('')}</div>`+list(PG.map((p,k)=>row(p[1],p[2],p[0],p[3]).replace('data-m=',`data-pg="${k+1}" data-x=`)))};
+
+/* Banco: filtros rápidos y buscador */
+let bf=0;const repB0=repB;
+repB=()=>{let h=repB0().replace(/<button class="pill[^"]*" data-m="(Todas 195|Vencidas y nuevas 195|Nuevas)">[^<]*<\/button>/g,'').replace('<div class="scr"></div>',`<div class="scr">${['Todas 195','Vencidas y nuevas 195','Nuevas 146'].map((x,k)=>`<button class="pill ${k==bf?'':'off'}" data-bf="${k}" aria-pressed="${k==bf}">${x}</button>`).join('')}</div>`);
+if(bf==2&&!fil){h=h.replace('195 preguntas · 7 materias','146 de 195 preguntas');for(const [k,n] of [[3,25],[4,40]])h=h.replace(new RegExp(`(<b>${M[k][0]}</b><small>)[^<]*`),`$1${n} preguntas nuevas`);h=h.replace(/(<small>)\d+ preguntas · \d+ para hoy · 0 %|(<small>)Toca para abrir · 0 %/g,'<small>El video no muestra cuántas son nuevas')}return h};
+document.addEventListener('input',e=>{if(e.target.getAttribute('aria-label')!='Buscar en mis preguntas')return;const n=x=>x.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();v.querySelectorAll('details').forEach(d=>d.hidden=!n(d.querySelector('b').textContent).includes(n(e.target.value)))});
+
+/* Estudiar: más opciones, voz y narrar */
+const pre0=preV;
+preV=()=>pre0()+`<h2>Más opciones</h2>`+list([row('history',I,'Lo último que guardó','Puedes deshacer'),row('folder',B,'Unidad sugerida','47 por revisar'),row('circle-help',A,'Dudas sin respuesta','1 para tu tutor')]);
+let pausa=5,voz='Sebastián',texto='';const audios=[];
+const voz0=vozV;
+vozV=()=>{let h=voz0().replace('<h2>Estilo</h2>',`<h2>Estilo</h2>`);
+for(const [t,n] of [['Cuento','book-open'],['Normal','user'],['Dramático','clapperboard'],['Rápido','gauge']])h=h.replace(`data-c>${t}<`,`data-c>${i(n)}<br>${t}<`);
+return h.replace(/<button class="row" data-m="Pausa entre escenas">.*?<\/button>/,`<div class="row" style="display:block"><label for="pau"><b>Pausa entre escenas</b><small id="pv">${(pausa/10).toFixed(1).replace('.',',')} s</small></label><input type="range" id="pau" min="0" max="20" value="${pausa}" style="--v:${pausa*5}%"></div>`)};
+narV=()=>`<div class="seg">${[['Narrar','circle-play'],['Voz','sliders-horizontal'],['Guardadas','folder']].map((x,k)=>`<button class="${k==ns?'on':''}" data-ns="${k}">${i(x[1])}${x[0]}</button>`).join('')}</div>`+(ns==0?`<textarea class="sl" id="nar" rows="8" aria-label="Texto a narrar" placeholder="Pega o escribe el texto a narrar" style="padding:12px">${esc(texto)}</textarea><button class="btn solid" data-narrar>${i('play')}Narrar</button><button class="btn" data-parar style="margin-top:8px">${i('square')}Detener</button>`
+:ns==1?vozV()+`<h2>Ajustes finos</h2><div class="card"><label class="sw"><span><b>Saltar [indicaciones] y (apuntes)</b><small>No lee lo que va entre corchetes, paréntesis o llaves.</small></span><input type="checkbox" id="salt"></label></div>`
+:audios.length?list(audios.map((a,k)=>`<button class="row" data-oir="${k}">${ic('audio-lines',V)}<div><b class="prev">${esc(a)}</b><small>Toca para escuchar</small></div></button>`)):void_('audio-lines','Aún no hay narraciones guardadas','Lo que narres aparece aquí.'));
+let salta=false;
+const decir=t=>{if(!window.speechSynthesis)return avisa('Este navegador no tiene voz');const u=new SpeechSynthesisUtterance(salta?t.replace(/\[[^\]]*\]|\([^)]*\)|\{[^}]*\}/g,''):t);u.lang='es';u.rate=rate/10;speechSynthesis.cancel();speechSynthesis.speak(u)};
+document.addEventListener('input',e=>{const t=e.target;if(t.id=='nar')texto=t.value;if(t.id=='salt')salta=t.checked;if(t.id=='pau'){pausa=+t.value;t.style.setProperty('--v',pausa*5+'%');pv.textContent=(pausa/10).toFixed(1).replace('.',',')+' s'}});
+
+/* Ajustes como pantalla */
+let desde='Hoy';
+const AJ=[['Tus datos',[['user',I,'Mis datos personales','Nombre, carrera y período'],['star',G,'Notas y asistencia','Puntos, mínimo y meta'],['file-text',V,'Hojas y PDF','Grupo y frase']]],
+['Archivos y respaldo',[['shield-check',G,'Respaldo','Copias, restaurar y papelera'],['arrow-left-right',B,'Exportar e importar','Horario, preguntas y constancias'],['file-down',V,'Convertir a PDF','Fotos, Word, Excel y más']]],
+['Inteligencia artificial',[['bot',I,'Tutor IA','Preguntas por materia'],['wand-sparkles',V,'Prompts para la IA','Para tus trabajos']]],
+['La app',[['moon',B,'Apariencia','Claro u oscuro'],['bell',A,'Avisos y sonido','Repaso y pomodoro'],['school',R,'UPEL Carúpano','Cómo se estudia y contacto'],['key-round',C,'Licencia y planes','Tu plan'],['circle-help',G,'Ayuda','Guía y avisos'],['info','#66708a','Acerca de la app','Versión y créditos']]]];
+P.Ajustes=['settings',()=>AJ.map(g=>`<h2>${g[0]}</h2>`+list(g[1].map(x=>row(...x)))).join('')];
+T.Ajustes=['Ajustes','Tu app, a tu manera'];
+const draw1=draw;draw=()=>{draw1();if(tab=='Ajustes')n.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.go==desde));v.querySelectorAll('.chips br').forEach(x=>x.parentNode.style.cssText='display:grid;justify-items:center;padding:8px 0;border-radius:14px');v.querySelectorAll('.chips br').forEach(x=>x.remove())};
+
+const abrir1=abrir_;
+abrir_=(t,b)=>{
+if(t=='Ajustes'){desde=BK[tab]||tab;if(!P[desde]||desde=='Ajustes')desde='Hoy';BK.Ajustes=desde;return ir('Ajustes')}
+const mk=M.findIndex(m=>m[0]==t);
+if(tab=='Repasar'&&mk>=0){qz=start(TQ.filter(q=>q[0]==mk),true);draw();v.scrollTop=0;return}
+const info={'Lo último que guardó':'Aquí podrás deshacer el último apunte guardado.','Unidad sugerida':'Tienes 47 preguntas por revisar en la unidad sugerida.','Dudas sin respuesta':'Hay 1 duda guardada para tu tutor.'}[t];
+if(info)return hoja(t,`<div class="card"><small>${info}</small></div>`+ok('Cerrar'));
+return abrir1(t,b)};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.bf){bf=+d.bf;draw()}else if('narrar'in d){if(!texto.trim())return avisa('Escribe el texto a narrar');if(!audios.includes(texto.trim()))audios.unshift(texto.trim());decir(texto)}else if('parar'in d)window.speechSynthesis?.cancel();else if(d.oir)decir(audios[+d.oir])});
+ir('Hoy');
+</script><script>
+/* v8: Plan, Pruebas y Circuito */
+let dur=45,run=null,crono=0,marcas=[],est=['Saltos de tijera','Sentadillas','Zigzag entre conos','Plancha'],tr=30,ds=15,vu=2;
+const efAnt=P['Ed. Física'][1];
+const mm=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+const big=(id,t)=>`<div id="${id}" aria-live="off" style="font-size:44px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums">${t}</div>`;
+const paso=(t,v,k)=>`<div style="display:flex;align-items:center;gap:8px;min-height:48px"><span style="flex:1">${t}</span><button class="ib" data-v8="${k}-" aria-label="Menos ${t}">${i('minus')}</button><b>${v}</b><button class="ib" data-v8="${k}+" aria-label="Más ${t}">${i('plus')}</button></div>`;
+const vistas={
+0:()=>{const a=Math.round(dur*.2),c=Math.round(dur*.15);return `<div class="card">${paso('Minutos de clase',dur,'d')}</div>`+[['Inicio',a,'Saludo, objetivo y calentamiento'],['Desarrollo',dur-a-c,'Actividad principal y juego aplicado'],['Cierre',c,'Vuelta a la calma y preguntas']].map(x=>`<div class="card"><b>${x[0]}: ${x[1]} min</b><small>${x[2]}</small></div>`).join('')},
+3:()=>`<div class="card">${big('cr',(crono/10).toFixed(1)+' s')}<button class="btn solid" data-v8="crono">${run?'Detener':'Iniciar'}</button>${fld('Nombre del estudiante','nom','text')}<button class="btn" data-v8="marca">Guardar marca</button></div>`+(marcas.length?`<div class="card">${marcas.map(m=>`<div style="display:flex;justify-content:space-between;min-height:32px"><span>${m[0]}</span><b>${m[1]} s</b></div>`).join('')}</div>`:`<div class="card"><small>Inicia el cronómetro, detenlo y guarda la marca con su nombre.</small></div>`),
+5:()=>`<div class="card">${big('ci',run?'':mm(vu*est.length*(tr+ds)-ds))}<b id="cf" style="display:block;text-align:center">${est.length} estaciones</b><button class="btn solid" data-v8="circ">${run?'Detener':'Empezar circuito'}</button></div><div class="card">${paso('Trabajo (s)',tr,'t')}${paso('Descanso (s)',ds,'r')}${paso('Vueltas',vu,'u')}</div><div class="card">${est.map((e,k)=>`<div style="display:flex;align-items:center;min-height:48px"><span style="flex:1">${k+1}. ${e}</span><button class="ib" data-v8="x${k}" aria-label="Quitar ${e}">${i('x')}</button></div>`).join('')}${fld('Nueva estación','ne','text')}<button class="btn" data-v8="add">Agregar estación</button></div>`};
+P['Ed. Física'][1]=()=>{const h=efAnt();if(!vistas[ef])return h;const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild.outerHTML+vistas[ef]()};
+const parar=()=>{clearInterval(run);run=null};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.ef!=null||b.dataset.go!=null||b.dataset.tab!=null)return parar();
+const k=b.dataset.v8;if(!k)return;const s=k[1]=='+'?1:-1,lim=(x,a,z)=>Math.min(z,Math.max(a,x));
+if(k=='crono'){if(run)parar();else{const t0=Date.now();crono=0;run=setInterval(()=>{crono=Math.floor((Date.now()-t0)/100);const el=document.getElementById('cr');el?el.textContent=(crono/10).toFixed(1)+' s':parar()},100)}}
+else if(k=='marca'){const n=document.getElementById('nom').value.trim();if(run||!crono||!n)return avisa('Detén el cronómetro y escribe el nombre');marcas.unshift([n.replace(/</g,'&lt;'),(crono/10).toFixed(1)]);crono=0;avisa('Marca guardada')}
+else if(k=='circ'){if(run)parar();else{if(!est.length)return avisa('Agrega una estación');const F=[];for(let v=0;v<vu;v++)est.forEach(n=>F.push([n,tr],['Descanso',ds]));F.pop();const t0=Date.now();run=setInterval(()=>{let p=(Date.now()-t0)/1000,f=F.find(x=>p<x[1]||(p-=x[1],false));const c=document.getElementById('ci'),n=document.getElementById('cf');if(!c)return parar();if(!f){parar();draw();return avisa('Circuito terminado')}c.textContent=mm(Math.ceil(f[1]-p));n.textContent=f[0]},200)}}
+else if(k=='add'){const n=document.getElementById('ne').value.trim();if(!n)return avisa('Escribe la estación');parar();est.push(n.replace(/</g,'&lt;'))}
+else if(k[0]=='x'){parar();est.splice(+k.slice(1),1)}
+else{parar();if(k[0]=='d')dur=lim(dur+5*s,30,120);if(k[0]=='t')tr=lim(tr+5*s,10,120);if(k[0]=='r')ds=lim(ds+5*s,5,90);if(k[0]=='u')vu=lim(vu+s,1,6)}
+draw()});
+</script><script>
+/* v9: Leer de una foto y Libro de consulta, con estados */
+let foto='',est9=0,busca='',tx9='';
+const G9=[['Calentamiento','Actividades que preparan el cuerpo antes del esfuerzo principal.'],['Vuelta a la calma','Actividad suave al final para que el pulso baje poco a poco.'],['Resistencia','Capacidad de sostener un esfuerzo durante un tiempo prolongado.'],['Fuerza','Capacidad de vencer u oponerse a una resistencia con los músculos.'],['Velocidad','Capacidad de realizar una acción en el menor tiempo posible.'],['Flexibilidad','Capacidad de mover una articulación en un rango amplio.'],['Coordinación','Capacidad de organizar los movimientos con precisión y fluidez.'],['Motricidad gruesa','Movimientos amplios de grandes grupos musculares: correr, saltar, lanzar.']];
+const nl=x=>x.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase(),esc9=x=>x.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const lista=()=>{const r=G9.filter(x=>nl(x[0]+' '+x[1]).includes(nl(busca)));return r.length?r.map(x=>`<div class="card"><b>${x[0]}</b><small>${x[1]}</small></div>`).join(''):void_('search-x','Sin resultados','Prueba con otra palabra o borra la búsqueda.')};
+P['Libro de consulta']=['book-marked',()=>`<input class="sl" id="b9" value="${esc9(busca)}" placeholder="Buscar un concepto" aria-label="Buscar un concepto"><div id="r9">${lista()}</div>`];
+P['Leer de una foto']=['camera',()=>`<div class="card">${foto?`<img src="${foto}" alt="Foto elegida" style="width:100%;border-radius:14px">`:''}<label class="btn solid" style="display:grid;place-items:center;min-height:48px">${foto?'Cambiar foto':'Tomar o elegir foto'}<input type="file" id="f9" accept="image/*" hidden></label></div>`+(est9==1?`<div class="card center" role="status"><b>Leyendo la foto…</b></div>`:est9==2?`<div class="card"><b>Texto de ejemplo</b><small>El prototipo todavía no lee la foto.</small><textarea class="sl" id="t9" rows="5" aria-label="Texto leído">${esc9(tx9)}</textarea><button class="btn solid" data-v9="copiar">Copiar texto</button></div>`:est9==3?void_('image-off','No se pudo abrir la foto','Elige otra imagen en formato JPG o PNG.'):'')];
+T['Leer de una foto']=['Leer de una foto','Pasa una hoja o pizarra a texto'];T['Libro de consulta']=['Libro de consulta','Conceptos de Educación Física'];BK['Leer de una foto']=BK['Libro de consulta']='Herramientas';
+const abrir9=abrir_;abrir_=(t,b)=>t=='Leer de una foto'||t=='Libro de consulta'?ir(t):abrir9(t,b);
+document.addEventListener('input',e=>{if(e.target.id=='b9'){busca=e.target.value;document.getElementById('r9').innerHTML=lista();window.lucide?.createIcons()}if(e.target.id=='t9')tx9=e.target.value});
+document.addEventListener('change',e=>{if(e.target.id!='f9'||!e.target.files[0])return;const u=URL.createObjectURL(e.target.files[0]),im=new Image();
+const pinta=()=>{if(tab=='Leer de una foto')draw()};
+im.onload=()=>{foto=u;est9=1;pinta();setTimeout(()=>{if(foto!=u)return;est9=2;tx9='Capacidades físicas: resistencia, fuerza, velocidad y flexibilidad.';pinta()},900)};
+im.onerror=()=>{foto='';est9=3;pinta()};im.src=u});
+document.addEventListener('click',e=>{if(e.target.closest('[data-v9]'))navigator.clipboard?.writeText(tx9).then(()=>avisa('Texto copiado'),()=>avisa('No se pudo copiar'))});
+</script><script>
+/* v10: Apariencia, Avisos, Ayuda y Acerca de */
+let tema='auto',letra=1,av={rep:true,pom:true,ent:false,hora:'19:00'};
+const oscuro=matchMedia('(prefers-color-scheme:dark)');
+const seg10=(a,l,act)=>`<div class="seg">${l.map(x=>`<button data-${a}="${x[0]}" class="${x[0]==act?'on':''}" aria-pressed="${x[0]==act}">${x[1]}</button>`).join('')}</div>`;
+const aj={'Apariencia':()=>`<div class="card"><b>Tema</b>${seg10('tema',[['auto','Automático'],['claro','Claro'],['oscuro','Oscuro']],tema)}</div><div class="card"><b>Tamaño de letra</b>${seg10('letra',[[1,'Normal'],[1.1,'Grande'],[1.2,'Más grande']],letra)}</div>`,
+'Avisos y sonido':()=>[['rep','Aviso diario de repaso'],['ent','Entregas un día antes'],['pom','Sonido del pomodoro']].map(x=>`<label class="card sw"><b>${x[1]}</b><input type="checkbox" role="switch" data-av="${x[0]}" ${av[x[0]]?'checked':''}></label>`).join('')+`<div class="card"><b>Hora del aviso</b><input class="sl" type="time" data-av="hora" value="${av.hora}" aria-label="Hora del aviso"></div>`,
+'Ayuda':()=>[['¿Cómo agrego una tarea?','Toca el botón más en la parte de arriba.'],['¿Los avisos no llegan a tiempo?','En el teléfono, permite las notificaciones y quita el ahorro de batería para Mi Aula.'],['¿Se guarda lo que escribo?','En este prototipo no: se pierde al recargar.']].map(x=>`<details class="card"><summary style="min-height:32px"><b>${x[0]}</b></summary><small>${x[1]}</small></details>`).join(''),
+'Acerca de la app':()=>`<div class="card center">${ic('graduation-cap','#6b72e0')}<h2>Mi Aula UPEL</h2><small>Prototipo del rediseño, versión 10. Hecha para estudiar Educación Física.</small></div>`};
+const ver10=t=>{hoja(t,aj[t]()+ok('Listo'));window.lucide?.createIcons()};
+const abrir10=abrir_;abrir_=(t,b)=>aj[t]?ver10(t):abrir10(t,b);
+const ponTema=()=>document.documentElement.toggleAttribute('data-d',tema=='oscuro'||tema=='auto'&&oscuro.matches);
+oscuro.addEventListener?.('change',()=>{if(tema=='auto')ponTema()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.tema){tema=b.dataset.tema;ponTema();ver10('Apariencia')}
+if(b.dataset.letra){letra=+b.dataset.letra;v.style.zoom=letra;ver10('Apariencia')}
+if('th'in b.dataset)tema=document.documentElement.hasAttribute('data-d')?'oscuro':'claro'});
+document.addEventListener('change',e=>{const k=e.target.dataset?.av;if(k)av[k]=k=='hora'?e.target.value:e.target.checked});
+</script><script>
+/* v11 · A01: Tutor IA */
+const tu={pc:true,tab:0,v:{tope:'20',n:'10',un:'',tema:'',mat:'Sociedad y Educación',tipo:'Examen mixto',notas:'',resp:''}};
+const tuB=(n,t,c='')=>`<button class="btn ${c}" data-tu="${t}" style="margin-top:8px">${i(n)}${t}</button>`;
+const tuAviso=t=>`<div class="card" style="display:flex;gap:10px;align-items:center;border:1px solid #c9841066">${i('lock')}<small style="flex:1">${t}</small></div>`;
+const tuIn=(k,t,area)=>`<label style="display:block"><small>${t}</small>${area?`<textarea class="sl" rows="4" data-tuv="${k}" style="padding:10px">${esc(tu.v[k])}</textarea>`:`<input class="sl" data-tuv="${k}" value="${esc(tu.v[k]).replace(/"/g,'&quot;')}">`}</label>`;
+const tuSel=(k,t,a)=>`<label style="display:block"><small>${t}</small><select class="sl" data-tuv="${k}">${a.map(x=>`<option ${x==tu.v[k]?'selected':''}>${x}</option>`).join('')}</select></label>`;
+const tuElegir=()=>`<h2>Voy a estudiar…</h2>`+tuB('scan','Elegir una materia (opcional)');
+const tuNotas=()=>`<h2>Mis notas para el tutor</h2><div class="card"><small>Lo que quieres que cualquier tutor sepa de ti: acuerdos, pendientes, cómo prefieres que te ayude.</small>${tuIn('notas','Notas y acuerdos para mi tutor (una por línea)',1)}${tuB('save','Guardar notas')}</div><h2>Historial con mis tutores</h2>`+[['Práctica de 12 preguntas test de Desarrollo de Procesos Cognitivos con respuestas.','Agregó 12 preguntas de repaso, 1 prácticas'],['Generé 10 preguntas de V/F de Desarrollo de Procesos Cognitivos para Repasar.','Agregó 10 preguntas de repaso']].map(x=>`<div class="card"><small><b>13 dic · desde teléfono</b></small><div>${x[0]}</div><small>${x[1]}</small></div>`).join('');
+const tuPedir=()=>`<h2>Pídele a tu tutor</h2><div class="card"><b>Examen o test de una materia</b><small>Copia un pedido ya redactado: el tutor te hace el examen en el chat y, al final, te da un bloque que pegas en «Pegar devolución». Las preguntas entran a Repasar y a los tests.</small>${tuSel('mat','Materia',[M[3],M[4],M[2],M[5],M[6],M[0],M[1]].map(m=>m[0]))}${tuSel('tipo','Tipo de examen',['Examen mixto'])}${tuIn('n','¿Cuántas preguntas? (1 a 40)')}${tuIn('un','Unidad (opcional)')}${tuIn('tema','Tema (opcional)')}${tuB('copy','Copiar pedido de examen','solid')}<hr style="border:0;border-top:1px solid var(--l);margin:14px 0"><b>Organizar mis trabajos</b><small>Que el tutor revise lo que viene, parta cada trabajo en pasos y te devuelva las entregas con sus fechas.</small>${tuB('calendar-check','Copiar pedido para organizarme')}</div>`;
+const tuVistas=()=>tu.pc?[
+['Enviar','file-up',()=>`<div class="card"><b>1. Prepara el paquete aquí.</b><br><b>2. Súbelo a un chat nuevo.</b><br><b>3. Escribe: «Lee primero 00_LEEME_PRIMERO_TUTOR.md».</b><small>Ahora llevaría: hojas: 8 nuevas (sin entrega anterior marcada).</small>${tuIn('tope','Tope por paquete (MB)')}${tuB('file-up','Preparar paquete para mi tutor','solid')}${tuB('rotate-cw','Incluir también lo ya entregado')}</div>`+tuAviso('El paquete lleva tus notas, hojas y datos de la app. Compártelo solo con el chat que vayas a usar. No lleva tu clave de iLovePDF ni la contraseña de ningún respaldo.')+tuElegir()],
+['Traer','download',()=>`<div class="card"><b>Traer lo que preparó mi tutor</b><small>Al terminar, el tutor te da un archivo .json o un .zip (si trae Word, PDF, láminas o imágenes, que van al Portafolio). Aquí lo eliges, ves qué trae y decides. Solo se SUMA: no borra ni cambia lo que ya tienes, y nunca pone notas.</small>${tuB('download','Traer paquete del tutor','solid')}</div>`],
+['Pedir','list-plus',tuPedir],['Notas','sticky-note',tuNotas]]:[
+['Sesión','smartphone',()=>`<h2>1 · Copiar</h2><div class="card"><b>Copiar paquete</b><small>Cópialo y pégalo en un chat nuevo.</small>${tuB('copy','Copiar paquete corto (recomendado)','solid')}${tuB('chevrons-up-down','Copiar paquete completo')}</div>`+tuAviso('El texto lleva tus notas, hojas y datos. Pégalo solo en el chat que vayas a usar. Copiarlo NO marca nada como «ya entregado» al modo PC.')+`<h2>2 · Pegar la respuesta</h2><div class="card"><small>Al terminar, escríbele: «Dame la devolución para Mi Aula». Copia su respuesta y pégala aquí. Verás qué trae antes de aceptar.</small>${tuIn('resp','Respuesta del tutor',1)}${tuB('list-checks','Revisar devolución','solid')}${tuB('clipboard','Pegar del portapapeles')}</div><small>Los archivos (Word, PowerPoint, PDF o fotos) se hacen con la computadora; quedan como pendientes.</small><div class="card"><small>No tienes nada pendiente de empaquetar en PC.</small></div>`+tuElegir()],
+['Pedir','list-plus',tuPedir],['Notas','sticky-note',tuNotas]];
+P['Tutor IA']=['bot',()=>{const a=tuVistas();return `<div class="card"><b>¿Dónde vas a estudiar?</b><div class="chips c2" style="margin-top:8px">${['Computadora','Teléfono'].map((x,k)=>`<button class="${tu.pc==!k?'on':''}" data-tupc="${k}" aria-pressed="${tu.pc==!k}">${x}</button>`).join('')}</div><small>${tu.pc?'Con un chat que abre archivos y hace Word o PowerPoint.':'Con un chat que solo lee y escribe texto.'}</small></div><div class="seg">${a.map((x,k)=>`<button class="${k==tu.tab?'on':''}" data-tutab="${k}">${i(x[1])}${x[0]}</button>`).join('')}</div>`+a[tu.tab][2]()}];
+T['Tutor IA']=['Mi tutor IA','El puente entre tu app y tu tutor'];BK['Tutor IA']='Ajustes';
+const abrir11=abrir_;abrir_=(t,b)=>t=='Tutor IA'?(BK.Ajustes||(BK.Ajustes='Hoy'),ir('Tutor IA')):abrir11(t,b);
+document.addEventListener('input',e=>{const k=e.target.dataset?.tuv;if(k)tu.v[k]=e.target.value});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.tupc){tu.pc=d.tupc=='0';tu.tab=0;draw()}else if(d.tutab){tu.tab=+d.tutab;draw()}
+else if(d.tu){const t=d.tu;
+if(t.startsWith('Elegir una'))return hoja('Voy a estudiar',M.map(m=>`<button class="btn" data-ok="Elegida: ${m[0]}">${m[0]}</button>`).join('')),window.lucide?.createIcons();
+if(t=='Revisar devolución')return avisa(tu.v.resp.trim()?'Prototipo: la devolución no se procesa':'Pega primero la respuesta');
+if(t=='Copiar pedido de examen'){const n=+tu.v.n;if(!(n>=1&&n<=40))return avisa('Escribe de 1 a 40 preguntas')}
+avisa(t=='Guardar notas'?'Notas guardadas hasta recargar':'Prototipo: acción simulada')}});
+</script><script>
+/* v12 · A02: Respaldo */
+let ultimo='22 dic 2026 8:07 p. m.';
+const rs=(n,t,s,h=I)=>row(n,h,t,s).replace('data-m=','data-rs=');
+const rsB=(n,t,c='')=>`<button class="btn ${c}" data-rs="${t}" style="margin-top:8px">${i(n)}${t}</button>`;
+P.Respaldo=['shield-check',()=>`<div class="card"><b>Tus datos están solo en este teléfono</b><small>Último respaldo: ${ultimo}</small>${rsB('cloud-upload','Respaldar ahora','solid')}</div>`
++'<h2>Otras formas de guardar</h2>'+list([rs('share-2','Compartir','WhatsApp, correo…'),rs('cloud-upload','Guardar como archivo','Tú eliges dónde'),rs('lock','Con contraseña','Si la olvidas, no se puede abrir'),rs('folder-archive','Completo con archivos','Incluye tus documentos')])
++`<div class="card"><b>Copia automática en una carpeta</b><small>Copia diaria al abrir la app (guarda las últimas 30).</small><small>Todavía no elegiste ninguna carpeta.</small>${rsB('folder','Elegir carpeta')}</div>`
++'<h2>Recuperar y revisar</h2>'+list([rs('history','Restaurar un respaldo','Primero ves qué trae'),rs('trash-2','Papelera','Lo borrado en 30 días'),rs('list-checks','Revisar mis datos','Busca errores')])
++'<h2>Zona de peligro</h2>'+list([rs('trash-2','Borrar todo y empezar de cero','Pide confirmación',R)])];
+T.Respaldo=['Respaldo','Protege tus datos'];BK.Respaldo='Ajustes';
+const abrir12=abrir_;abrir_=(t,b)=>t=='Respaldo'?(BK.Ajustes||(BK.Ajustes='Hoy'),ir('Respaldo')):abrir12(t,b);
+document.addEventListener('click',e=>{const t=e.target.closest('button')?.dataset.rs;if(!t)return;
+if(t.startsWith('Borrar'))return hoja(t,'<div class="card">Es un prototipo: no se borra nada real.</div>'+ok('Entendido')),window.lucide?.createIcons();
+if(t=='Respaldar ahora'){ultimo='hoy (simulado)';draw();return avisa('Respaldo simulado: no se guardó ningún archivo')}
+avisa('Prototipo: acción simulada')});
+</script><script>
+/* v13 · A03: Exportar e importar */
+const EX='Exportar e importar';
+const ex=(n,t,s='')=>row(n,I,t,s).replace('data-m=','data-ex=');
+P[EX]=['arrow-left-right',()=>'<h2>Traer a la app</h2>'+list([ex('file-up','Importar evaluaciones','Excel o CSV'),ex('file-up','Importar horario','Excel o CSV'),ex('file-up','Importar preguntas','Excel o CSV'),ex('download','Traer de un compañero','Materia o semestre')])
++'<h2>Plantillas de ejemplo</h2>'+list(['evaluaciones','horario','preguntas'].map(x=>ex('file-text','Plantilla de '+x)))
++'<h2>Sacar de la app</h2>'+list([ex('file-text','Mi semestre','PDF de cierre'),ex('file-text','Resumen en PDF','Materias, notas y promedio'),ex('table','Resumen en Excel','Materias, notas y promedio'),ex('file-text','Constancia de notas','PDF'),ex('file-text','Horario en PDF'),ex('calendar','Mis fechas para el calendario','Archivo .ics'),ex('table','Excel con todo','Todas tus tablas'),ex('share-2','Compartir mi semestre','Llega sin tus notas')])
++`<div class="card"><b>Paquetes de reglas</b><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><small>Paquete UPEL · versión 2 · UPEL</small><button class="btn" data-ex="Quitar paquete" style="width:auto;padding:0 14px">Quitar</button></div></div>`
++`<div class="card"><b>Paquetes de contenido</b><small>Opcionales: se agregan a las materias que ya tienes y no tocan lo que escribiste.</small><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><small>Agregar el paquete de mis preguntas base</small><button class="btn" data-ex="Agregar paquete" style="width:auto;padding:0 14px">Agregar</button></div></div>`];
+T[EX]=[EX,'Excel, PDF y calendario'];BK[EX]='Ajustes';
+const abrir13=abrir_;abrir_=(t,b)=>t==EX?(BK.Ajustes||(BK.Ajustes='Hoy'),ir(EX)):abrir13(t,b);
+document.addEventListener('click',e=>{const t=e.target.closest('button')?.dataset.ex;if(t)avisa(t+': simulado en el prototipo')});
+</script><script>
+/* v14 · A04: Convertir a PDF */
+const CV='Convertir a PDF';
+const cv=(n,h,t,s)=>row(n,h,t,s).replace('data-m=','data-cv=');
+const cvAviso=(n,t)=>`<div class="card" style="display:flex;gap:10px;align-items:center;border:1px solid #c9841066">${i(n)}<small style="flex:1">${t}</small></div>`;
+P[CV]=['file-down',()=>'<div class="card"><b>Las primeras, sin internet</b><small>Todo se hace dentro de tu teléfono: tus archivos no se envían a ningún sitio.</small></div><h2>Convertir a PDF</h2>'
++list([cv('image',I,'Fotos o imágenes a PDF','JPG y PNG · una hoja por imagen, en el orden en que las elijas'),cv('file-text',I,'Word a PDF','Archivos .docx · conserva el texto y las tablas'),cv('table',G,'Excel a PDF','Archivos .xlsx · cada hoja del libro como una tabla'),cv('presentation',A,'PowerPoint a PDF','Archivos .pptx · el texto de cada diapositiva'),cv('code',V,'Página web (HTML) a PDF','Archivos .html · títulos, párrafos, listas y tablas'),cv('file-type',C,'Texto o CSV a PDF','Archivos .txt, .md y .csv')])
++cvAviso('info','Word, Excel y PowerPoint salen como texto y tablas, sin imágenes.')
++`<h2>Con internet (iLovePDF)</h2><button class="btn" data-cv="clave" style="margin-bottom:8px">${i('key-round')}Configurar (falta la clave)</button>`
++list([cv('file-text',I,'Word, Excel o PowerPoint a PDF (fiel)','Con el diseño original, también .doc, .xls y .ppt antiguos'),cv('image',I,'PDF a JPG','Cada página como imagen (varias páginas llegan en un ZIP)'),cv('merge',I,'Unir PDFs','Elige varios PDF; se unen en el orden en que los elijas'),cv('minimize-2',I,'Comprimir PDF','Lo hace más liviano para enviarlo por correo o WhatsApp'),cv('scan-text',I,'PDF escaneado a PDF con texto (OCR)','Para poder buscar y copiar texto · 5 créditos por página')])
++cvAviso('cloud','Estas herramientas envían tu archivo a iLovePDF para convertirlo (lo borran de sus servidores en una hora y la app pide borrarlo al terminar). No las uses con documentos con datos personales. Sin internet, no funcionan.')];
+T[CV]=[CV,'Convierte archivos a PDF, con o sin internet'];
+const abrir14=abrir_;abrir_=(t,b)=>{if(t!=CV&&t!='Convertir')return abrir14(t,b);BK[CV]=tab==CV?BK[CV]:tab;ir(CV)};
+document.addEventListener('click',e=>{const t=e.target.closest('button')?.dataset.cv;if(!t)return;
+if(t=='clave')return hoja('Clave de iLovePDF','<div class="card">Es un prototipo: aquí no se pide ni se guarda ninguna clave.</div>'+ok('Entendido')),window.lucide?.createIcons();
+avisa('Conversión simulada en el prototipo')});
+</script><script>
+/* v15 · A05: Acerca de la app (texto transcrito del video) */
+const AC='Acerca de la app';let acTab=0,acUpd=false;
+const PRIV=`# 1. En una frase
+Tus datos se quedan en tu teléfono. La app solo se conecta a internet por cinco servicios opcionales
+(la IA de DeepSeek, la conversión de archivos de iLovePDF, la voz del Narrador, el aviso de versión nueva y la membresía, que también atiende tus pedidos de ayuda), y solo si tú lo permites.
+No hay cuenta, ni publicidad, ni análisis de lo que haces dentro de la app. El servidor de la membresía solo hace conteos (equipos por versión, licencias por plan y vencimiento, consultas de IA por día; sección 3.7) y conoce un código de tu instalación, no tu identidad. Puedes apagar esa conexión con un interruptor.
+# 2. Qué se guarda en tu teléfono
+- Tus materias, notas, entregas, horario, apuntes, preguntas de repaso, archivos del Portafolio y ajustes se guardan en una carpeta privada de la app, en una base de datos local.
+- Tu perfil: nombre, institución, carrera o nivel, escala de notas, norma de trabajos y si eres mayor de edad.
+- Cédula (opcional): si la escribes en Ajustes, solo se usa para armar tus constancias en tu propio teléfono; el campo puede quedar vacío.
+- Logo propio (opcional): la imagen que tú eliges se guarda en tu teléfono (dentro de los datos, por eso viaja en tus respaldos) y solo aparece en tus documentos.
+- Mayoría de edad: el registro te pide marcar «Soy mayor de edad» para continuar. Es una declaración tuya; la app no la comprueba con ningún documento.
+- Las claves de DeepSeek y de iLovePDF se guardan en archivos aparte de la base, para que no viajen dentro de los respaldos que compartas.
+# 3. Qué sale de tu teléfono (y solo con tu permiso)
+La edición pública viene con la IA apagada. La primera vez que abres Preguntar la app te pregunta con palabras simples
+qué se envía y a quién; si eliges «Ahora no», no se envía nada. Sin ese permiso, DeepSeek, iLovePDF y la voz no se usan.
+## 3.1 DeepSeek (la IA de «Preguntar»)
+- Cuándo: cuando escribes, dictas o adjuntas algo en Preguntar.
+- A dónde: https://api.deepseek.com, con tu propia clave (solo en la edición personal; la pública va por el servidor, ver abajo).
+- Qué viaja: lo que escribes; y un resumen de tu situación: materias en curso (con sus evaluaciones y notas), entregas pendientes, el horario de la semana y el título y un extracto de tus apuntes más recientes. Si la IA pide leer una de tus hojas o tu manual de normas, se envía un recorte de ese texto. Los archivos o el audio que tú adjuntas también se envían.
+- Qué no viaja en el resumen: tu nombre, tu cédula, tu logo ni tus claves.
+- Tus notas: puedes activar «No enviar mis notas» y las notas no se incluyen.
+- Con tu membresía: en la edición pública la IA va siempre por el servidor de la app (no hay que poner ninguna clave): la consulta no va directo a DeepSeek: va al servidor de membresías de la app (el mismo que usa su app hermana Aurora), que la manda a su proveedor de IA con su propia clave. Viaja lo mismo de arriba y, además, el código de tu instalación y tu código de licencia (si ya la tienes), para contar cuántas consultas te quedan hoy; el servidor pone un tope diario según tu plan y la app te muestra cuántas te quedan. Los archivos que adjuntes (hasta 3, de 6 MB cada uno) y el audio que dictes también viajan a ese servidor, que los pasa a DeepSeek para leerlos o transcribirlos; la app los guarda solo en memoria hasta enviarlos y no los deja en el teléfono. «Pensar más» pide a DeepSeek que razone antes de contestar. Sin prueba ni membresía vigente la app no envía consultas.
+- Búsqueda en la web: si activas internet para la IA, DeepSeek busca y lee páginas en su servidor; lo que preguntas sale hacia esa búsqueda.
+- Qué hace DeepSeek con eso lo decide DeepSeek, bajo su propia política y términos. Esta app no lo controla; léela antes de activar la IA.
+- La IA solo propone: nada se guarda sin que lo confirmes.
+## 3.2 iLovePDF (convertir archivos en línea)
+- Cuándo: solo cuando eliges una conversión en línea en Herramientas.
+- A dónde: https://api.ilovepdf.com.
+- Qué viaja: el archivo que conviertes. El servicio lo borra de sus servidores pasada una hora, y la app además pide borrarlo apenas termina.
+## 3.3 Voz del Narrador
+- Cuándo: cuando narras un texto o pruebas una voz.
+- A dónde: al servicio de voces de Microsoft (mediante la biblioteca edge-tts) y, si falla, al de Google (https://translate.google.com/translate_tts).
+- Qué viaja: el texto que quieres escuchar, en trozos. El audio se guarda en tu teléfono; repetir lo ya narrado puede salir de esa copia local.
+## 3.4 Aviso de versión nueva
+- Cuándo: solo si activas «Buscar versiones nuevas por internet» en Ajustes › Acerca de la app y tocas «Buscar versión nueva». Viene apagado.
+- A dónde: a la página de descargas de la app (una dirección https que fija el programador antes de compilar).
+- Qué viaja: nada tuyo. La app solo lee un archivo pequeño (version.json) para comparar el número de versión; no envía tus datos ni un identificador. La app no se descarga ni se instala sola: tú decides si abres el enlace.
+## 3.5 Membresía (licencia)
+- Cuándo: al guardar tu nombre en el registro (primer arranque), para que Javier vea que hay alguien usando la app, y cuando tocas «Actualizar» en Licencia y planes; después, como máximo cada 6 horas. Sin internet no sale nada y la app sigue funcionando; el aviso se reintenta cuando haya conexión.
+- A dónde: al servidor de membresías de la app (el mismo que usa su app hermana Aurora).
+- Qué viaja: el código de tu instalación (un número al azar, no tu identidad), tu nombre y tu WhatsApp (este último solo si lo escribiste, para que Javier active tu membresía), la versión de la app y la fecha en que empezó tu prueba. No viaja el contenido de tus materias, notas, apuntes ni respaldos.
+- Qué pasa sin membresía: pasados los 30 días de prueba (y unos días de margen) la app queda en solo lectura: ves todo, y puedes hacer respaldo y exportar, pero no crear ni editar hasta activar la membresía.
+## 3.6 Lo demás
+No hay otros servicios externos, cuentas, analíticas ni publicidad. Las únicas conexiones de red del código están en los
+siete archivos de arriba.
+## 3.7 Soporte y conteos
+- Pedir ayuda, cuándo: solo cuando tocas «Enviar» o «Ver mis respuestas» en Acerca de la app › Ayuda (solo en la edición pública). Tocarlos es el permiso: no salen solos.
+- A dónde: al mismo servidor de membresías de la app (sección 3.5).
+- Qué viaja: tu mensaje (hasta 1000 caracteres), el código de tu instalación y un informe técnico de cuatro datos: la app, la versión de la app, la versión de la base de datos y si estás en prueba o con membresía. No viaja tu nombre, tu WhatsApp ni el contenido de tus materias, notas, apuntes o consultas de IA. Si el servidor aún no conoce tu equipo, primero se registra: con el interruptor encendido como en 3.5; apagado, solo con el código y la versión, sin nombre ni WhatsApp.
+- Qué se guarda y quién lo ve: tu mensaje, el informe y la respuesta de Javier quedan en el servidor, y los ve Javier en su panel. Se aceptan como máximo 5 pedidos por equipo cada 24 horas.
+- Conteos: Javier ve solo conteos del conjunto de equipos: cuántos hay por versión de la app, cuántas licencias hay por plan y por vencimiento, y las consultas de IA por día (cuántas se hacen, sin el texto de lo que preguntas). Salen de lo que ya describen 3.1 y 3.5 y de la cuenta diaria de consultas de IA que el servidor lleva para aplicar el tope de tu plan. La app no envía qué pantallas abres ni qué haces en tu cuaderno.
+- Cómo apagarlo: Ajustes › Licencia y planes › «Dejar que la app hable con el servidor». Apagado, la app no manda nada por su cuenta (ni el alta, ni la versión, ni la consulta de la licencia); solo sale lo que tú pides: «Actualizar» (vuelve a encender el permiso), «Enviar», «Ver mis respuestas» y Preguntar con IA.
+# 4. Respaldos
+- Los respaldos se crean en tu teléfono, o en la carpeta que elijas. El respaldo «con contraseña» está cifrado; el respaldo completo en ZIP y las copias automáticas no lo están. Quien tenga ese archivo puede leerlo.
+- Tú decides con quién compartes un respaldo. Lleva tus notas, apuntes, cédula (si la escribiste) y logo.
+# 5. Cómo borrar tus datos
+- Algo puntual: lo que borras en la app va a la papelera y se elimina de verdad al vaciarla.
+- Todo: en Ajustes › Respaldo, el botón «Borrar todo y empezar de cero» borra de este teléfono tus materias, notas, apuntes, archivos del Portafolio, respaldos y copias automáticas de la app, y las claves de DeepSeek e iLovePDF; antes te deja guardar un respaldo y te pide escribir BORRAR. No se puede deshacer. Lo que ese botón no alcanza: los respaldos que guardaste fuera de la app (tu carpeta de respaldo, Drive, WhatsApp, correo). Esos bórralos tú. También puedes borrar los datos desde Ajustes del teléfono › Apps › Mi Aula › Almacenamiento o desinstalando la app.
+- Claves: guardar el campo vacío borra la clave: la de DeepSeek en Preguntar › Asistente con IA y la de iLovePDF en Herramientas.
+- Lo que ya se envió a DeepSeek, iLovePDF, Microsoft o Google queda bajo las reglas de cada uno: pídeles el borrado a ellos.
+# 6. Cambios y contacto
+Si esta política cambia, la app lo avisará en las novedades de la versión. Contacto: correo@ejemplo.com (Javier Cabeza, Aurora Mantenimiento, Carúpano, Sucre, Venezuela).
+## Políticas de los servicios que usa la app (si activas su función)
+- DeepSeek (IA de «Preguntar»): https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html
+- iLovePDF (conversión en línea): https://www.ilovepdf.com/es/ayuda/privacidad
+- Microsoft (voz del Narrador): https://privacy.microsoft.com/es-es/privacystatement
+- Google (voz de respaldo del Narrador): https://policies.google.com/privacy`;
+const privHtml=()=>'<div class="card" style="overflow-wrap:anywhere;line-height:1.5"><small>Versión de la app que describe este texto: 2.1.345</small>'+PRIV.split('\n').map(l=>l.startsWith('## ')?`<h2 style="font-size:15px">${l.slice(3)}</h2>`:l.startsWith('# ')?`<h2 style="font-size:13px;text-transform:uppercase">${l.slice(2)}</h2>`:`<p style="font-size:13px;margin:8px 0">${l.startsWith('- ')?'• '+l.slice(2):l}</p>`).join('')+'</div>';
+const acApp=()=>`<div class="card center">${ic('book-open',I)}<h2>Mi Aula Académica</h2><small>Versión 2.1.345</small><small>Tu cuaderno de carrera: materias, notas, horario, apuntes y repaso. Funciona sin internet, sin cuentas y sin publicidad.</small></div><h2>Actualizaciones</h2><div class="card"><small>Mi Aula no se actualiza sola. Si lo permites, puede mirar en la página de descargas si hay una versión nueva; solo lee un archivo, no envía tus datos. Tus datos se conservan al instalar encima.</small><label class="sw"><span><b>Buscar versiones nuevas por internet</b></span><input type="checkbox" id="acUpd" ${acUpd?'checked':''}></label><button class="btn" data-ac="Búsqueda" ${acUpd?'':'disabled style="opacity:.45"'}>${i('download')}Buscar versión nueva</button>${acUpd?'':'<small>Activa el interruptor para poder buscar.</small>'}</div><h2>Programador</h2><div class="card"><b>Javier Cabeza</b>${[['briefcase','Aurora Mantenimiento'],['graduation-cap','Estudiante de Educación Física · UPEL Extensión Carúpano'],['map-pin','Carúpano, Sucre, Venezuela'],['mail','correo@ejemplo.com'],['phone','+58 000 0000000']].map(x=>`<div style="display:flex;gap:10px;align-items:center;margin-top:8px">${i(x[0])}<small style="flex:1">${x[1]}</small></div>`).join('')}</div><button class="btn solid" data-ac="WhatsApp">${i('message-square')}Escribir por WhatsApp</button><button class="btn" data-ac="Correo" style="margin-top:8px">${i('mail')}Enviar un correo</button>`;
+P[AC]=['info',()=>`<div class="chips c2" style="margin-top:0">${['La app','Privacidad'].map((x,k)=>`<button class="${k==acTab?'on':''}" data-actab="${k}" aria-pressed="${k==acTab}">${x}</button>`).join('')}</div>`+(acTab?privHtml():acApp())];
+T[AC]=[AC,''];BK[AC]='Ajustes';
+const abrir15=abrir_;abrir_=(t,b)=>t==AC?(BK.Ajustes||(BK.Ajustes='Hoy'),acTab=0,ir(AC)):abrir15(t,b);
+document.addEventListener('change',e=>{if(e.target.id=='acUpd'){acUpd=e.target.checked;draw()}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.actab){acTab=+b.dataset.actab;draw();v.scrollTop=0}else if(b.dataset.ac)avisa(b.dataset.ac+': simulado en el prototipo')});
+</script><script>
+/* v16 · A06: Licencia y planes */
+const LP='Licencia y planes';
+P[LP]=['key-round',()=>`<div class="card" style="display:flex;gap:12px;align-items:center">${ic('shield-check',G)}<div><b style="color:${G}">EDICIÓN PERSONAL</b><small style="display:block">Sin límites ni membresía</small></div></div>`];
+T[LP]=[LP,'Tu plan y activación'];BK[LP]='Ajustes';
+const abrir16=abrir_;abrir_=(t,b)=>t==LP?(BK.Ajustes||(BK.Ajustes='Hoy'),ir(LP)):abrir16(t,b);
+</script>
+<script>
+/* v17 · A07: UPEL Carúpano (texto copiado de las capturas) */
+const UP='UPEL Carúpano';
+const upD=(t,f)=>`<details class="card" style="display:block;margin-bottom:10px"><summary style="cursor:pointer;font-weight:700">${t}</summary>${f.map(x=>`<small style="display:block;margin-top:8px;opacity:.65">${x[0]}</small><div style="font-size:13px;line-height:1.5;overflow-wrap:anywhere">${x[1]}</div>`).join('')}</details>`;
+P[UP]=['school',()=>`<div class="card" style="display:block"><b>UPEL, extensión Carúpano</b><small style="display:block">Universidad pública pedagógica (formación docente); extensión del Instituto de Mejoramiento Profesional del Magisterio (IMPM)</small><small style="display:block">Av. Peñalver</small><span style="display:inline-block;margin:6px 0;padding:3px 10px;border-radius:99px;background:#fdf0cf;color:#7a5200;font-size:12px;font-weight:700">Dato sin verificar</span><small style="display:block">Confírmalo con la institución antes de decidir.</small></div>`
++`<div style="display:grid;gap:8px;margin:10px 0;justify-items:start"><button class="pill off" data-up="Ubicación">${i('map-pin')} Ubicación</button><button class="pill off" style="width:100%" data-up="Esta es mi institución">Esta es mi institución</button></div>`
++upD('Cómo se estudia',[['Cómo se estudia','Por confirmar. Dato aportado a la guía, sin confirmar con la extensión: semestral y con clases de fin de semana.'],['Reseña','Establecida en 1986. Atiende sobre todo a docentes en ejercicio. Pregrado según prensa local: Educación Inicial, Educación Primaria, Educación Física, Geografía e Historia y Educación Especial (unos 411 estudiantes). Postgrado: siete programas activos (no se pudo confirmar cuáles). Dato aportado, sin confirmar: el egresado obtiene el título de Profesor.']])
++upD('Contacto y dirección',[['Ubicación','Av. Peñalver, antigua Casa Italia, al lado de la Funeraria La Fe'],['Correo','ext_carupano.impm@upel.edu.ve']])
++upD('Fuente',[['Categoría','Universidades y extensiones'],['Otra dirección registrada','Calle Libertad'],['Según la guía consultada','Parcial (no se pudo abrir la ficha de OPSU)'],['Nota','La lista no indica los nombres de las carreras; los nombres salen de prensa local (Anexo E). Confirma con la extensión el horario exacto, la modalidad de fin de semana y cuáles menciones están abiertas este ciclo.'],['Fuente','Lista de Javier (2026-12-17; resumen de búsqueda con IA, no oficial); Oferta_universitaria_Carupano.pdf · Guía «Oferta universitaria en Carúpano» (actualizada al 2026-12-19)']])
++`<h2>Programas</h2>`+list(['Inicial','Primaria','Física'].map(x=>'Educación '+x).concat('Geografía e Historia','Educación Especial').map(x=>`<button class="row" data-up="${x}">${ic('graduation-cap',I)}<div><b>${x}</b></div></button>`))];
+T[UP]=[UP,''];BK[UP]='Ajustes';
+const abrir17=abrir_;abrir_=(t,b)=>t==UP?(BK.Ajustes||(BK.Ajustes='Hoy'),ir(UP)):abrir17(t,b);
+document.addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.up;if(!k)return;
+avisa(k=='Ubicación'?'Mapa simulado en el prototipo':k=='Esta es mi institución'?'Prueba: no se guarda ningún cambio':k+': su pantalla no sale en el video')});
+</script>
+<script>
+/* v18 · A08: Así quedó tu aula (paso 8 de 8) */
+const MD='Mis datos personales';
+P[MD]=['user',()=>`<div style="display:flex;justify-content:space-between;align-items:center"><button class="pill off" data-md="salir" style="background:none">Atrás</button><small>Paso 8 de 8</small></div><div style="display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:6px 0 14px" aria-hidden="true">${'<span style="height:4px;border-radius:4px;background:#4150e0"></span>'.repeat(8)}</div>${ic('party-popper',I)}<h1 style="margin:10px 0 2px">Así quedó tu aula</h1><small>Revisa y entra.</small><div style="margin:12px 0">`+list([['user','Javier','Nombre'],['graduation-cap','Educación Física','Estudias'],['map-pin','UPEL, extensión Carúpano','Dónde'],['calendar-days','Semestre 1 de 8','Vas en'],['star','0–100, mínima 65','Notas'],['file-text','Sin elegir','Trabajos'],['palette','Claro, letra normal','Apariencia'],['timer','Bloques de 25 min','Ritmo de estudio']].map(x=>`<button class="row" data-md="${x[2]}">${ic(x[0],I)}<div><b>${x[1]}</b><small>${x[2]} · toca para cambiar</small></div>${i('chevron-right')}</button>`))+`</div><div style="display:grid;gap:4px;padding:6px 0"><button style="width:100%;padding:14px;border:0;border-radius:14px;background:#4150e0;color:#fff;font:inherit;font-weight:700" data-md="guardar">Guardar cambios</button><button class="pill off" style="width:100%;background:none" data-md="algo">Cambiar algo</button><button class="pill off" style="justify-self:end;background:none" data-md="salir">Cancelar</button></div>`];
+T[MD]=[MD,''];BK[MD]='Ajustes';
+const abrir18=abrir_;abrir_=(t,b)=>t==MD?(BK.Ajustes||(BK.Ajustes='Hoy'),ir(MD)):abrir18(t,b);
+const draw18=draw;draw=()=>{draw18();const a=tab==MD;hd.style.display=n.style.display=a?'none':'';v.style.paddingTop=a?'16px':''};
+document.addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.md;if(!k)return;
+if(k=='salir'||k=='guardar'){ir('Ajustes');if(k=='guardar')avisa('Prueba: no se guarda ningún cambio')}else avisa((k=='algo'?'Cambiar algo':k)+': ese paso no sale en el video')});
+</script>
+<script>
+/* v19 · A09: Notas y asistencia (texto copiado de las capturas) */
+const NA='Notas y asistencia';
+const na={tot:'100',apr:'65',meta:'80',red:1,nom:'',faltas:'',semana:'3',escalas:[['Base 100 (aprueba 65)','100','65'],['Base 20 (aprueba 10)','20','10']]};
+const naAt=x=>x.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const naCampo=(k,t,m='decimal',ph='')=>`<label style="display:block;margin-top:8px">${t?`<small>${t}</small>`:''}<input class="sl" data-na="${k}" inputmode="${m}" value="${naAt(na[k])}" placeholder="${ph}" ${t?'':`aria-label="${ph}"`}></label>`;
+const naBtn=(n,t,k,c='solid')=>`<button class="btn ${c}" data-nab="${k}">${i(n)}${t}</button>`;
+const naCard=(t,d,h)=>`<div class="card"><b>${t}</b>${d?`<small style="margin-top:4px">${d}</small>`:''}${h}</div>`;
+P[NA]=['star',()=>naCard('Mi escala de notas','Puntos para aprobar y tu meta.',naCampo('tot','Total de puntos')+naCampo('apr','Para aprobar')+naCampo('meta','Mi meta')+naBtn('check','Guardar escala','escala'))
++naCard('Redondeo de la nota final','',`<div role="radiogroup" aria-label="Redondeo de la nota final">${['Con 2 decimales','Al entero','Sube desde 0,45','Sin redondeo'].map((x,k)=>`<label class="sw" style="min-height:48px;margin:0"><input type="radio" name="red" data-red="${k}" ${k==na.red?'checked':''}><span>${x}</span></label>`).join('')}</div>`)
++naCard('Escalas guardadas','Si prestas la app a alguien de otra especialidad, o tu carrera cambia de escala, guarda cada una con un nombre y cambia de un toque. La app no supone la escala de ninguna especialidad: confírmala con tu reglamento.',
+`<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0"><small>Ejemplos:</small>${na.escalas.map((e,k)=>{const on=e[1]==na.tot&&e[2]==na.apr;return `<button class="pill ${on?'':'off'}" style="margin:0;padding:0 14px;${on?'background:#2a2f8f;color:#fff':''}" data-esc="${k}" aria-pressed="${on}">${naAt(e[0])}</button>`}).join('')}</div>`
++naCampo('nom','','text','Nombre para la escala actual (ej. Educación Física)').replace('class="sl"','class="sl" style="font-size:12px"')+naBtn('save','Guardar la escala actual con ese nombre','nombre',''))
++naCard('Límite de inasistencias','Según tu reglamento. Te avisa en Hoy al estar al borde.',naCampo('faltas','','numeric','Máximo de faltas')+naBtn('check','Guardar','faltas'))
++naCard('Semana pesada','Inicio te avisa, con hasta 4 semanas de anticipación, cuando una semana junta muchas cosas. Vacío = no avisar.',naCampo('semana','Avisar si una semana junta (evaluaciones + entregas)','numeric')+naBtn('check','Guardar','semana'))];
+T[NA]=[NA,''];BK[NA]='Ajustes';
+const abrir19=abrir_;abrir_=(t,b)=>t==NA?(BK.Ajustes||(BK.Ajustes='Hoy'),ir(NA)):abrir19(t,b);
+const naNum=x=>x.trim()===''?NaN:Number(x.trim().replace(',','.'));
+const naValida=()=>{const t=naNum(na.tot),a=naNum(na.apr),m=naNum(na.meta);return !(t>0)?'Escribe el total de puntos':!(a>0&&a<=t)?'«Para aprobar» debe estar entre 0 y el total':!(m>0&&m<=t)?'«Mi meta» debe estar entre 0 y el total':''};
+const naPinta=()=>{const y=v.scrollTop;draw();v.scrollTop=y};
+document.addEventListener('input',e=>{const k=e.target.dataset?.na;if(k)na[k]=e.target.value});
+document.addEventListener('change',e=>{const d=e.target.dataset;if(d?.red!=null)na.red=+d.red;if(d?.na=='tot'||d?.na=='apr')v.querySelectorAll('[data-esc]').forEach(x=>{const s=na.escalas[x.dataset.esc],on=s[1]==na.tot&&s[2]==na.apr;x.classList.toggle('off',!on);x.style.background=on?'#2a2f8f':'';x.style.color=on?'#fff':'';x.setAttribute('aria-pressed',on)})});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.esc){const s=na.escalas[d.esc];na.tot=s[1];na.apr=s[2];naPinta();return avisa(naNum(na.meta)>naNum(na.tot)?'Escala cambiada. Revisa «Mi meta»':'Prueba: escala cambiada')}
+const k=d.nab;if(!k)return;
+if(k=='escala')return avisa(naValida()||'Prueba: se conserva hasta recargar');
+if(k=='nombre'){const n=na.nom.trim(),mal=naValida();if(!n)return avisa('Escribe un nombre para la escala');if(mal)return avisa(mal);if(na.escalas.some(x=>x[0]==n))return avisa('Ya hay una escala con ese nombre');na.escalas.push([n,na.tot,na.apr]);na.nom='';naPinta();return avisa('Prueba: escala agregada')}
+const x=na[k].trim();if(x!==''&&!/^\d+$/.test(x))return avisa('Escribe un número entero o déjalo vacío');avisa('Prueba: se conserva hasta recargar')});
+</script>
+<style>.sw input[role=switch]{appearance:none;width:48px;height:28px;border-radius:99px;background:var(--l);border:2px solid var(--m);position:relative;cursor:pointer;flex:none}.sw input[role=switch]:after{content:'';position:absolute;top:4px;left:4px;width:16px;height:16px;border-radius:50%;background:var(--m)}.sw input[role=switch]:checked{background:#404ac6;border-color:#404ac6}.sw input[role=switch]:checked:after{left:24px;background:#fff}</style>
+<script>
+/* v20 · A10: Hojas y PDF (texto copiado de las capturas) */
+const HP='Hojas y PDF';
+const hp={letra:'16',grupo:'',logo:false,palabras:'250',frase:''};
+let hpLetra=16;
+const hpCampo=(k,t,m='text',ph='')=>`<label style="display:block;margin-top:8px">${t?`<small>${t}</small>`:''}<input class="sl" data-hp="${k}" inputmode="${m}" value="${naAt(hp[k])}" placeholder="${ph}" ${t?'':`aria-label="${ph}"`}></label>`;
+P[HP]=['file-text',()=>naCard('Mis hojas y mi grupo','El tamaño de letra de los apuntes y los nombres de tu grupo de trabajo (separados por comas) para llenar «Integrantes» de un toque.',hpCampo('letra','Tamaño de letra de las hojas (12 a 28)','numeric')+hpCampo('grupo','','text','Mi grupo')+'<small style="margin-bottom:8px">Nombres separados por comas</small>'+`<button class="btn solid" data-hpb="grupo">${i('check')}Guardar</button>`)
++naCard('Logo de la UPEL de fondo en los PDF','Pone el logo muy claro detrás del resumen, el horario, «Mi semestre» y los borradores en PDF. Los PDF siguen diciendo que son personales y no oficiales.',`<label class="sw"><span><b>Con logo</b></span><input type="checkbox" role="switch" data-hp="logo" ${hp.logo?'checked':''}></label>`)
++naCard('Cuartillas y frase','Los contadores de las hojas usan esta medida de cuartilla (tu profesor puede pedir otra). La frase sale en Hoy y en Agenda.',hpCampo('palabras','Palabras por cuartilla (100 a 600)','numeric')+hpCampo('frase','','text','Mi frase del semestre')+`<button class="btn solid" data-hpb="frase">${i('check')}Guardar</button>`)];
+T[HP]=[HP,''];BK[HP]='Ajustes';
+const abrir20=abrir_;abrir_=(t,b)=>t==HP?(BK.Ajustes||(BK.Ajustes='Hoy'),ir(HP)):abrir20(t,b);
+document.addEventListener('input',e=>{const k=e.target.dataset?.hp;if(k&&k!='logo')hp[k]=e.target.value});
+document.addEventListener('change',e=>{if(e.target.dataset?.hp=='logo'){hp.logo=e.target.checked;avisa('Prueba: logo '+(hp.logo?'activado':'desactivado'))}});
+document.addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.hpb;if(!k)return;
+const entre=(x,a,z)=>/^\d+$/.test(x.trim())&&+x>=a&&+x<=z;
+if(k=='grupo'){if(!entre(hp.letra,12,28))return avisa('El tamaño de letra va de 12 a 28');hpLetra=+hp.letra}
+else if(!entre(hp.palabras,100,600))return avisa('Las palabras por cuartilla van de 100 a 600');
+avisa('Prueba: se conserva hasta recargar')});
+/* El tamaño guardado se aplica al editor y a la vista previa de las hojas */
+const nbV20=nbV;nbV=()=>{nbV20();if(hj!=null)v.querySelectorAll('textarea[data-tx],div.card[style*="pre-wrap"]').forEach(x=>x.style.fontSize=hpLetra+'px')};
+</script>
+<script>
+/* v21 · A11: Prompts para la IA (textos según la captura 3:12) */
+const PR='Prompts para la IA';
+const pr={tipo:'Ensayo',mat:'Sociedad y Educación',un:'',tema:'',cu:'3',apa:false,mas:false,fotos:false,ins:'',out:''};
+const prSel=(k,t,o)=>`<label style="display:block"><small>${t}</small><select class="sl" data-pr="${k}">${o.map(x=>`<option ${x==pr[k]?'selected':''}>${x}</option>`).join('')}</select></label>`;
+const prIn=(k,ph,m='text')=>`<input class="sl" data-pr="${k}" inputmode="${m}" placeholder="${ph}" aria-label="${ph}" value="${naAt(pr[k])}">`;
+const prSw=(k,t)=>`<label class="sw"><input type="checkbox" role="switch" data-pr="${k}" ${pr[k]?'checked':''}><span>${t}</span></label>`;
+P[PR]=['wand-sparkles',()=>`<div class="card"><small>Aquí preparas el pedido bien armado y lo pegas en la IA que uses. La app no se conecta a ninguna IA ni envía tus datos.</small></div>`
++prSel('tipo','Tipo de trabajo',['Ensayo'])
++prSel('mat','Materia',['Sociedad y Educación','Desarrollo de Procesos Cognitivos','Fundamentos de la Educación Física','TIC I','Investigación I','Anatomía y Fisiología Humana','Preparación Física Básica'])
++prIn('un','Unidad (opcional)')+prIn('tema','Tema del trabajo')
++`<label style="display:block"><small>Cuartillas</small>${prIn('cu','Cuartillas','numeric')}</label>`+prSw('apa','APA 7 (si no, Manual UPEL)')
++`<button class="btn" data-prb="mas" aria-expanded="${pr.mas}">${i('chevron-down')}Más opciones</button>`
++(pr.mas?'<div class="card"><small>Prototipo: el contenido de «Más opciones» no sale en el video.</small></div>':'')
++prSw('fotos','Incluir las fotos de la pizarra de esta materia')
++prIn('ins','Instrucciones adicionales (opcional)')
++`<button class="btn solid" data-prb="gen">${i('sparkles')}Generar prompt</button>`
++(pr.out?`<div class="card" style="white-space:pre-wrap">${naAt(pr.out)}</div><button class="btn" data-prb="copiar">${i('copy')}Copiar (prueba)</button>`:'')];
+T[PR]=[PR,'Prepara el pedido y pégalo donde quieras'];BK[PR]='Ajustes';
+const abrir21=abrir_;abrir_=(t,b)=>t==PR?(BK.Ajustes||(BK.Ajustes='Hoy'),ir(PR)):abrir21(t,b);
+const prGuarda=e=>{const k=e.target.dataset?.pr;if(k){pr[k]=e.target.type=='checkbox'?e.target.checked:e.target.value;pr.out=''}};
+document.addEventListener('input',prGuarda);document.addEventListener('change',prGuarda);
+document.addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.prb;if(!k)return;
+if(k=='copiar')return avisa('Prueba: no se copió nada');
+if(k=='mas')pr.mas=!pr.mas;else{
+if(!pr.tema.trim())return avisa('Escribe el tema del trabajo');
+if(!/^[1-9]\d*$/.test(pr.cu.trim()))return avisa('Escribe cuántas cuartillas');
+pr.out=['TEXTO DE PRUEBA (la redacción real no sale en el video)','Tipo de trabajo: '+pr.tipo,'Materia: '+pr.mat,pr.un&&'Unidad: '+pr.un,'Tema: '+pr.tema,'Cuartillas: '+pr.cu,'Formato: '+(pr.apa?'APA 7':'Manual UPEL'),pr.fotos&&'Incluir fotos de la pizarra',pr.ins&&'Instrucciones: '+pr.ins].filter(Boolean).join('\n')}
+const s=scrollY;ir(PR);scrollTo(0,s)});
+</script>
+<style>:root[data-hc]{--m:#22253d;--l:#777c9c}:root[data-hc][data-d]{--m:#e4e6fa;--l:#8d92bb}
+:root[data-na] *,:root[data-na] *:before,:root[data-na] *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}</style>
+<script>
+/* v22 · A12: Apariencia (textos según capturas 3:18 y 3:30) */
+const ap={hc:false,na:false};
+const apSw=(k,t,d)=>`<label class="sw" style="justify-content:space-between"><span><b>${t}</b><small style="display:block">${d}</small></span><input type="checkbox" role="switch" data-ap="${k}" ${ap[k]?'checked':''}></label>`;
+aj['Apariencia']=()=>`<div class="card"><small>Claro, oscuro o el mismo modo de tu teléfono.</small>${seg10('tema',[['claro',i('sun')+'Claro'],['oscuro',i('moon')+'Oscuro'],['auto',i('smartphone')+'Auto']],tema)}</div>`
++`<h2>Accesibilidad</h2><div class="card"><b>Tamaño de letra</b><small>Pequeña · Normal · Grande · Muy grande</small>${seg10('letra',[[.9,'<span style="font-size:12px" aria-label="Pequeña">A</span>'],[1,'<span style="font-size:14px" aria-label="Normal">A</span>'],[1.1,'<span style="font-size:17px" aria-label="Grande">A</span>'],[1.2,'<span style="font-size:20px" aria-label="Muy grande">A</span>']],letra)}`
++apSw('hc','Alto contraste','Oscurece textos grises y bordes (en modo oscuro, los aclara).')+apSw('na','Sin animaciones','Las pantallas, los anillos y las barras aparecen de golpe.')+'</div>';
+document.addEventListener('change',e=>{const k=e.target.dataset?.ap;if(!k)return;ap[k]=e.target.checked;document.documentElement.toggleAttribute('data-'+k,ap[k])});
+</script>
+<script>
+/* v23 · A13: Ayuda (textos según capturas 3:46 y 3:49) */
+let ay='';
+const ayFila=(k,n,t,s)=>`<button class="row" data-ay="${k}">${i(n)}<div><b>${t}</b><small>${s}</small></div>${i('chevron-right')}</button>`;
+const ayGuia=[['Materias y notas','Entra a una materia para ver sus unidades. Al anotar una nota escribes lo que sacaste de lo que vale esa evaluación.'],['¿Y si saco...?','En una materia, toca «¿Y si saco...?» para probar notas sin guardarlas.'],['Cuadernos','Un cuaderno por materia. Resalta con los botones de color y crea preguntas de repaso con lo amarillo.'],['Entregas y calendario','Anota lo que debes llevar y míralo todo junto en Agenda › Mes. En Hoy ves lo que tienes por hacer.'],['Asistencia','En Agenda › Semana, bajo cada clase ya dada, marca «Asistí» o «Falté».'],['Respaldo','Ajustes › Respaldo: guarda una copia y súbela a Drive. Si pierdes el teléfono, es lo único que te salva.']];
+aj['Ayuda']=()=>ay=='guia'?`<div class="card"><h2>Guía rápida</h2>${ayGuia.map(x=>`<p><b>${x[0]}</b><small style="display:block">${x[1]}</small></p>`).join('')}<button class="btn solid" data-ay="">Entendido</button></div>`
+:ay=='avisos'?`<div class="card"><b>¿Los avisos no llegan a tiempo?</b><small style="display:block">Prototipo: lo que abre esta opción no sale en el video.</small><button class="btn" data-ay="">Volver</button></div>`
+:`<div class="card">${ayFila('guia','circle-help','Guía rápida','Cómo sacarle el jugo a la app')}</div><div class="card">${ayFila('avisos','bell','¿Los avisos no llegan a tiempo?','Toca para ver qué hacer')}</div><div class="card"><b>Mi Aula Académica no es una app oficial de la UPEL</b><small style="display:block">La hizo un estudiante para su propia carrera. Funciona sin internet, sin cuentas y sin publicidad.</small><small style="display:block">Versión 2.1.345</small></div>`;
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-ay]');if(!b)return;ay=b.dataset.ay;ver10('Ayuda')});
+</script>
+<style>.evf{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--e);margin-right:4px}
+.ev{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--t);background:var(--c);border:1px solid var(--l);border-radius:16px;padding:12px;margin-bottom:8px;cursor:pointer}
+.ev time{flex:none;width:48px;text-align:center;font-weight:800;color:var(--e);background:color-mix(in srgb,var(--e) 14%,transparent);border-radius:12px;padding:8px 0}.ev time small,.ev div small{display:block}.ev em{font-style:normal;font-weight:700;font-size:12px;color:var(--e)}</style>
+<script>
+/* v24 · B01: Agenda > Tareas (datos según capturas 0:28 y 0:30) */
+const SE='Sociedad y Educación';
+const evs=[[9,'ENE','Trabajo (llevarlo impreso el 9 de enero)','Anatomía y Fisiología Humana',15,15,'var(--amb)'],[16,'ENE','Intercambio de ideas y mapa conceptual (grupos de 3)',SE,10,22,'var(--p)'],[30,'ENE','Análisis grupal y cuadro comparativo (grupos de 3)',SE,15,36,'var(--grn)'],[20,'FEB','Análisis y presentación grupal',SE,15,57,'var(--grn)'],[6,'MAR','Presentación grupal y exposición',SE,20,71,'var(--grn)']];
+const agB01=()=>`<button class="btn" data-ent>Ver entregas ›</button><p style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">${[['#c0344a','Ya pasó'],['var(--amb)','3 semanas'],['var(--p)','1 mes'],['var(--grn)','Más']].map(x=>`<small><span class="evf" style="--e:${x[0]}"></span>${x[1]}</small>`).join('')}</p>`
++`<div class="chips">${[[2,'Por anotar'],[1,'Próximas'],[0,'Sin fecha']].map(x=>`<button class="${x[0]==flt?'on':''}" data-f="${x[0]}">${x[1]}</button>`).join('')}</div>`;
+const agOld=P.Agenda[1];
+P.Agenda[1]=()=>{const h=agOld();if(sub!=0)return h;const d=document.createElement('div');d.innerHTML=h;
+const c=d.querySelector('.chips');if(!c)return h;
+if(flt==1){while(c.nextSibling)c.nextSibling.remove();
+c.insertAdjacentHTML('afterend',evs.map(e=>`<button class="ev" style="--e:${e[6]}" data-m="${e[3]}"><time>${e[0]}<small>${e[1]}</small></time><div><b>${e[2]}</b><small>${e[3]} · ${e[4]} %</small><em>En ${e[5]} días</em></div></button>`).join('')+btn('list','Ver todas las evaluaciones')+'<h2>Clases por fecha</h2>'+upcoming())}
+c.outerHTML=agB01();return d.innerHTML};
+flt=1;
+document.addEventListener('click',e=>{if(e.target.closest('[data-ent]'))avisa('Prototipo: la pantalla de entregas no sale en el video')});
+</script>
+<script>
+/* v25 · B02: Portafolio (capturas 0:53, 4:50 y 4:54) */
+const AN='Anatomia Trabajo Unidades I II';
+/* materia: [índice, archivos, unidades] según la captura */
+const PF=[[0,1,1],[4,3,3],[2,1,1],[6,9,3],[1,1,1]];
+const DOC={[AN]:{m:0,u:'Unidades I y II',kb:'578.0 KB',t:'DOCX'},
+'Investigación I · Video presentación':{m:6,u:'Evaluación 1',kb:'39,2 KB',t:'PPTX'},
+'Guion para grabar estilo televisión':{m:6,u:'Evaluación 1',kb:'90,9 KB',t:'PPTX'}};
+for(const k in DOC)FILES[k]=DOC[k].kb;
+let pm=null,pu=null;
+const pl=(n,w,ws=w+'s')=>`${n} ${n==1?w:ws}`;
+const icoD=t=>t=='DOCX'?ic('file-text','#404ac6'):ic('presentation','#d0662b');
+const buscar=()=>`<div class="fb" style="margin-bottom:8px"><label class="find" style="flex:1">${i('search')}<input id="q" placeholder="Buscar" aria-label="Buscar"></label><button class="btn" style="width:auto" data-pf="filtros">${i('list-filter')}Filtros</button></div>`;
+const crumbB=(t,k)=>`<button data-pf="${k}" style="display:flex;gap:6px;align-items:center;color:var(--m);text-align:left">${t} ›</button>`;
+porV=()=>{const nada=`<div id="nada" class="card center" hidden><small>Ningún archivo coincide.</small></div>`;
+if(pm==null)return buscar()+'<h2>Semestre 1</h2>'+PF.map(([m,a,u])=>`<button class="row file card" data-pm="${m}">${ic('folder','#404ac6')}<div><b>${M[m][0]}</b><small>${pl(a,'archivo')} · ${pl(u,'unidad','unidades')}</small></div><span class="chev">›</span></button>`).join('')+nada;
+const f=PF.find(x=>x[0]==pm),l=Object.keys(DOC).filter(k=>DOC[k].m==pm&&(!pu||DOC[k].u==pu)),total=f?f[1]:0;
+return crumbB('Portafolio','raiz')+(pu?crumbB(M[pm][0],'materia'):'')+`<h2 style="margin-top:0">${pu||M[pm][0]}</h2>`+buscar()
++(l.length?`<small style="margin:0 2px 8px">${pl(l.length,'archivo')}</small>`:'')
++l.map(k=>`<button class="row file card" data-m="${k}">${icoD(DOC[k].t)}<div><b>${k}</b><small>11 dic 2026 · ${DOC[k].kb} · ${DOC[k].t}</small></div></button>`).join('')+nada
++(l.length<total?`<div class="card center"><small>El video no muestra ${l.length?'los otros '+(total-l.length)+' archivos':'sus archivos'}.</small></div>`:'')
++(!f?`<div class="card center"><small>El video no muestra la carpeta de esta materia.</small></div>`:'')
++`<div style="display:flex;flex-wrap:wrap;gap:8px">${[['plus','Agregar o abrir','solid'],['calendar-days','Mi horario',''],['gavel','Reglamento UPEL','']].map(x=>btn(...x).replace('class="btn','style="width:auto;padding:0 14px" class="btn')).join('')}</div>`};
+P.Archivo[1]=()=>{const d=DOC[file];return `<div class="card goal">${icoD(d.t)}<span><b>${file}</b><span class="pill">${d.t}</span></span></div><div class="card">${[['Materia',M[d.m][0]],['Unidad',d.u],['Fecha','11 dic 2026'],['Tamaño',d.kb]].map(x=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:5px 0"><small>${x[0]}</small><b style="text-align:right">${x[1]}</b></div>`).join('')}</div>`+btn('file-text','Abrir aquí','solid')+`<div class="two" style="margin-top:8px">${btn('share-2','Compartir')}${btn('folder','Ver su carpeta')}${btn('pencil','Datos')}${btn('copy','Duplicar')}</div><div style="height:8px"></div>`+btn('trash-2','Borrar archivo')};
+const abrir25=abrir_;abrir_=(t,b)=>{
+if(t=='Ver su carpeta'){pm=DOC[file].m;pu=DOC[file].u;return ir('Materias',3)}
+if(t=='Archivos'&&sel!=null){pm=sel;pu=null;return ir('Materias',3)}
+if(t=='Portafolio'){pm=pu=null}
+if(t=='Reglamento UPEL'){hoja(t,'<div class="card"><small>Prototipo: el video no muestra esta pantalla.</small></div>'+ok('Cerrar'));return window.lucide?.createIcons()}
+return abrir25(t,b)};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.go!=null||(d.s!=null&&tab=='Materias')){if(pm!=null){pm=pu=null;if(tab=='Materias'&&sub==3)draw()}return}
+if(d.pm!=null){pm=+d.pm;pu=null}else if(d.pf=='raiz'){pm=pu=null}else if(d.pf=='materia'){pu=null}
+else{if(d.pf=='filtros'){hoja('Filtros','<div class="card"><small>Prototipo: el video no muestra las opciones de «Filtros».</small></div>'+ok('Cerrar'));window.lucide?.createIcons()}return}
+draw();v.scrollTop=0});
+</script>
+<style>.hx mark{background:#ffe566;color:#222}.sm{display:flex;gap:11px;align-items:center;width:100%;text-align:left}.sm>span:nth-child(2){flex:1}.sm.on{border:2px solid var(--p)}.compacta .row{padding:2px 10px}.compacta .row small{display:none}.tools{display:flex;justify-content:space-around;position:sticky;bottom:0}.tools button{min-width:44px;font-weight:800}.ley{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;font-size:.75rem;margin:4px 0 10px}.ley i{display:inline-block;width:7px;height:7px;border-radius:7px;margin-right:4px}.month .d.fin{background:var(--l);border-radius:10px}.month .d.on{background:linear-gradient(145deg,#2a2f95,#6d55d6);color:#fff;border-radius:10px}
+</style>
+<script>
+/* v26 · B03: Cuadernos y editor (video 5:14 a 5:28) */
+const ORD_26=[0,6,1,4,2,3,5],NH=[2,2,1,2,3,3,2];/* índice = materia */
+const CNT_26={0:2,6:2,1:2,4:3,2:1,3:2,5:3};
+PAN+='\n\nEs un panorama general y orientativo, no el programa oficial: …';
+const HS_26=[{t:'Panorama de la materia',f:'11 dic 2026',o:11,tag:'Panorama'},{t:'Corrección en el horario oficial',f:'7 dic 2026',o:7}];
+let abre_26=true,ord_26=0,comp_26=false,busca_26='';
+const simp_26=x=>x.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+const nada26=t=>`<div class="card center"><small>${t}</small></div>`;
+const fila_26=(h,k)=>`<button class="row" data-h26="${k}">${i('file-text')}<div><b>${h.t}</b><small>${h.f}</small></div>${h.tag?`<span class="pill">${h.tag}</span>`:''}${i('chevron-right')}</button>`;
+const nuevas_26={};
+const hojas_26=m=>[...(m==0?HS_26:[]),...(nuevas_26[m]||[])];
+const buscar_26=()=>{const q=simp_26(busca_26),r=[];M.forEach((m,k)=>hojas_26(k).forEach((h,j)=>{if(simp_26(h.t+' '+(txt[k+'-'+j]??(k==0&&j==0?PAN:''))).includes(q))r.push(`<button class="row" data-h26="${j}" data-m26="${k}">${i('file-text')}<div><b>${h.t}</b><small>${m[0]} · ${h.f}</small></div></button>`)}));return r.length?`<div class="card flush">${r.join('')}</div>`:nada26('Sin resultados en las hojas visibles del prototipo.')};
+const sems_26=['Primer','Segundo','Tercer','Cuarto','Quinto','Sexto','Séptimo','Octavo'];
+const lista_26=()=>busca_26?buscar_26():sems_26.map((n,k)=>`<button class="card sm ${k?'':'on'}" data-s26="${k+1}" aria-expanded="${k?sem==k+1:abre_26}"><span class="pill">${k+1}</span><span><b>${n} semestre</b>${k?'':'<small>7 cuadernos · 15 hojas</small><span class="pill">En curso</span>'}</span>${i((k?sem==k+1:abre_26)?'chevron-up':'chevron-down')}</button>`+(!k&&abre_26?`<div class="card flush">${ORD_26.map(j=>row(MI[j],M[j][2],M[j][0],CNT_26[j]+(CNT_26[j]==1?' hoja':' hojas')).replace('data-m="','data-nb="'+j+'" data-x="')).join('')}</div>`:'')+(k&&sem==k+1?nada26('El video no muestra los cuadernos de este semestre.'):'')).join('');
+const tope_26=()=>`<input class="sl" id="b26" value="${busca_26.replace(/"/g,'&quot;')}" placeholder="Buscar en tus hojas" aria-label="Buscar en tus hojas">`+btn('list-filter','Filtrar hojas');
+cuaV=()=>tope_26()+`<div id="l26">${lista_26()}</div>`;
+const nbAnt=nbV;
+nbV=()=>{const m=M[nb];
+if(hj==null){const known=hojas_26(nb).map((h,k)=>[h,k]);
+if(ord_26==1)known.sort((a,b)=>a[0].o-b[0].o);else if(ord_26==0)known.sort((a,b)=>b[0].o-a[0].o);else known.sort((a,b)=>(b[0].tag||'').localeCompare(a[0].tag||''));
+hd.innerHTML=`<div><h1>Estudiar</h1><small>Cuadernos, narrador y preguntas</small></div><button class="ib" data-m="Agregar" aria-label="Agregar">${i('plus')}</button><button class="ib" data-m="Ajustes" aria-label="Ajustes">${i('settings')}</button>`;
+v.innerHTML=seg([['Cuadernos','book'],['Narrador','volume-2'],['Preguntar','message-square']])+tope_26()+`<div id="l26">${busca_26?buscar_26():`<div style="display:flex;gap:8px;align-items:center"><button class="ib" data-nbx aria-label="Volver">${i('arrow-left')}</button><div style="flex:1"><b>${m[0]}</b><small>${CNT_26[nb]} ${CNT_26[nb]==1?'hoja':'hojas'}</small></div><button class="ib" data-m="Opciones del cuaderno" aria-label="Opciones del cuaderno">${i('ellipsis-vertical')}</button></div>`
++btn('pencil','Escribir hoja nueva','solid').replace('data-m="Escribir hoja nueva"','data-n26')
++`<div class="chips">${['Recientes','Antiguas','Etiqueta'].map((x,k)=>`<button class="${k==ord_26?'on':''}" data-o26="${k}">${x}</button>`).join('')}<button data-c26 aria-label="Cambiar vista" aria-pressed="${comp_26}">${i('rows-2')}</button></div>`
++(known.length?`<div class="card flush ${comp_26?'compacta':''}">${known.map(x=>fila_26(...x)).join('')}</div>`:'')
++(nb?nada26('El video no muestra las hojas de este cuaderno.'):'')+btn('pencil','Modificar materia')}</div>`;return}
+const key=nb+'-'+hj,h=hojas_26(nb)[hj],t=txt[key]??(nb==0&&hj==0?PAN:''),w=t.trim()?t.trim().split(/\s+/).length:0;
+hd.innerHTML=`<button class="btn solid" data-hjx style="width:auto;padding:0 18px">${i('check')}Listo</button><div></div><button class="ib" data-m="Opciones de la hoja" aria-label="Opciones de la hoja">${i('ellipsis-vertical')}</button>`;
+v.innerHTML=`<small>${h.f} · se guarda solo · <span id="pal">${w}</span> palabras · <span id="cu26">${cuart_26(w)}</span> cuart.</small><div class="seg"><button data-vp="0" class="${vp?'':'on'}">Escribir</button><button data-vp="1" class="${vp?'on':''}">Vista previa</button></div>`
++(vp?`<div class="card hx" style="white-space:pre-wrap"><h2>${esc(h.t)||'Sin título'}</h2><div style="font-size:${hpLetra}px">${esc(t)||'Hoja vacía.'}</div></div>`
+:`<input class="sl" id="t26" value="${esc(h.t).replace(/"/g,'&quot;')}" placeholder="Título" aria-label="Título"><textarea class="sl" data-tx="${key}" rows="15" placeholder="Escribe aquí…" style="padding:12px;font-size:${hpLetra}px">${esc(t)}</textarea><div class="card tools">${[['highlighter','Resaltar'],['square','Cuadro'],['type','Texto'],['ellipsis','Más']].map(x=>`<button data-k26="${x[1]}" aria-label="${x[1]}">${i(x[0])}</button>`).join('')}</div>`)};
+const cuart_26=w=>w?(w/(+hp.palabras||250)).toFixed(1):'0';
+const abrir26=abrir_;abrir_=(t,b)=>{if(['Filtrar hojas','Modificar materia','Opciones del cuaderno'].includes(t)){hoja(t,nada26('Prototipo: el video no muestra esta pantalla.')+ok('Cerrar'));return window.lucide?.createIcons()}return abrir26(t,b)};
+document.addEventListener('input',e=>{const x=e.target;if(x.id=='b26'){busca_26=x.value;if(busca_26){l26.innerHTML=buscar_26();window.lucide?.createIcons()}else{draw();b26.focus()}}
+else if(x.id=='t26')hojas_26(nb)[hj].t=x.value;else if(x.dataset.tx&&window.cu26)cu26.textContent=cuart_26(x.value.trim()?x.value.trim().split(/\s+/).length:0)});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.go!=null||d.s!=null||d.nb!=null||'nbx'in d){busca_26='';if(d.go!=null||d.s!=null){nb=hj=null}draw();return}
+if(d.s26){if(d.s26=='1')abre_26=!abre_26;else sem=sem==+d.s26?1:+d.s26}
+else if(d.h26!=null){if(d.m26!=null)nb=+d.m26;hj=+d.h26;vp=false;busca_26=''}
+else if('n26'in d){const l=nuevas_26[nb]??=[];l.push({t:'',f:'25 dic 2026',o:25});hj=hojas_26(nb).length-1;vp=false}
+else if(d.o26)ord_26=+d.o26;else if('c26'in d)comp_26=!comp_26;
+else if(d.k26)return avisa('Prototipo: «'+d.k26+'» no aplica cambios');else return;
+draw();v.scrollTop=0});
+draw();
+
+/* ===== v27: B04 Chat ===== */
+let pend=null,ideas=false;
+const PRUEBA='Respuesta de prueba: este prototipo no tiene IA conectada.';
+const corta=()=>{if(pend){clearInterval(pend.t);pend=null}};
+think=()=>{const c=CH[chat],j=c[4].length-1;corta();if(c[5])delete c[5][j];pend={c,j,n:0};
+pend.t=setInterval(()=>{const p=pend;p.n+=2;if(p.n>=PRUEBA.length+20){(p.c[5]??={})[p.j]=PRUEBA;corta();if(CH[chat]==p.c)draw()}else{const e=document.getElementById('st');if(e){e.textContent=PRUEBA.slice(0,p.n);v.scrollTop=v.scrollHeight}}},90);draw()};
+send=t=>{if(t.trim()&&!pend){ideas=false;CH[chat][4].push(t.trim());think()}};
+const iaCard=(cab,cuerpo,pie='')=>`<div class="msg ai"><span class="iat">${i('sparkles')}${cab}</span>${cuerpo}${pie}</div>`;
+chatV=()=>{const c=CH[chat],mio=pend&&pend.c==c;
+hd.innerHTML=`<button class="ib" aria-label="Volver a los chats" data-back>${i('arrow-left')}</button><div><h1 class="long">${esc(c[0])}</h1><small>Todas las materias</small></div><button class="ib" aria-label="Opciones del chat" data-m="Opciones">${i('sliders-horizontal')}</button>`;
+v.innerHTML=c[4].length?c[4].map((t,j)=>{const r=c[0]=='Ejemplo de conversación'&&j==0?DEMO+' (Respuesta de muestra)':c[5]?.[j];
+return `<div class="msg me">${esc(t)}</div>`+(c[0]=='Saludo y ayuda'&&j==0?`<div class="hora">jue 24 dic · 12:04 a. m.<button class="ib" data-m="Copiar" aria-label="Copiar mi mensaje">${i('copy')}</button></div>`:'')
++(mio&&pend.j==j?iaCard('Escribiendo…',`<p role="status"><span id="st">${PRUEBA.slice(0,pend.n)}</span> ▮</p>`)+`<div class="espera"><small>Puede tardar un poco.</small><button data-cancel>Cancelar</button></div>`
+:r?iaCard('Asistente con IA',`<p>${esc(r)}</p>`,`<button class="acc" data-m="Copiar">${i('copy')}Copiar</button><button class="acc" data-m="Guardar como apunte">${i('file-plus')}Guardar como apunte</button>`)
+:j==c[4].length-1?`<div class="espera"><small>Sin respuesta.</small><button data-retry="${j}">Reintentar</button></div>`:'')}).join('')
+:(c[2]=='Vacío'?`<div class="sug">${['Institución social','Homeostasis','Realidad aumentada','Barrera de aprendizaje'].map(q=>`<button data-q="¿Qué es ${q}?">¿Qué es ${q}?</button>`).join('')}</div>`:'')
++`<div class="empty">${ic('messages-square',I)}<h2>Pregúntale a tu material</h2><small>${c[2]=='Vacío'?'Escribe una duda abajo. La IA te responde y puede usar tus materias y apuntes.':'El prototipo no incluye los mensajes guardados.'}</small></div>`;
+let q=document.getElementById('ideas');if(!q){q=document.createElement('section');q.id='ideas';q.className='sug';cm.prepend(q)}
+q.hidden=!ideas||!!mio;q.innerHTML=MENU.Ideas.map(x=>`<button data-q="${x}">${x}</button>`).join('');
+const b=cm.querySelector('[data-m="Ideas"]');b.textContent=ideas?'Ideas ▴':'Ideas ▾';b.setAttribute('aria-expanded',ideas);b.classList.toggle('on',ideas);
+tx.disabled=!!mio;tx.placeholder=mio?'Espera la respuesta…':'Escribe o dicta tu duda…';cm.querySelector('[data-send]').disabled=!!mio;
+window.lucide&&lucide.createIcons();v.scrollTop=v.scrollHeight};
+const abrir27=abrir_;abrir_=(t,b)=>{
+if(t=='Ideas'&&chat!=null){ideas=!ideas;return chatV()}
+if(t=='Guardar como apunte')return avisa('Prueba: apunte no guardado de verdad');
+if(t=='Copiar'&&b.closest('.hora,.msg')){const h=b.closest('.hora');const x=h?h.previousElementSibling.textContent:b.closest('.msg').querySelector('p').textContent;navigator.clipboard?.writeText(x).catch(()=>{});return avisa('Copiado')}
+return abrir27(t,b)};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('cancel'in b.dataset){corta();draw();avisa('Cancelado')}if('back'in b.dataset||'new'in b.dataset||b.dataset.ch)ideas=false},true);
+draw();
+
+/* ===== v28: B05 Narrador: Narrar ===== */
+let nar={h:'',t:'',hecho:false},estilo='Cuento';ns=0;
+const hojasNar=()=>M.flatMap((m,k)=>hojas_26(k).map((h,j)=>({id:k+'-'+j,n:(h.t||'Sin título')+' · '+m[0],t:txt[k+'-'+j]??(k==0&&j==0?PAN:'')}))).filter(h=>h.t.trim());
+const narAnt=narV;
+narV=()=>{if(ns!=0)return narAnt();
+const seg3=`<div class="seg">${[['Narrar','circle-play'],['Voz','sliders-horizontal'],['Guardadas','folder']].map((x,k)=>`<button class="${k==ns?'on':''}" data-ns="${k}">${i(x[1])}${x[0]}</button>`).join('')}</div>`;
+return seg3+`<h2>Qué leer</h2><div class="card nar"><select id="nh" class="sl" aria-label="Qué leer"><option value="">Hoja de mi cuaderno</option>${hojasNar().map(h=>`<option value="${h.id}" ${nar.h==h.id?'selected':''}>${esc(h.n)}</option>`).join('')}</select><textarea id="nt" class="sl" rows="4" placeholder="Texto a narrar" aria-label="Texto a narrar">${esc(nar.t)}</textarea></div>
+<div class="card vz">${ic('user-round',I)}<div><b>Venezuela</b><small>Estilo ${estilo.toLowerCase()}</small></div><button data-cambiar>Cambiar</button></div>`
++btn('circle-play','Narrar','solid')+(nar.hecho?'<div class="card center" role="status" style="margin-top:8px"><small>Narración de prueba: no se generó audio.</small></div>':'')+'<small class="pie">Narrar algo nuevo necesita internet.</small>'};
+T.Estudiar[1]='Cuadernos, narrador y preguntas';const abrir28=abrir_;abrir_=(t,b)=>{if(t=='Narrar'){if(!nar.t.trim())return avisa('Escribe o elige un texto');nar.hecho=true;return draw()}return abrir28(t,b)};
+document.addEventListener('input',e=>{if(e.target.id=='nt'){nar.t=e.target.value;nar.hecho=false}});
+document.addEventListener('change',e=>{if(e.target.id=='nh'){nar.h=e.target.value;nar.t=hojasNar().find(h=>h.id==nar.h)?.t||'';nar.hecho=false;draw()}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('cambiar'in b.dataset){ns=1;draw();v.scrollTop=0}else if(b.closest('.chips')&&tab=='Estudiar'&&sub==1&&['Cuento','Normal','Dramático','Rápido'].includes(b.textContent))estilo=b.textContent});
+draw();
+
+/* ===== v29: B06 Ed. Física: Plan ===== */
+ef=0;let plan29={tema:'',grado:'',dur:'',obj:'',mat:'',m:3};
+const plIn=(k,t,x='')=>`<input class="sl" data-pl="${k}" value="${esc(plan29[k]).replace(/"/g,'&quot;')}" placeholder="${t}" aria-label="${t}" ${x}>`;
+vistas[0]=()=>`<div class="card plan">${plIn('tema','Tema (ej. pase de pecho en baloncesto)')}${plIn('grado','Grado o grupo')}${plIn('dur','Duración en minutos (45 si lo dejas vacío)','inputmode="numeric"')}${plIn('obj','Objetivo (opcional)')}${plIn('mat','Materiales (opcional)')}<label><small>Guardar en el cuaderno de</small><select class="sl" data-pl="m">${M.map((m,k)=>`<option value="${k}" ${k==plan29.m?'selected':''}>${m[0]}</option>`).join('')}</select></label><button class="btn solid" data-plan>${i('file-plus')}Crear plan de clase</button></div>`;
+['input','change'].forEach(ev=>document.addEventListener(ev,e=>{const k=e.target.dataset?.pl;if(k)plan29[k]=e.target.value}));
+document.addEventListener('click',e=>{if(!e.target.closest('[data-plan]'))return;
+if(!plan29.tema.trim())return avisa('Escribe el tema');
+const d=plan29.dur.trim()?Number(plan29.dur):45;if(!Number.isInteger(d)||d<10||d>240)return avisa('Duración: de 10 a 240 minutos');
+const m=+plan29.m,a=Math.round(d*.2),c=Math.round(d*.15),l=nuevas_26[m]??=[];
+l.push({t:'Plan de clase: '+plan29.tema.trim(),f:'25 dic 2026',o:25});
+txt[m+'-'+(hojas_26(m).length-1)]=[['Tema',plan29.tema],['Grado o grupo',plan29.grado],['Duración',d+' min'],['Objetivo',plan29.obj],['Materiales',plan29.mat]].filter(x=>x[1].trim()).map(x=>x[0]+': '+x[1].trim()).join('\n')+`\n\nInicio: ${a} min\nDesarrollo: ${d-a-c} min\nCierre: ${c} min`;
+CNT_26[m]=(CNT_26[m]||0)+1;plan29={tema:'',grado:'',dur:'',obj:'',mat:'',m};draw();avisa('Plan guardado en el cuaderno de '+M[m][0])});
+
+/* ===== v30: B07 Carrera ===== */
+const an30=p=>`<span class="an30" style="--p30:${p}" role="img" aria-label="${p} %"><b>${p}%</b></span>`;
+carV=()=>`<div class="card car">${an30(39)}<div><b>Clases del semestre</b><small>19 de 49 clases dadas</small></div></div>
+<div class="card"><div class="car">${an30(0)}<div><small>Tu carrera</small><b>1.er semestre en curso</b><small>de la carrera aprobada</small></div></div><div class="cr30">${[[0,'créditos cursados'],[26,'créditos en curso'],[189,'créditos por cursar'],[215,'créditos del plan']].map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join('')}</div></div>`
++[[7,26],[8,30],[8,28],[6,26],[9,30],[7,26],[7,26],[6,23]].map((d,k)=>{const l=k==0?M.map(m=>m[0]):k==1?S2:[];
+return `<details class="card"><summary><b>${sems_26[k]} semestre</b><small>${d[0]} materias · ${d[1]} créditos${k?'':' · En curso'}</small></summary>${l.map(n=>`<small style="padding:4px 0">• ${n}</small>`).join('')||'<small>El video no muestra sus materias.</small>'}${k==1?'<small>Se ven 5 de 8 en el video.</small>':''}</details>`}).join('')
++`<h2>Explorar</h2>`+list([row('list-plus',B,'Elegir de mi carrera','Agrega materias del plan'),row('scroll-text',V,'Reglamento UPEL','Consulta las normas'),row('calendar-clock',G,'Mi horario','Tus clases por día')]);
+const draw30=draw;draw=()=>{draw30();if(tab=='Materias'&&sub==2&&sel==null)hd.querySelector('[data-m="Agregar"]')?.remove()};
+/* v31 · B08: Constancia, Esta semana e historial del test */
+const repP31=repP;
+repP=()=>{if(pg!=1&&pg!=2)return repP31();
+const h=`<div style="display:flex;align-items:center;gap:8px"><button class="ib" data-pg="0" aria-label="Volver a Progreso">${i('arrow-left')}</button><h2 style="margin:0">${PG[pg-1][0]}</h2></div>`;
+if(pg==2)return h+`<div class="card"><div style="display:flex;align-items:center;gap:14px"><span class="ring" style="background:radial-gradient(var(--c) 58%,transparent 60%),conic-gradient(#4f59d6 20%,var(--l) 0)">1/5</span><span style="flex:1"><b style="display:block">1 día de repaso</b><small style="color:#4f59d6;font-weight:700">Te faltan 4 días</small></span><button class="ib" aria-label="Ajustar meta" data-meta>${i('sliders-horizontal')}</button></div><h2>Próximos días</h2><small>No tienes nada que venza en los próximos 7 días.</small></div>`;
+const x=repP31(),a=x.indexOf('<div class="card">');
+return h+x.slice(a).replace('<div class="qh">','<b>Calendario</b><div class="qh">').replace(/<small role="status">([^<]*)<\/small><\/div><small>/,`<small><span style="color:#1f8f66">■</span> Hoy: 0 repasos &nbsp; <span style="color:#1f8f6655">■</span> Ayer: 0</small><small role="status" style="display:block">${dia==25?'':'$1'}</small><small>`).replace(/<\/small>$/,'</small></div><div class="card"><h2 style="margin-top:0">Repasos por día (14)</h2><small>Prototipo: el contenido de esta sección no se ve en el video.</small></div>')};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('hist'in b.dataset){sub=3;pg=4;draw();v.scrollTop=0}else if('meta'in b.dataset)avisa('Prototipo: esta pantalla no sale en el video')});
+document.addEventListener('click',e=>{if(e.target.closest('[data-horario]'))ir('Agenda',1)});
+/* v33 · C02: Notas según el video */
+let verPts=true;const notas33=notasV;
+notasV=()=>{if(nt)return notas33();return sub2(['Resumen','Metas','Períodos'],nt,'nt')+void_('trophy','Todavía no hay materias cerradas','Una materia cuenta cuando sus evaluaciones suman 100 % y tiene sus créditos. Se ponen al editar cada materia.')+`<h2>Puntos por materia</h2><div style="text-align:center"><button class="pill off" data-pts>${i(verPts?'eye-off':'eye')}${verPts?'Ocultar':'Mostrar'}</button></div>`+(verPts?`<div class="card">${ORD.map(k=>`<div style="padding:6px 0"><div style="display:flex;justify-content:space-between;gap:8px"><b>${M[k][0]}</b><small>${PTS[k]||0} de 100</small></div><span class="track q" style="--w:${PTS[k]||0}%;margin:4px 0 0"></span></div>`).join('')}</div>`:'')+`<button class="pill off" data-go="Simulador">Simulador de honores</button>`};
+document.addEventListener('click',e=>{if(e.target.closest('[data-pts]')){verPts=!verPts;draw()}});
+const draw33=draw;draw=()=>{draw33();if(tab=='Materias'&&sub==1&&sel==null)hd.querySelector('[data-m="Agregar"]')?.remove()};
+/* v34 · C03: Agenda Mes según el video */
+const EV34={'0-9':['Trabajo (llevarlo impreso el 9 de enero)','Anatomía y Fisiología Humana · 15 %'],'0-16':['Intercambio de ideas y mapa conceptual (grupos de 3)','Sociedad y Educación · 10 %'],'0-30':['Análisis grupal y cuadro comparativo (grupos de 3)','Sociedad y Educación · 15 %'],'1-20':['Análisis y presentación grupal','Sociedad y Educación · 15 %']};
+agM=()=>{const f=new Date(2026,11+am,1),N=new Date(2026,12+am,0).getDate(),m=MESES[f.getMonth()],Mm=m[0].toUpperCase()+m.slice(1);
+const ev=d=>f.getFullYear()==2027?EV34[f.getMonth()+'-'+d]:null;
+const marcas=d=>{const x=[];if(am==0){if(d==5||d==6)x.push(I);if(d==12)x.push(G)}else{if(clasesDe(new Date(2027,f.getMonth(),d)).length)x.push(I);if(ev(d))x.push(A)}return x};
+let c='LMXJVSD'.split('').map(x=>`<small>${x}</small>`).join('')+'<span></span>'.repeat((f.getDay()+6)%7);
+for(let d=1;d<=N;d++){const finde=[0,6].includes(new Date(f.getFullYear(),f.getMonth(),d).getDay());c+=`<button class="d ${finde?'fin':''} ${d==adia?'on':''}" data-ad="${d}" aria-label="${d} de ${m}" ${am==0&&d==25?'aria-current="date"':''}>${d}<span>${marcas(d).map(h=>`<i style="background:${h}"></i>`).join('')}</span></button>`}
+const dia=new Date(f.getFullYear(),f.getMonth(),adia),cl=clasesDe(dia),e=ev(adia);
+return `<div class="qh"><button class="ib" data-am="-1" aria-label="Mes anterior" ${am<=0?'disabled':''}>${i('chevron-left')}</button><div><b>${Mm} ${f.getFullYear()}</b></div><button class="ib" data-am="1" aria-label="Mes siguiente" ${am>=2?'disabled':''}>${i('chevron-right')}</button></div><div class="ley">${[['Clase',I],['Evaluación',A],['Especial',G],['Entrega',R]].map(x=>`<span><i style="background:${x[1]}"></i>${x[0]}</span>`).join('')}</div><div class="card"><div class="month">${c}</div></div><h2>${'Domingo Lunes Martes Miércoles Jueves Viernes Sábado'.split(' ')[dia.getDay()]} ${adia} de ${m}${am==0&&adia==25?' · hoy':''}</h2>`
++(e?`<div class="card"><b>${e[0]}</b><small style="display:block">${e[1]}</small></div>`:'')+cl.map(cls).join('')
++(e||cl.length?'':`<small>${marcas(adia).length?'Prototipo: el detalle de este día no se ve en el video.':'Nada este día.'}</small>`)};
+const draw34=draw;draw=()=>{draw34();if(tab=='Agenda'&&sub==2&&sel==null)hd.querySelector('[data-m="Agregar"]')?.remove()};
+draw();
+
+/* ===== v35 ===== */
+P[MD]=['user',()=>[['Nombre','Javier'],['Carrera','Educación Física'],['Institución','UPEL, extensión Carúpano'],['Semestre','1 de 8']].map(x=>`<label class="card" style="display:block"><small>${x[0]}</small><input class="sl" value="${x[1]}"></label>`).join('')+'<button class="btn solid" data-v35>Guardar cambios</button>'];
+T[MD]=['Mis datos','Nombre, carrera y período'];
+document.addEventListener('click',e=>{if(e.target.closest('[data-v35]'))avisa('Datos guardados')});
+const draw35=draw;draw=()=>{draw35();
+if(tab==MD){hd.style.display=n.style.display='';v.style.paddingTop=''}
+if(tab=='Hoy'){v.querySelector('.card.tri')?.remove();
+[...v.querySelectorAll('h2')].filter(h=>h.textContent.trim()=='Para hoy').forEach(h=>{h.nextElementSibling?.remove();h.remove()});
+v.insertAdjacentHTML('afterbegin',`<button class="btn solid" data-go="Repasar" style="min-height:56px;margin-bottom:8px;font-size:16px">${i('layers')}Repaso del día · 59</button>`);
+v.querySelector('.hero .tag')&&(v.querySelector('.hero .tag').textContent='Semestre 1 de 8')}
+if(tab=='Materias'&&sub==0&&sel==null){const R=[...v.querySelectorAll('.row')].filter(r=>/(Sáb|Dom) \d+ ene/.test(r.textContent));
+const key=r=>{const m=r.textContent.match(/(\d+) ene\D+(\d+):(\d+)\s*(p)?/);return m?+m[1]*10000+((+m[2]%12)+(m[4]?12:0))*100+ +m[3]:0};
+if(R.length){const box=R[0].parentNode;R.sort((a,b)=>key(a)-key(b)).forEach(r=>box.append(r))}}
+if(tab=='Archivo')n.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.textContent.trim()=='Materias'))};
+draw();
+
+/* ===== v36: Estudiar con una sola fila de pestañas ===== */
+let abV=false,abG=false;const narX=narV;
+narV=()=>{if(ns==1)abV=true;if(ns==2)abG=true;
+const parte=k=>{ns=k;const d=document.createElement('div');d.innerHTML=narX();d.querySelector('.seg')?.remove();return d.innerHTML};
+const a=parte(0),b=parte(1),c=parte(2);ns=0;
+const caja=(id,t,h,o)=>`<details class="card pleg" data-pl="${id}" ${o?'open':''}><summary>${t}</summary>${h}</details>`;
+return a+caja('v','Voz y ajustes',b,abV)+caja('g','Audios guardados',c,abG)};
+document.addEventListener('toggle',e=>{const p=e.target.dataset?.pl;if(p=='v')abV=e.target.open;if(p=='g')abG=e.target.open},true);
+document.addEventListener('click',e=>{if(e.target.closest('[data-cambiar]')){abV=true;setTimeout(()=>v.querySelector('[data-pl=v]')?.scrollIntoView(),0)}},true);
+const draw36=draw;draw=()=>{draw36();const q=v.querySelector('#b26');
+if(tab=='Estudiar'&&q){const d=document.createElement('div');d.className='bus';const f=q.nextElementSibling;q.before(d);d.append(q,f);f.lastChild.textContent='Filtrar';f.setAttribute('aria-label','Filtrar hojas');f.dataset.m='Filtrar hojas'}};
+draw();
+
+/* ===== v37: sin conexión, constancia y pantalla pequeña ===== */
+const draw37=draw;draw=()=>{draw37();
+if(tab=='Hoy'){const b=v.querySelector('.btn.solid[data-go=Repasar]');if(b){b.style.cssText+=';flex-direction:column;gap:0;padding:8px';b.innerHTML='<span>Repaso del día · 59</span><span style="font-size:12px;font-weight:600">Llevas 1 de 5 días esta semana. Repasa hoy y sumas otro.</span>'}}
+if(!navigator.onLine&&tab=='Estudiar'&&sub>0&&!v.querySelector('.offl')){
+let falta=false;v.querySelectorAll('button').forEach(b=>{if(/^(Narrar|Chat nuevo|Examen oral)$/.test(b.textContent.trim())&&!b.closest('.seg')){b.disabled=true;falta=true}});
+if(falta)v.querySelector('.seg').insertAdjacentHTML('afterend','<div class="offl" role="status"><b>Sin conexión</b>Para narrar algo nuevo o abrir un chat necesitas internet. Tus cuadernos y el repaso siguen disponibles.</div>')}};
+addEventListener('online',()=>draw());addEventListener('offline',()=>draw());draw();
+</script>
+<style>/* v38 */
+.task .time{color:var(--t)!important}
+label.sw,label:has(>input[type=checkbox]){min-height:48px}
+input[type=range]{min-height:48px}
+.card:has(>.month){padding-left:2px;padding-right:2px}.month{gap:0!important}
+</style>
+<script>
+/* v38: Mis datos se conserva y los verdes pasan AA */
+const K38='miaula-datos';let d38=['Javier','Educación Física','UPEL, extensión Carúpano','1 de 8'];
+try{const g=JSON.parse(localStorage.getItem(K38));if(Array.isArray(g))d38=g}catch(e){}
+const pinta38=P[MD][1];
+P[MD][1]=()=>{const x=document.createElement('div');x.innerHTML=pinta38();x.querySelectorAll('input').forEach((e,k)=>e.setAttribute('value',d38[k]));return x.innerHTML};
+document.addEventListener('click',e=>{if(!e.target.closest('[data-v35]'))return;d38=[...v.querySelectorAll('input')].map(x=>x.value.trim());try{localStorage.setItem(K38,JSON.stringify(d38))}catch(e){}});
+const draw38=draw;draw=()=>{draw38();
+if(tab=='Hoy'){const h=hd.querySelector('small');if(h&&d38[0])h.textContent=h.textContent.replace(/, .*!/,()=>', '+d38[0]+'!')}
+v.querySelectorAll('b[style*="color"],span[style*="color"]').forEach(e=>{if(/EDICIÓN PERSONAL|●/.test(e.textContent))e.style.color='var(--grn)'})};
+draw();
+</script>
+<style>/* v39 */
+.v39f{display:flex!important;flex-wrap:wrap;gap:6px}.v39f>button{flex:1 0 48px;min-width:48px!important;margin:0}
+@media(max-width:360px){.card:has(>.month){margin-left:-12px;margin-right:-12px;padding-left:0;padding-right:0}.month button{min-width:0;padding:0}}
+</style>
+<script>
+/* v39: minutos a 48 dp y deslizadores con nombre */
+const draw39=draw;draw=()=>{draw39();
+v.querySelectorAll('button').forEach(b=>{if(/^30$/.test(b.textContent.trim())&&!b.closest('.month'))b.parentElement.classList.add('v39f')});
+v.querySelectorAll('input[type=range]').forEach(r=>{if(r.getAttribute('aria-label'))return;const t=r.closest('.card,label')?.querySelector('b');r.setAttribute('aria-label',t?t.textContent.trim():'Ajuste')})};
+draw();
+</script>
+<script>new MutationObserver(()=>document.querySelectorAll('#sh input[placeholder]:not([aria-label])').forEach(e=>e.setAttribute('aria-label',e.placeholder))).observe(document.body,{childList:true,subtree:true})</script>
+<script src="puente.js"></script></body></html>

@@ -3,9 +3,9 @@
   "titulo": "Instalar el APK",
   "resumen": "Android pide un permiso la primera vez que instalas una app fuera de la tienda.",
   "pasos": [
-   "Entra a la página de Descargas y toca «Descargar APK»: siempre baja la versión más reciente.",
+   "Descarga el archivo .apk desde la página de descargas.",
    "Ábrelo desde las descargas de tu teléfono.",
-   "Si Android lo pide, permite instalar desde ese navegador o administrador de archivos. Es normal: la app no viene de una tienda.",
+   "Si Android lo pide, permite instalar desde ese navegador o administrador de archivos.",
    "Toca Instalar y luego Abrir."
   ]
  },
@@ -62,12 +62,11 @@
  },
  {
   "titulo": "Actualizar la app",
-  "resumen": "Instalar la versión nueva encima conserva tus datos. Haz un respaldo antes, por si acaso.",
+  "resumen": "Haz un respaldo antes de instalar una versión nueva.",
   "pasos": [
    "Guarda un respaldo en Ajustes, Respaldo.",
-   "Entra a Descargas: el botón ya apunta a la versión más nueva.",
-   "Instálala encima de la anterior y abre la app.",
-   "Para saber qué versión tienes, mira Ajustes, Ayuda."
+   "Descarga la versión nueva desde la página de descargas.",
+   "Instálala y abre la app."
   ]
  },
  {
@@ -111,16 +110,6 @@
    "Ve a Ajustes y abre Mis datos.",
    "Elige «Borrar todo y empezar de cero». La app te ofrece primero un respaldo.",
    "Escribe BORRAR para confirmar."
-  ]
- },
- {
-  "titulo": "Pedir ayuda desde la app",
-  "resumen": "Solo en la edición pública. Me escribes sin salir de la app y ves mi respuesta ahí mismo.",
-  "pasos": [
-   "Ve a Ajustes, abre Acerca de la app y toca la pestaña «Ayuda».",
-   "Escribe tu problema (hasta 1000 caracteres) y toca «Enviar». Me llega junto con el código de tu equipo y cuatro datos técnicos; no viaja tu nombre, tu WhatsApp ni nada de tu cuaderno.",
-   "Toca «Ver mis respuestas» para leer lo que te conteste.",
-   "Puedes enviar hasta 5 pedidos cada 24 horas."
   ]
  }
 ]

@@ -1,5 +1,16 @@
 [
  {
+  "fecha": "2026-12-26",
+  "titulo": "Demostración de la app en el navegador",
+  "resumen": "Ya puedes recorrer el diseño de la app en la página Probar, con datos de ejemplo. Es un prototipo: la IA, el respaldo, la voz y las fotos están simulados, y Ruta UPEL todavía no está en la app.",
+  "enlace": "probar.html"
+ },
+ {
+  "fecha": "2026-12-25",
+  "titulo": "Banco de 2.753 preguntas de repaso",
+  "resumen": "La versión 2.1.345 trae preguntas para las cinco carreras de la UPEL Carúpano. Son generales, orientativas y no oficiales; falta probarlas en teléfono."
+ },
+ {
   "fecha": "2026-12-18",
   "titulo": "Nace el portal de Mi Aula Académica",
   "resumen": "Aquí encontrarás la app, su documentación, las novedades y el soporte."

@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mi Aula · Rediseño</title>
 <meta name="claude:search" content="Prototipo interactivo de Mi Aula, una app de estudio, con su diseño actual pulido. Se navega por Hoy, Agenda, Materias, Estudiar y Repasar, con modo claro y oscuro.">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <style>
 :root{--bg:#e4e6f1;--s:#f5f6fc;--c:#fff;--t:#171a30;--m:#5b607e;--p:#404ac6;--ps:#eaecfd;--l:#e6e8f4;--k:1}
@@ -114,7 +114,20 @@ h2{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-
 .offl{background:var(--c);border:1px solid var(--amb);border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:13px}.offl b{display:block;color:var(--amb)}
 button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:430px){.ph{width:100%;height:100vh;height:100dvh;border:0;border-radius:0}}
-</style></head><body>
+</style>
+<style>
+.ruta-home{margin-bottom:10px;box-shadow:0 8px 22px -15px #404ac6aa}
+.ruta-tasklist{display:grid;gap:8px}
+.ruta-task{display:flex;align-items:flex-start;gap:9px;background:var(--c);border:1px solid var(--l);border-radius:12px;padding:10px;font-size:12px;line-height:1.35}
+.ruta-task input{width:19px;height:19px;accent-color:var(--p);flex:none;margin:0}
+.ruta-progressline{height:6px;border-radius:8px;background:var(--l);overflow:hidden;margin:12px 0 5px}
+.ruta-progressline span{display:block;height:100%;background:#1f8f66;border-radius:8px;transition:width .2s ease}
+.ruta-tabs{position:static;top:auto}
+.ruta-career:focus-visible,.ruta-step button:focus-visible,.ruta-task:focus-within{outline:3px solid var(--p);outline-offset:2px}
+.ruta-top .ruta-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ruta-home span{min-width:0}.ruta-home small{white-space:normal}
+</style>
+</head><body>
 <div class="ph"><header id="hd"></header><main id="v"></main><div id="cm" hidden><div><button data-m="Ideas">Ideas</button><button data-m="Adjuntar"><i data-lucide="paperclip"></i>Adjuntar</button><button data-m="Pensar más"><i data-lucide="brain"></i>Pensar más</button></div><div><input id="tx" placeholder="Escribe tu duda…" aria-label="Escribe tu duda"><button class="ib" data-m="Dictar" aria-label="Dictar"><i data-lucide="mic"></i></button><button class="ib solid" data-send aria-label="Enviar"><i data-lucide="send"></i></button></div></div><nav id="n"></nav></div><div id="toast" role="status"></div>
 <script>
 const i=n=>`<i data-lucide="${n}"></i>`;
@@ -141,7 +154,7 @@ Materias:['graduation-cap',()=>seg([['Materias','book'],['Notas','star'],['Carre
 notasV,carV,porV][sub]()],
 Estudiar:['notebook-pen',()=>seg([['Cuadernos','book'],['Narrador','volume-2'],['Preguntar','message-square']])+[cuaV,narV,preV][sub]()],
 Repasar:['layers',()=>seg([['Hoy','calendar'],['Test','square-check'],['Banco','book'],['Progreso','chart-column']])+[repH,repT,repB,repP][sub]()]};
-const T={Hoy:['Mi Aula Académica','¡Buenos días, Javier!'],Agenda:['Agenda','Clases, evaluaciones y entregas'],Materias:['Materias','Tu carrera, materia por materia'],Estudiar:['Estudiar','Tus apuntes y preguntas'],Repasar:['Repasar','59 por hoy']};
+const T={Hoy:['Mi Aula Académica','¡Buenos días!'],Agenda:['Agenda','Clases, evaluaciones y entregas'],Materias:['Materias','Tu carrera, materia por materia'],Estudiar:['Estudiar','Tus apuntes y preguntas'],Repasar:['Repasar','59 por hoy']};
 
 const tile=(n,h,t,d)=>`<button class="tile" style="--h:${h}" data-m="${t}">${ic(n,h)}<b>${t}</b><small>${d}</small></button>`;
 const group=(t,a)=>`<h2>${t}</h2><div class="two">${a.map(x=>tile(...x)).join('')}</div>`;
@@ -1041,4 +1054,129 @@ v.querySelectorAll('input[type=range]').forEach(r=>{if(r.getAttribute('aria-labe
 draw();
 </script>
 <script>new MutationObserver(()=>document.querySelectorAll('#sh input[placeholder]:not([aria-label])').forEach(e=>e.setAttribute('aria-label',e.placeholder))).observe(document.body,{childList:true,subtree:true})</script>
+
+<style>
+/* Ruta UPEL · módulo premium */
+.ruta-top{background:radial-gradient(circle at 92% 8%,#ffffff35 0 76px,transparent 77px),linear-gradient(135deg,#202c75,#6550c8 62%,#9270d8);color:#fff;border-radius:22px;padding:18px;margin-bottom:12px;position:relative;overflow:hidden}
+.ruta-top small{color:#e5e8ff}.ruta-top h2{font-size:23px;line-height:1.15;margin:7px 0}.ruta-top p{font-size:13px;color:#eef0ff;max-width:290px}
+.ruta-kicker{font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;opacity:.8}
+.ruta-select{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 12px}
+.ruta-career{min-height:82px;background:var(--c);border:1px solid var(--l);border-radius:16px;padding:11px;text-align:left;display:flex;gap:9px;align-items:center}
+.ruta-career.active{border:1.5px solid var(--p);background:var(--ps);box-shadow:0 0 0 2px color-mix(in srgb,var(--p) 12%,transparent)}
+.ruta-career .ic{width:36px;height:36px}.ruta-career b{font-size:12px;line-height:1.2;display:block}.ruta-career small{font-size:10px;margin-top:3px}
+.ruta-profile{display:flex;gap:12px;align-items:flex-start}.ruta-profile .ic{width:46px;height:46px;border-radius:15px}
+.ruta-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:13px}
+.ruta-stats>div{background:#ffffff18;border:1px solid #ffffff25;border-radius:13px;padding:9px}.ruta-stats b{font-size:17px;display:block}.ruta-stats small{font-size:10px}
+.ruta-road{position:relative;padding-left:24px;margin:12px 0 4px}
+.ruta-road:before{content:"";position:absolute;left:9px;top:13px;bottom:18px;width:2px;background:var(--l)}
+.ruta-step{position:relative;display:flex;gap:10px;align-items:flex-start;padding:0 0 12px}
+.ruta-step:before{content:"";position:absolute;left:-20px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--p);box-shadow:0 0 0 4px var(--ps)}
+.ruta-step button{flex:1;text-align:left;background:var(--c);border:1px solid var(--l);border-radius:15px;padding:11px;min-height:0}
+.ruta-step button b{display:block;font-size:13px}.ruta-step button small{margin-top:3px;font-size:11px}
+.ruta-step .num{font-size:10px;color:var(--p);font-weight:800;letter-spacing:.08em}
+.ruta-detail{background:var(--ps);border-radius:14px;padding:11px;margin:0 0 12px;font-size:12px}
+.ruta-detail b{display:block;margin-bottom:4px}
+.ruta-callout{display:flex;gap:9px;align-items:flex-start;background:color-mix(in srgb,#1f8f66 9%,var(--c));border:1px solid color-mix(in srgb,#1f8f66 25%,var(--l));border-radius:15px;padding:11px;font-size:12px;margin:10px 0}
+.ruta-link{display:inline-flex;align-items:center;gap:6px;color:var(--p);font-weight:800;text-decoration:none;padding:8px 0;font-size:12px}
+.ruta-tabs{display:flex;gap:6px;overflow:auto;margin:8px 0;scrollbar-width:none}
+.ruta-tabs button{flex:none;border:1px solid var(--l);border-radius:99px;padding:0 12px;min-height:38px;font-size:12px}
+.ruta-tabs button.active{background:var(--ps);color:var(--p);border-color:var(--p);font-weight:800}
+nav:has(button:nth-child(6)) button{font-size:10px;gap:2px;padding:3px 0}
+nav:has(button:nth-child(6)) svg{width:18px;height:18px}
+@media(max-width:350px){.ruta-select{grid-template-columns:1fr}.ruta-top h2{font-size:21px}nav:has(button:nth-child(6)) button{font-size:9px}}
+</style>
+<script>
+/* Módulo de orientación académica: Ruta UPEL */
+const RUTA_KEY='miaula-ruta-career-v1';
+const RUTA_CAREERS=[
+ {name:'Educación Física',short:'Cuerpo, movimiento y aprendizaje',icon:'activity',color:'#278b83',title:'Forma experiencias que transforman vidas a través del movimiento.',profile:'Preparación para la docencia, la actividad física, la investigación y la promoción de hábitos saludables.',campus:'IPC · IPM · IPMAR · IPRGR · IMPM · IPMJMSM · IPB · IPREM',url:'https://upel.edu.ve/educacion-fisica-pregrado/',post:'Enseñanza de la Educación Física · Fisiología del Ejercicio · Biomecánica · Recreación',focus:['Comprender el movimiento humano y sus bases biológicas.','Diseñar experiencias motrices inclusivas y seguras.','Planificar, conducir y evaluar procesos de enseñanza.','Integrar práctica docente, investigación y reflexión profesional.']},
+ {name:'Educación Especial',short:'Inclusión y diversidad',icon:'heart-handshake',color:'#8b5ac6',title:'Construye entornos donde cada persona pueda aprender y participar.',profile:'Formación para acompañar procesos educativos desde la diversidad, la inclusión, la mediación y la atención a necesidades individuales.',campus:'IPC · IPB · IPM · IPMAR · IMPM (según la ficha y denominación del programa)',url:'https://upel.edu.ve/educacion-especial-con-discapacidad-pregrado/',post:'Existen referencias institucionales e históricas de estudios de postgrado en Educación Especial; confirmar oferta y convocatoria vigente con cada núcleo.',focus:['Reconocer la diversidad y las barreras para el aprendizaje.','Diseñar apoyos y estrategias individualizadas.','Promover participación, autonomía e inclusión.','Trabajar con familias, equipos y comunidades educativas.']},
+ {name:'Educación Primaria',short:'Aprendizajes para toda la vida',icon:'book-open-check',color:'#3976bd',title:'Acompaña los aprendizajes que sostienen el futuro.',profile:'Preparación pedagógica para actuar de forma consciente y responsable en contextos educativos y transformar la realidad desde la práctica docente.',campus:'Consultar la ficha de la especialidad y la oferta vigente del núcleo.',url:'https://upel.edu.ve/educacionprimaria/',post:'No se confirma aquí un postgrado exclusivo y vigente de Educación Primaria. Explora postgrados transversales en educación y verifica sede y cohorte.',focus:['Dominar fundamentos pedagógicos y curriculares.','Diseñar experiencias para distintas áreas de aprendizaje.','Evaluar el progreso y atender distintos ritmos.','Vincular escuela, familia y comunidad.']},
+ {name:'Educación Inicial',short:'Primeros años, grandes oportunidades',icon:'baby',color:'#c17a35',title:'Aporta experiencias significativas desde los primeros años.',profile:'Formación para educar a niños de 0 a 6 años, atender la diversidad y articular docencia, investigación y extensión.',campus:'IPC · IPB · IPM · IPMAR · IPREM · IPRGR · IMPM · IPMJMSM',url:'https://upel.edu.ve/educacion-inicial-pregrado/',post:'Maestría en Educación, mención Educación Inicial. Verificar apertura, sede y requisitos de la cohorte.',focus:['Comprender el desarrollo integral de 0 a 6 años.','Diseñar ambientes seguros, lúdicos y estimulantes.','Observar, documentar y evaluar procesos de desarrollo.','Integrar familias y comunidad en la experiencia educativa.']},
+ {name:'Geografía e Historia',short:'Tiempo, espacio y sociedad',icon:'globe-2',color:'#3c8c69',title:'Ayuda a comprender el mundo y sus transformaciones.',profile:'Formación que integra tiempo y espacio, con lectura crítica de procesos y realidades en escalas local, nacional y mundial.',campus:'IPC · IPB · IPM · IPMAR · IPMJMSM · IPRGR · IMPM',url:'https://upel.edu.ve/geografia-e-historia/',post:'No se confirma aquí un postgrado exclusivo y vigente de esta especialidad. Explora opciones transversales y verifica la oferta de cada núcleo.',focus:['Interpretar procesos históricos y dinámicas territoriales.','Analizar fuentes, mapas, datos y evidencias.','Desarrollar pensamiento crítico y ciudadanía.','Diseñar experiencias didácticas conectadas con el entorno.']}
+];
+const RUTA_STAGES=[
+ ['Fundamentos','Construye hábitos universitarios, comprende el perfil profesional y domina las bases de la formación.','Organiza horarios, conoce reglamentos, identifica apoyos académicos y crea un método de estudio.'],
+ ['Bases disciplinares','Profundiza en los conceptos, lenguajes y herramientas esenciales de tu especialidad.','Relaciona cada asignatura con situaciones reales y crea un glosario personal.'],
+ ['Didáctica y planificación','Aprende a transformar el conocimiento en experiencias de aprendizaje.','Practica objetivos, secuencias didácticas, recursos y evaluación.'],
+ ['Integración de saberes','Conecta las áreas de formación y aborda situaciones educativas de mayor complejidad.','Desarrolla proyectos, análisis de casos y trabajos colaborativos.'],
+ ['Investigación educativa','Formula preguntas, consulta fuentes y aprende a construir conocimiento con rigor.','Define un tema, delimita un problema y fortalece lectura y escritura académica.'],
+ ['Práctica y vinculación','Lleva lo aprendido a contextos reales con observación, planificación y reflexión.','Registra evidencias, recibe retroalimentación y ajusta tus intervenciones.'],
+ ['Profundización profesional','Consolida competencias y orienta tus intereses hacia áreas de desempeño.','Identifica fortalezas, posibles líneas de investigación y necesidades de formación.'],
+ ['Cierre y proyección','Completa los requisitos académicos y prepara tu transición profesional.','Verifica unidades de crédito, requisitos administrativos, trabajo final y trámites con tu núcleo.']
+];
+let rutaCareer=0,rutaStage=0,rutaView='trayecto';
+try{const saved=JSON.parse(localStorage.getItem(RUTA_KEY));if(Number.isInteger(saved)&&saved>=0&&saved<5)rutaCareer=saved}catch(e){}
+const rutaEsc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rutaViewHTML=()=>{
+ const c=RUTA_CAREERS[rutaCareer],st=RUTA_STAGES[rutaStage];
+ const careerButtons=RUTA_CAREERS.map((x,k)=>`<button class="ruta-career ${k===rutaCareer?'active':''}" data-ruta-career="${k}" aria-pressed="${k===rutaCareer}">${ic(x.icon,x.color)}<span><b>${x.name}</b><small>${x.short}</small></span></button>`).join('');
+ const stages=RUTA_STAGES.map((x,k)=>`<div class="ruta-step"><button data-ruta-stage="${k}" aria-expanded="${k===rutaStage}"><span class="num">ETAPA ${String(k+1).padStart(2,'0')}</span><b>${x[0]}</b><small>${k===0?'Inicio de la ruta':k===7?'Meta de egreso':'Construcción progresiva de competencias'}</small></button></div>`).join('');
+ return `<section class="ruta-top"><div class="ruta-kicker">Mi proyecto profesional · UPEL</div><h2>Tu carrera, tu camino.</h2><p>Una ruta clara para convertir tus metas académicas en pasos concretos, semestre a semestre.</p><div class="ruta-stats"><div><b>5</b><small>carreras</small></div><div><b>8</b><small>períodos de referencia</small></div><div><b>4 años</b><small>duración publicada</small></div></div></section>
+ <h2>Elige tu especialidad</h2><div class="ruta-select">${careerButtons}</div>
+ <div class="card"><div class="ruta-profile">${ic(c.icon,c.color)}<div style="flex:1"><small>Tu rama académica</small><b style="display:block;font-size:17px">${c.name}</b><small>${c.short}</small></div></div><h2 style="margin-top:13px">${c.title}</h2><small>${c.profile}</small><div class="ruta-callout">${i('map-pin')}<span><b>Núcleos indicados en la ficha:</b><br>${c.campus}</span></div><a class="ruta-link" href="${c.url}" target="_blank" rel="noopener">Consultar ficha oficial de la carrera ${i('external-link')}</a></div>
+ <div class="seg ruta-tabs"><button class="${rutaView==='trayecto'?'on':''}" data-ruta-view="trayecto">${i('route')} Mi trayecto</button><button class="${rutaView==='competencias'?'on':''}" data-ruta-view="competencias">${i('target')} Competencias</button><button class="${rutaView==='despues'?'on':''}" data-ruta-view="despues">${i('graduation-cap')} Después</button></div>
+ ${rutaView==='trayecto'?`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><div><small>Mapa de progreso orientativo</small><b>8 etapas para avanzar</b></div><span class="pill">4 años · referencia</span></div><div class="ruta-road">${stages}</div><div class="ruta-detail"><b>Etapa ${rutaStage+1}: ${st[0]}</b>${st[1]}<br><br><b>Tu siguiente acción</b>${st[2]}</div><div style="display:flex;gap:8px"><button class="btn" data-ruta-prev ${rutaStage===0?'disabled':''}>Anterior</button><button class="btn solid" data-ruta-next ${rutaStage===7?'disabled':''}>Siguiente etapa ${i('arrow-right')}</button></div></div>`:
+ rutaView==='competencias'?`<div class="card"><small>Enfoques que orientan tu formación en ${c.name}</small>${c.focus.map((x,k)=>`<div class="row">${ic('check-circle-2',c.color)}<div><b>${x}</b><small>Competencia a desarrollar durante la carrera</small></div></div>`).join('')}</div>`:
+ `<div class="card"><h2 style="margin-top:0">Sigue creciendo después del pregrado</h2><p style="font-size:13px;margin-bottom:8px">${c.post}</p><div class="ruta-callout">${i('info')}<span>Los postgrados y sus menciones pueden variar por núcleo y cohorte. Esta orientación no significa que exista inscripción abierta actualmente.</span></div><a class="ruta-link" href="https://upel.edu.ve/formacion/" target="_blank" rel="noopener">Explorar Formación UPEL ${i('external-link')}</a></div>`}
+ <div class="ruta-callout">${i('shield-check')}<span><b>Importante:</b> esta ruta es una guía de planificación, no sustituye la malla curricular oficial ni las decisiones de tu núcleo. La UPEL publica una duración de 4 años y 8 períodos para estas carreras; confirma las unidades curriculares, prelaciones, calendario y requisitos con tu coordinación.</span></div>`;
+};
+T['Ruta UPEL']=['Mi ruta UPEL','Tu proyecto académico, paso a paso'];
+P['Ruta UPEL']=['route',rutaViewHTML];
+
+const RUTA_PROGRESS_KEY='miaula-ruta-progress-v2';
+let rutaProgress={};
+try{rutaProgress=JSON.parse(localStorage.getItem(RUTA_PROGRESS_KEY)||'{}')||{}}catch(e){rutaProgress={}}
+const rutaProgressId=()=>`${rutaCareer}-${rutaStage}`;
+const rutaTasks=()=>[
+ `Comprendí los objetivos de esta etapa: ${RUTA_STAGES[rutaStage][0]}.`,
+ 'Organicé mis apuntes, lecturas y evidencias de aprendizaje.',
+ 'Puedo explicar cómo aplicar lo aprendido a mi futura práctica docente.'
+];
+const rutaIsDone=(j)=>!!(rutaProgress[rutaProgressId()]||[])[j];
+const rutaSave=()=>{try{localStorage.setItem(RUTA_PROGRESS_KEY,JSON.stringify(rutaProgress))}catch(e){}};
+const rutaPct=()=>{let done=0;for(let c=0;c<5;c++)for(let st=0;st<8;st++)if((rutaProgress[`${c}-${st}`]||[]).length===3)done++;return Math.round(done/40*100)};
+const rutaViewHTMLPremium=()=>{
+ const c=RUTA_CAREERS[rutaCareer],st=RUTA_STAGES[rutaStage],tasks=rutaTasks(),completed=tasks.filter((_,j)=>rutaIsDone(j)).length;
+ const careerButtons=RUTA_CAREERS.map((x,k)=>`<button class="ruta-career ${k===rutaCareer?'active':''}" data-ruta-career="${k}" aria-pressed="${k===rutaCareer}">${ic(x.icon,x.color)}<span><b>${x.name}</b><small>${x.short}</small></span></button>`).join('');
+ const stages=RUTA_STAGES.map((x,k)=>{const n=(rutaProgress[`${rutaCareer}-${k}`]||[]).length;return `<div class="ruta-step"><button data-ruta-stage="${k}" aria-expanded="${k===rutaStage}"><span class="num">ETAPA ${String(k+1).padStart(2,'0')} · ${n===3?'COMPLETADA':n+'/3 AVANCES'}</span><b>${x[0]}</b><small>${k===0?'Inicio de la ruta':k===7?'Meta de egreso':'Construcción progresiva de competencias'}</small></button></div>`}).join('');
+ return `<section class="ruta-top"><div class="ruta-kicker">Mi proyecto profesional · UPEL</div><h2>Tu carrera, tu camino.</h2><p>Un espacio para entender tu formación, organizar tus objetivos y registrar tu avance.</p><div class="ruta-stats"><div><b>5</b><small>carreras</small></div><div><b>8</b><small>etapas orientativas</small></div><div><b>${rutaPct()}%</b><small>avance registrado</small></div></div></section>
+ <h2>Elige tu especialidad</h2><div class="ruta-select">${careerButtons}</div>
+ <div class="card"><div class="ruta-profile">${ic(c.icon,c.color)}<div style="flex:1"><small>Tu rama académica</small><b style="display:block;font-size:17px">${c.name}</b><small>${c.short}</small></div></div><h2 style="margin-top:13px">${c.title}</h2><small>${c.profile}</small><div class="ruta-callout">${i('map-pin')}<span><b>Núcleos indicados en la ficha consultada:</b><br>${c.campus}</span></div><a class="ruta-link" href="${c.url}" target="_blank" rel="noopener">Consultar ficha oficial de la carrera ${i('external-link')}</a></div>
+ <div class="seg ruta-tabs"><button class="${rutaView==='trayecto'?'on':''}" data-ruta-view="trayecto">${i('route')} Mi trayecto</button><button class="${rutaView==='competencias'?'on':''}" data-ruta-view="competencias">${i('target')} Competencias</button><button class="${rutaView==='despues'?'on':''}" data-ruta-view="despues">${i('graduation-cap')} Después</button></div>
+ ${rutaView==='trayecto'?`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><small>Mapa de progreso orientativo</small><b>Tu recorrido en ocho etapas</b></div><span class="pill">${rutaProgress[`${rutaCareer}-${rutaStage}`]?.length||0}/3</span></div><div class="ruta-road">${stages}</div><div class="ruta-detail"><b>Etapa ${rutaStage+1}: ${st[0]}</b>${st[1]}<br><br><b>Acción recomendada</b>${st[2]}<div class="ruta-tasklist"><b style="margin:12px 0 7px">Registra tus avances</b>${tasks.map((x,j)=>`<label class="ruta-task"><input type="checkbox" data-ruta-task="${j}" ${rutaIsDone(j)?'checked':''}><span>${x}</span></label>`).join('')}</div><div class="ruta-progressline"><span style="width:${completed/3*100}%"></span></div><small>${completed} de 3 avances registrados en esta etapa.</small></div><div style="display:flex;gap:8px"><button class="btn" data-ruta-prev ${rutaStage===0?'disabled':''}>Anterior</button><button class="btn solid" data-ruta-next ${rutaStage===7?'disabled':''}>Siguiente etapa ${i('arrow-right')}</button></div></div>`:
+ rutaView==='competencias'?`<div class="card"><small>Enfoques que orientan tu formación en ${c.name}</small>${c.focus.map(x=>`<div class="row">${ic('check-circle-2',c.color)}<div><b>${x}</b><small>Competencia a desarrollar durante la carrera</small></div></div>`).join('')}</div>`:
+ `<div class="card"><h2 style="margin-top:0">Sigue creciendo después del pregrado</h2><p style="font-size:13px;margin-bottom:8px">${c.post}</p><div class="ruta-callout">${i('info')}<span>Los postgrados y sus menciones pueden variar por núcleo y cohorte. Esta orientación no significa que exista inscripción abierta actualmente.</span></div><a class="ruta-link" href="https://upel.edu.ve/formacion/" target="_blank" rel="noopener">Explorar Formación UPEL ${i('external-link')}</a></div>`}
+ <div class="ruta-callout">${i('shield-check')}<span><b>Transparencia académica:</b> esta ruta es una guía de planificación, no sustituye la malla curricular oficial ni las decisiones de tu núcleo. Las ocho etapas son una organización orientativa, no equivalen automáticamente a ocho semestres ni certifican materias aprobadas. Confirma unidades curriculares, prelaciones, calendario y requisitos con tu coordinación.</span></div>`;
+};
+const drawRutaBase=draw;
+draw=()=>{
+ drawRutaBase();
+ if(tab==='Ruta UPEL'){
+   n.innerHTML=Object.keys(P).slice(0,5).map(k=>`<button class="${k===tab?'on':''}" data-go="${k}">${i(P[k][0])}${k}</button>`).join('');
+   v.innerHTML=rutaViewHTMLPremium();
+ }
+ if(tab==='Hoy'){
+   v.insertAdjacentHTML('afterbegin',`<button class="feat ruta-home" data-go="Ruta UPEL">${i('route')}<span><b>Mi ruta UPEL</b><small>Explora tu carrera, define metas y sigue tu progreso académico.</small></span>${i('arrow-up-right')}</button>`);
+ }
+ if(tab==='Materias'&&sub===2){
+   v.insertAdjacentHTML('afterbegin',`<button class="feat ruta-home" data-go="Ruta UPEL">${i('route')}<span><b>Mi ruta UPEL</b><small>Consulta el recorrido de tu carrera y tus objetivos.</small></span>${i('arrow-up-right')}</button>`);
+ }
+};
+document.addEventListener('change',e=>{
+ const el=e.target;if(!el.matches('[data-ruta-task]'))return;
+ const j=Number(el.dataset.rutaTask),id=rutaProgressId(),a=[...(rutaProgress[id]||[])];
+ if(el.checked){if(!a.includes(j))a.push(j)}else{const ix=a.indexOf(j);if(ix>=0)a.splice(ix,1)}
+ rutaProgress[id]=a.sort();rutaSave();draw();
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.rutaCareer!==undefined){rutaCareer=Number(b.dataset.rutaCareer);rutaStage=0;rutaView='trayecto';try{localStorage.setItem(RUTA_KEY,String(rutaCareer))}catch(e){}draw();v.scrollTop=0;return}
+ if(b.dataset.rutaStage!==undefined){rutaStage=Number(b.dataset.rutaStage);draw();return}
+ if(b.dataset.rutaView){rutaView=b.dataset.rutaView;draw();v.scrollTop=0;return}
+ if('rutaNext'in b.dataset){rutaStage=Math.min(7,rutaStage+1);draw();v.scrollTop=0;return}
+ if('rutaPrev'in b.dataset){rutaStage=Math.max(0,rutaStage-1);draw();v.scrollTop=0;return}
+});
+</script>
+
 <script src="puente.js"></script></body></html>

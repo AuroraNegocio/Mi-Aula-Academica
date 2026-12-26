@@ -158,4 +158,4 @@ const h=location.hash.slice(1);show(['materia','honores','faltas','enfoque','apa
 bs.forEach(b=>b.addEventListener('click',()=>{const api=f.contentWindow.MiAula;if(!api)return;api.ir(b.dataset.pant);f.contentDocument.getElementById('v').scrollTop=0;
 bs.forEach(x=>x.setAttribute('aria-pressed',x===b));if(matchMedia('(max-width:860px)').matches)f.scrollIntoView({behavior:'smooth',block:'center'})}));
 document.getElementById('reini').addEventListener('click',()=>f.contentWindow.location.reload());})();
-</script></body></html>
+</script><script src="pantalla.js"></script></body></html>

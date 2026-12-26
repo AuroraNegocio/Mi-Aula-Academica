@@ -75,3 +75,8 @@
     });
   }
 })();
+
+/* Botón sin destino en la demostración: avisar en vez de quedarse mudo. */
+document.addEventListener('click', e => {
+  if (e.target.closest('button')?.textContent.trim().startsWith('Ver entregas')) window.avisa?.('No incluido en esta demostración.');
+});

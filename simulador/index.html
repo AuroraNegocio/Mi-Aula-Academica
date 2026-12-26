@@ -2,9 +2,9 @@
 <html lang="es"><head><meta name="robots" content="noindex"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mi Aula · Rediseño</title>
-<meta name="claude:search" content="Prototipo interactivo de Mi Aula, una app de estudio, con su diseño actual pulido. Se navega por Hoy, Agenda, Materias, Estudiar y Repasar, con modo claro y oscuro.">
+<meta name="claude:search" content="Demostración interactiva de Mi Aula, una app de estudio, con su diseño actual pulido. Se navega por Hoy, Agenda, Materias, Estudiar y Repasar, con modo claro y oscuro.">
 
-<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="iconos.js"></script>
 <style>
 :root{--bg:#e4e6f1;--s:#f5f6fc;--c:#fff;--t:#171a30;--m:#5b607e;--p:#404ac6;--ps:#eaecfd;--l:#e6e8f4;--k:1}
 :root[data-d]{color-scheme:dark;--bg:#06070d;--s:#10111c;--c:#1a1c2c;--t:#eef0fc;--m:#a8acc9;--p:#a6adff;--ps:#272b4e;--l:#2a2d44}
@@ -183,11 +183,11 @@ const CH=[['Saludo y ayuda','24 dic','1 mensaje',I,['Hola buenas noches como est
 const DEMO='Es la capacidad del cuerpo de mantener estable su medio interno. Por ejemplo, sudar al entrenar ayuda a regular la temperatura.';let wait=0;
 let sem=1;
 const semV=()=>`<div class="sems" role="group" aria-label="Semestre">${[1,2,3,4,5,6,7,8].map(n=>`<button class="${n==sem?'on':''}" data-sem="${n}" aria-label="Semestre ${n}" aria-pressed="${n==sem}">${n}.º</button>`).join('')}</div>`;
-let cuaV=()=>semV()+(sem>1?void_('book-dashed',`${sem}.º semestre`,'El prototipo no incluye los cuadernos de este semestre.')+btn('list-plus','Elegir materias de mi carrera'):`<h2>Primer semestre <span class="pill">15 hojas</span></h2>`+list(M.map((m,k)=>row(MI[k],m[2],m[0],(k==4?3:2)+' hojas').replace('data-m="','data-nb="'+k+'" data-x="')).map(x=>x.replace('class="row"','class="row nb"'))));
+let cuaV=()=>semV()+(sem>1?void_('book-dashed',`${sem}.º semestre`,'La demostración no incluye los cuadernos de este semestre.')+btn('list-plus','Elegir materias de mi carrera'):`<h2>Primer semestre <span class="pill">15 hojas</span></h2>`+list(M.map((m,k)=>row(MI[k],m[2],m[0],(k==4?3:2)+' hojas').replace('data-m="','data-nb="'+k+'" data-x="')).map(x=>x.replace('class="row"','class="row nb"'))));
 let nb=null,hj=null,vp=false,ns=1,txt={};
 const HJ=['Unida 4','Panorama de la materia','Corrección en el horario oficial'];
 let PAN='Anatomía y Fisiología Humana · 1.º semestre · 4 UC\n\nEstudio de la estructura y el funcionamiento del cuerpo humano, base para entender el movimiento, el ejercicio y la salud.\n\nTemas que suelen verse:\n- Niveles de organización y terminología anatómica\n- Sistema óseo y articular\n- Sistema muscular\n- Sistema nervioso\n- Sistemas cardiovascular y respiratorio\n- Adaptaciones al ejercicio';
-function nbV(){const m=M[nb];if(hj==null){hd.innerHTML=`<button class="ib" data-nbx aria-label="Volver">${i('arrow-left')}</button><div><h1 class="long">${m[0]}</h1></div>`;v.innerHTML=btn('file-plus','Escribir hoja nueva','solid').replace('data-m="Escribir hoja nueva"','data-hj="-1"')+chips(['Recientes','Antiguas','Etiqueta'])+(nb?'<div class="card center"><small>El video no muestra las hojas de este cuaderno.</small></div>':list(HJ.map((h,k)=>row('file-text',m[2],h,['25 dic 2026','11 dic 2026','7 dic 2026'][k]).replace('data-m=',`data-hj="${k}" data-x=`))));return}
+function nbV(){const m=M[nb];if(hj==null){hd.innerHTML=`<button class="ib" data-nbx aria-label="Volver">${i('arrow-left')}</button><div><h1 class="long">${m[0]}</h1></div>`;v.innerHTML=btn('file-plus','Escribir hoja nueva','solid').replace('data-m="Escribir hoja nueva"','data-hj="-1"')+chips(['Recientes','Antiguas','Etiqueta'])+(nb?'<div class="card center"><small>No incluido en esta demostración.</small></div>':list(HJ.map((h,k)=>row('file-text',m[2],h,['25 dic 2026','11 dic 2026','7 dic 2026'][k]).replace('data-m=',`data-hj="${k}" data-x=`))));return}
 const key=nb+'-'+hj,t=txt[key]??(hj==1?PAN:''),w=t.trim()?t.trim().split(/\s+/).length:0;
 hd.innerHTML=`<button class="btn solid" data-hjx style="width:auto;padding:0 18px">${i('check')}Listo</button><div></div><button class="ib" data-m="Opciones de la hoja" aria-label="Opciones de la hoja">${i('ellipsis-vertical')}</button>`;
 v.innerHTML=`<small>Se guarda solo · <span id="pal">${w}</span> palabras</small><div class="seg"><button data-vp="0" class="${vp?'':'on'}">Escribir</button><button data-vp="1" class="${vp?'on':''}">Vista previa</button></div><h2>${hj<0?'Hoja nueva':HJ[hj]}</h2>`+(vp?`<div class="card" style="white-space:pre-wrap">${esc(t)||'Hoja vacía.'}</div>`:`<textarea class="sl" data-tx="${key}" rows="16" placeholder="Escribe aquí…" style="padding:12px">${esc(t)}</textarea>`)}
@@ -198,7 +198,7 @@ let vozV=()=>`<div class="hero"><small>Voz del narrador</small><span class="big 
 let preV=()=>{const sem_=c=>/^(Hoy|2[1-7] dic)$/.test(c[1]);const item=(c,k)=>`<button class="row conv" data-ch="${k}"><span class="av" style="--h:${c[3]}">${i('message-square')}</span><div><b>${c[0]}</b><small>${c[1]} · ${c[2]}</small></div></button>`;return btn('settings','Configurar la IA')+`<div class="two" style="margin:8px 0"><button class="btn solid" data-new>${i('message-square-plus')}Chat nuevo</button>${btn('mic','Examen oral')}</div>`+[['Esta semana',true],['Antes',false]].map(([t,x])=>`<h2>${t}</h2>`+list(CH.map((c,k)=>sem_(c)==x?item(c,k):'').filter(Boolean))).join('')};
 const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 function chatV(){const c=CH[chat];hd.innerHTML=`<button class="ib" aria-label="Volver a los chats" data-back>${i('arrow-left')}</button><div><h1 class="long">${esc(c[0])}</h1><small>Todas las materias</small></div><button class="ib" aria-label="Opciones del chat" data-m="Opciones">${i('sliders-horizontal')}</button>`;
-v.innerHTML=c[4].length?c[4].map((t,j)=>`<div class="msg me">${esc(t)}</div>`+(c[0]=='Ejemplo de conversación'&&j==0?`<div class="msg">${DEMO}<small>Respuesta de muestra</small><button class="btn" data-m="Copiar">Copiar</button><button class="btn" data-m="Guardar como apunte">Guardar como apunte</button></div>`:wait&&j==c[4].length-1?`<div class="msg dots" role="status" aria-label="Escribiendo"><i></i><i></i><i></i></div>`:`<div class="msg err"><b>No se pudo responder</b><small>El prototipo no tiene IA conectada.</small><button data-retry>${i('rotate-cw')}Reintentar</button></div>`)).join(''):`<div class="empty">${ic('messages-square',I)}<h2>Pregúntale a tu material</h2><small>${c[2]=='Vacío'?'Usa tus materias y apuntes.':'El prototipo no incluye los mensajes guardados.'}</small></div><div class="sug">${['¿Qué es institución social?','¿Qué es homeostasis?','¿Qué es realidad aumentada?'].map(q=>`<button data-q="${q}">${q}</button>`).join('')}</div>`;v.scrollTop=v.scrollHeight}
+v.innerHTML=c[4].length?c[4].map((t,j)=>`<div class="msg me">${esc(t)}</div>`+(c[0]=='Ejemplo de conversación'&&j==0?`<div class="msg">${DEMO}<small>Respuesta de muestra</small><button class="btn" data-m="Copiar">Copiar</button><button class="btn" data-m="Guardar como apunte">Guardar como apunte</button></div>`:wait&&j==c[4].length-1?`<div class="msg dots" role="status" aria-label="Escribiendo"><i></i><i></i><i></i></div>`:`<div class="msg err"><b>No se pudo responder</b><small>La demostración no tiene IA conectada.</small><button data-retry>${i('rotate-cw')}Reintentar</button></div>`)).join(''):`<div class="empty">${ic('messages-square',I)}<h2>Pregúntale a tu material</h2><small>${c[2]=='Vacío'?'Usa tus materias y apuntes.':'La demostración no incluye los mensajes guardados.'}</small></div><div class="sug">${['¿Qué es institución social?','¿Qué es homeostasis?','¿Qué es realidad aumentada?'].map(q=>`<button data-q="${q}">${q}</button>`).join('')}</div>`;v.scrollTop=v.scrollHeight}
 let think=()=>{wait=1;draw();setTimeout(()=>{wait=0;if(chat!=null)draw()},1400)};
 let send=t=>{if(t.trim()&&!wait){CH[chat][4].push(t.trim());think()}};
 document.addEventListener('input',e=>{if(e.target.id=='vel'){rate=+e.target.value;e.target.style.setProperty('--v',(rate-5)/15*100+'%');vv.textContent=(rate/10).toFixed(1).replace('.',',')+'×'}});
@@ -215,7 +215,7 @@ const sel_=(t,a)=>`<label><small>${t}</small><select class="sl">${a.map(x=>`<opt
 const MS=()=>['Todas',...M.map(m=>m[0])],US=['Todas','Evaluación 1','Unidad 1','Unidad 2','Autoevaluación','Rasgos','Repaso general'];
 const opt=(t,a,on=0)=>`<small style="margin-top:10px">${t}</small><div class="chips">${a.map((x,k)=>`<button class="${k==on?'on':''}" data-c>${x}</button>`).join('')}</div>`;
 const repT=()=>`<button class="feat" data-z="Test rápido">${i('zap')}<span><b>Test rápido · 10 preguntas</b><small>Todas las materias, sin reloj</small></span>${i('chevron-right')}</button><h2>Arma tu test</h2><div class="card"><div class="two">${sel_('Materia',MS())}${sel_('Unidad',US)}</div>${opt('Tipo de pregunta',['V/F y opción múltiple','Solo V/F','Desarrollo','Todas']).replace('class="chips"','class="chips c2"')}<div id="cu">${opt('Cuántas preguntas',['5','10','20','Todas'],1)}</div>${opt('Tiempo · minutos',['Sin límite','5','10','20','30']).replace('class="chips"','class="chips c5"')}<label class="sw"><span><b>Pasar a la siguiente sola</b><small>Un segundo después de contestar</small></span><input type="checkbox" checked></label><small>V/F y opción múltiple se califican solas; las de desarrollo las calificas tú.</small></div><div style="text-align:center"><small>Último test: ${PG[3][3].split(': ')[1]} · </small><button class="pill off" data-hist>Ver historial</button></div><div class="dock"><button class="btn solid" data-z="Test">${i('play')}<span id="res">Empezar test · 10 preguntas</span></button></div>`;
-let repB=()=>`<div class="fb"><label class="find">${i('search')}<input placeholder="Buscar en mis preguntas" aria-label="Buscar en mis preguntas"></label><button class="ib" data-fil aria-label="Filtros y orden" aria-expanded="${fil}">${i(fil?'chevron-up':'sliders-horizontal')}</button><button class="ib" data-menu aria-label="Más opciones">${i('ellipsis-vertical')}</button></div><div class="scr">${['Todas 195','Vencidas y nuevas 195','Nuevas'].map((x,k)=>`<button class="pill ${k?'off':''}" data-m="${x}">${x}</button>`).join('')}</div>`+(fil?`<div class="card">${sel_('Materia',MS())}${sel_('Unidad',US)}${sel_('Orden',['Como las guardé'])}${opt('Tipo',['Todos 195','Desarrollo 114','V/F 34','Opción múltiple 47']).replace('class="chips"','class="chips c2"')}</div>`:(menu?`<div class="card flush">${[['square-plus','Nueva tarjeta V/F u opción múltiple'],['share-2','Compartir con mi grupo'],['download','Traer preguntas'],['copy','Buscar duplicadas'],['list-checks','Elegir varias']].map(x=>`<button class="row" data-m="${x[1]}">${i(x[0])}<div>${x[1]}</div></button>`).join('')}</div>`:'')+`<h2>195 preguntas · 7 materias<button class="pill" data-open>${abrir?'Cerrar':'Abrir'} todas</button></h2>`+[3,4,2,5,6,0,1].map(k=>{const n=(RM.find(r=>r[0]==k)||[])[2];return `<details class="card" ${abrir?'open':''}><summary><b>${M[k][0]}</b><small>${n?n+' preguntas · '+((RM.find(r=>r[0]==k)||[0,0])[1])+' para hoy':'Toca para abrir'} · 0 %</small></summary><small>El video no muestra las preguntas de esta lista.</small></details>`}).join(''));
+let repB=()=>`<div class="fb"><label class="find">${i('search')}<input placeholder="Buscar en mis preguntas" aria-label="Buscar en mis preguntas"></label><button class="ib" data-fil aria-label="Filtros y orden" aria-expanded="${fil}">${i(fil?'chevron-up':'sliders-horizontal')}</button><button class="ib" data-menu aria-label="Más opciones">${i('ellipsis-vertical')}</button></div><div class="scr">${['Todas 195','Vencidas y nuevas 195','Nuevas'].map((x,k)=>`<button class="pill ${k?'off':''}" data-m="${x}">${x}</button>`).join('')}</div>`+(fil?`<div class="card">${sel_('Materia',MS())}${sel_('Unidad',US)}${sel_('Orden',['Como las guardé'])}${opt('Tipo',['Todos 195','Desarrollo 114','V/F 34','Opción múltiple 47']).replace('class="chips"','class="chips c2"')}</div>`:(menu?`<div class="card flush">${[['square-plus','Nueva tarjeta V/F u opción múltiple'],['share-2','Compartir con mi grupo'],['download','Traer preguntas'],['copy','Buscar duplicadas'],['list-checks','Elegir varias']].map(x=>`<button class="row" data-m="${x[1]}">${i(x[0])}<div>${x[1]}</div></button>`).join('')}</div>`:'')+`<h2>195 preguntas · 7 materias<button class="pill" data-open>${abrir?'Cerrar':'Abrir'} todas</button></h2>`+[3,4,2,5,6,0,1].map(k=>{const n=(RM.find(r=>r[0]==k)||[])[2];return `<details class="card" ${abrir?'open':''}><summary><b>${M[k][0]}</b><small>${n?n+' preguntas · '+((RM.find(r=>r[0]==k)||[0,0])[1])+' para hoy':'Toca para abrir'} · 0 %</small></summary><small>No incluido en esta demostración.</small></details>`}).join(''));
 const HARD=[['¿Qué tipos de atención existen? Da un ejemplo de cada uno en…','Desarrollo de Procesos Cognitivos'],['¿Qué autor se asocia con el andamiaje y el currículo en espiral?','Desarrollo de Procesos Cognitivos'],['En el descubrimiento guiado, el docente…','Fundamentos de la Educación Física'],['Un foro donde se responde en diferido es comunicación…','TIC I'],['¿Cuál es la interrogante de la investigación?','Investigación I']];
 const PG=[['Constancia','calendar-check',G,'Mejor racha: 2 días'],['Esta semana','flag',I,'1 de 5 días de tu meta'],['Cómo vas','loader',B,'0 % dominado · por materia'],['Aciertos y tests','trending-up',C,'Último test: 70 %'],['Las que más te cuestan','brain',A,'5 preguntas para practicar']];
 const meter=(t,s,w)=>`<div class="card"><b>${t}</b><small>${s}</small><span class="track q" style="--w:${w}%;margin:6px 0 0"></span></div>`;
@@ -250,7 +250,7 @@ v.innerHTML=`<div class="card goal"><span class="ring" style="background:radial-
 const ficha=k=>{const m=M[k],[prof,w]=m[1].split(' · '),[f,h]=w.split(', ');
 return `<div class="hero subj" style="--h:${m[2]}"><small>Próxima clase</small><span class="big">${f}</span><small>${h} · en ${k<2?15:k<5?22:23} días</small></div>`
 +list([row('user',C,prof,k==5?'Suplente: Indira Bravo':'Contacto y atención')])
-+`<h2>Evaluaciones</h2>`+(EV[k]?list(EV[k].map(e=>row('clipboard-check',m[2],e[0],'Sin fecha',`<span class="pill">${e[1]} %</span>`))):`<div class="card center"><small>El prototipo no incluye las evaluaciones de esta materia.</small></div>`)
++`<h2>Evaluaciones</h2>`+(EV[k]?list(EV[k].map(e=>row('clipboard-check',m[2],e[0],'Sin fecha',`<span class="pill">${e[1]} %</span>`))):`<div class="card center"><small>La demostración no incluye las evaluaciones de esta materia.</small></div>`)
 +`<h2>Estudiar esta materia</h2><div class="two">`+tile('book-open',m[2],'Cuaderno',(k==4?3:2)+' hojas')+tile('layers',I,'Repasar',Q[k]?Q[k]+' preguntas':'Abrir preguntas')+`</div><div class="two" style="margin-top:8px">${btn('folder','Archivos')}${btn('message-square','Preguntar')}</div>`};
 let flt=0,day=9;
 const days={9:[0,1],16:[2,3,4],17:[5,6]};
@@ -294,7 +294,7 @@ if(t=='Copiar'){navigator.clipboard?.writeText(b.closest('.msg')?.childNodes[0]?
 if(t=='Pensar más'){const on=b.getAttribute('aria-pressed')!='true';b.setAttribute('aria-pressed',on);return avisa('Pensar más: '+(on?'activado':'desactivado'))}
 if(t=='Escuchar muestra'){if(!window.speechSynthesis)return avisa('Este navegador no tiene voz');const u=new SpeechSynthesisUtterance('Hola, soy la voz del narrador.');u.lang='es';u.rate=rate/10;speechSynthesis.cancel();return speechSynthesis.speak(u)}
 if(MENU.Ideas.includes(t)){cierra();if(chat!=null)send(t);return}
-if(t.startsWith('Borrar')){return hoja(t,'<div class="card">Es un prototipo: no se borra nada real.</div>'+ok('Entendido'))}
+if(t.startsWith('Borrar')){return hoja(t,'<div class="card">Es una demostración: no se borra nada real.</div>'+ok('Entendido'))}
 if(MENU[t])return hoja(t,list(MENU[t].map(x=>row('chevron-right',I,x,''))));
 if(t=='Apariencia')return hoja(t,'<button class="btn" data-th>Cambiar claro u oscuro</button>'+ok('Listo'));
 if(t=='Avisos y sonido')return hoja(t,['Aviso diario de repaso','Sonido del pomodoro'].map(x=>`<label class="card sw"><b>${x}</b><input type="checkbox"></label>`).join('')+ok('Guardar'));
@@ -331,7 +331,7 @@ const marcas=d=>am==1?(days[d]||[]).map(k=>M[k][2]):am==0&&[5,6,12].includes(d)?
 for(let d=1;d<=N;d++)c+=`<button class="d ${d==adia?'on':''}" data-ad="${d}" aria-label="${d} de ${m}" ${am==0&&d==25?'aria-current="date" style="text-decoration:underline"':''}>${d}<span>${marcas(d).map(h=>`<i style="background:${h}"></i>`).join('')}</span></button>`;
 const cl=am==1?days[adia]:null;
 return `<div class="card"><div class="qh"><button class="ib" data-am="-1" aria-label="Mes anterior" ${am<=0?'disabled':''}>${i('chevron-left')}</button><div><b>${m[0].toUpperCase()+m.slice(1)} ${f.getFullYear()}</b></div><button class="ib" data-am="1" aria-label="Mes siguiente" ${am>=2?'disabled':''}>${i('chevron-right')}</button></div><div class="month" style="margin-top:8px">${c}</div></div><h2>${adia} de ${m}${am==0&&adia==25?' · hoy':''}</h2>`
-+(cl?cl.map(cls).join(''):void_('calendar',marcas(adia).length?'Hay actividad':'Día libre',marcas(adia).length?'El prototipo no incluye el detalle de este día.':'No hay nada anotado.'))};
++(cl?cl.map(cls).join(''):void_('calendar',marcas(adia).length?'Hay actividad':'Día libre',marcas(adia).length?'La demostración no incluye el detalle de este día.':'No hay nada anotado.'))};
 
 /* Materias: notas y carrera */
 let nt=0;const PTS={3:30,6:30};
@@ -344,7 +344,7 @@ const S2=['Práctica Profesional I','Teoría y Práctica de la Motricidad Humana
 carV=()=>`<div class="hero"><span class="tag">En curso</span><small>Tu carrera</small><span class="big">Semestre 1</span> de 8<div class="steps">${[1,2,3,4,5,6,7,8].map(n=>`<span class="${n==1?'on':''}">${n}</span>`).join('')}</div><small>0 % aprobado · terminarías hacia 2031-1</small></div>`
 +sum([['En curso','26 créditos'],['Por cursar','189 créditos'],['Del plan','215 créditos']])
 +`<h2>Semestre por semestre</h2>`+['Primer','Segundo','Tercer','Cuarto','Quinto','Sexto','Séptimo','Octavo'].map((x,k)=>{const d=['7 materias · 26 créditos','8 materias · 30 créditos','8 materias · 28 créditos'][k],l=k==0?M.map(m=>m[0]):k==1?S2:[];
-return `<details class="card"><summary><b>${x} semestre</b><small>${d||'Toca para abrir'}${k?'':' · En curso'}</small></summary>${l.map(n=>`<small style="padding:4px 0">• ${n}</small>`).join('')||'<small>El video no muestra sus materias.</small>'}${k==1?'<small>Se ven 5 de 8 en el video.</small>':''}</details>`}).join('')
+return `<details class="card"><summary><b>${x} semestre</b><small>${d||'Toca para abrir'}${k?'':' · En curso'}</small></summary>${l.map(n=>`<small style="padding:4px 0">• ${n}</small>`).join('')||'<small>No incluido en esta demostración.</small>'}${k==1?'<small>Se ven 5 de 8 en el video.</small>':''}</details>`}).join('')
 +`<h2>Explorar</h2>`+list([row('list-plus',B,'Elegir de mi carrera','Agrega materias del plan'),row('scroll-text',V,'Reglamento UPEL','Consulta las normas'),row('calendar-clock',G,'Mi horario','Tus clases por día')]);
 
 /* Portafolio: ficha de archivo */
@@ -363,7 +363,7 @@ T['Prácticas']=['Mis prácticas','Horas, planificaciones y docente guía'];BK['
 
 /* Educación Física */
 let ef=2,res_='';
-P['Ed. Física']=['dumbbell',()=>`<div class="seg" style="flex-wrap:wrap">${[['Plan','clipboard'],['Pulso','heart'],['IMC','scale'],['Pruebas','timer'],['Equipos','users'],['Circuito','repeat']].map((x,k)=>`<button style="flex:1 0 33%" class="${k==ef?'on':''}" data-ef="${k}">${i(x[1])}${x[0]}</button>`).join('')}</div>`+(ef==2?`<div class="card">${fld('Peso (kg)','a')}${fld('Estatura (1,72 o 172)','b')}<button class="btn solid" data-calc>Calcular IMC</button></div>`:ef==4?`<div class="card">${fld('Cuántos estudiantes','a','numeric')}${fld('Cuántos equipos','b','numeric')}<button class="btn solid" data-calc>Armar equipos</button></div>`:ef==1?`<div class="card">${fld('Latidos contados en 15 segundos','a','numeric')}<button class="btn solid" data-calc>Calcular pulso</button></div>`:void_('construction','Por diseñar','El video no muestra esta pestaña.'))+(res_?`<div class="note" role="status">${i('calculator')}<span>${res_}</span></div>`:'')];
+P['Ed. Física']=['dumbbell',()=>`<div class="seg" style="flex-wrap:wrap">${[['Plan','clipboard'],['Pulso','heart'],['IMC','scale'],['Pruebas','timer'],['Equipos','users'],['Circuito','repeat']].map((x,k)=>`<button style="flex:1 0 33%" class="${k==ef?'on':''}" data-ef="${k}">${i(x[1])}${x[0]}</button>`).join('')}</div>`+(ef==2?`<div class="card">${fld('Peso (kg)','a')}${fld('Estatura (1,72 o 172)','b')}<button class="btn solid" data-calc>Calcular IMC</button></div>`:ef==4?`<div class="card">${fld('Cuántos estudiantes','a','numeric')}${fld('Cuántos equipos','b','numeric')}<button class="btn solid" data-calc>Armar equipos</button></div>`:ef==1?`<div class="card">${fld('Latidos contados en 15 segundos','a','numeric')}<button class="btn solid" data-calc>Calcular pulso</button></div>`:void_('construction','Por diseñar','No incluido en esta demostración.'))+(res_?`<div class="note" role="status">${i('calculator')}<span>${res_}</span></div>`:'')];
 T['Ed. Física']=['Educación Física','Plan de clase, pulso, IMC y pruebas'];BK['Ed. Física']='Herramientas';
 const calc=()=>{const n=id=>parseFloat((document.getElementById(id)?.value||'').replace(',','.')),a=n('a'),b=n('b'),dec=x=>x.toFixed(1).replace('.',',');
 if(ef==1)return a>0?`${Math.round(a*4)} latidos por minuto.`:'Escribe los latidos contados.';
@@ -399,7 +399,7 @@ let l=TQ.filter((q,k)=>(m=='Todas'||M[q[0]][0]==m)&&(u=='Todas'||UN[k]==u)&&(tip
 return {l:n=='Todas'?l:l.slice(0,+n||10),min}};
 start=(l,auto)=>{const c=l?{l,min:0}:elegidas(),o={l:c.l,k:0,a:[],auto,f:{},all:false,t:Date.now(),lim:c.min?Date.now()+c.min*6e4:0};return o};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b?.dataset.z)return;lastZ=b.dataset.z;
-if(lastZ=='Test'&&!elegidas().l.length){e.stopPropagation();avisa('El prototipo no tiene preguntas con ese filtro')}},true);
+if(lastZ=='Test'&&!elegidas().l.length){e.stopPropagation();avisa('La demostración no tiene preguntas con ese filtro')}},true);
 const reloj=()=>{const el=document.getElementById('reloj');if(!qz?.lim||qz.k>=qz.l.length)return;const s=Math.ceil((qz.lim-Date.now())/1000);
 if(s<=0){clearTimeout(qz.tm);qz.k=qz.l.length;draw();return avisa('Se acabó el tiempo')}if(el)el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 setInterval(reloj,1000);
@@ -413,7 +413,7 @@ repP=()=>{if(pg)return repP0();return `<div class="two" style="grid-template-col
 /* Banco: filtros rápidos y buscador */
 let bf=0;const repB0=repB;
 repB=()=>{let h=repB0().replace(/<button class="pill[^"]*" data-m="(Todas 195|Vencidas y nuevas 195|Nuevas)">[^<]*<\/button>/g,'').replace('<div class="scr"></div>',`<div class="scr">${['Todas 195','Vencidas y nuevas 195','Nuevas 146'].map((x,k)=>`<button class="pill ${k==bf?'':'off'}" data-bf="${k}" aria-pressed="${k==bf}">${x}</button>`).join('')}</div>`);
-if(bf==2&&!fil){h=h.replace('195 preguntas · 7 materias','146 de 195 preguntas');for(const [k,n] of [[3,25],[4,40]])h=h.replace(new RegExp(`(<b>${M[k][0]}</b><small>)[^<]*`),`$1${n} preguntas nuevas`);h=h.replace(/(<small>)\d+ preguntas · \d+ para hoy · 0 %|(<small>)Toca para abrir · 0 %/g,'<small>El video no muestra cuántas son nuevas')}return h};
+if(bf==2&&!fil){h=h.replace('195 preguntas · 7 materias','146 de 195 preguntas');for(const [k,n] of [[3,25],[4,40]])h=h.replace(new RegExp(`(<b>${M[k][0]}</b><small>)[^<]*`),`$1${n} preguntas nuevas`);h=h.replace(/(<small>)\d+ preguntas · \d+ para hoy · 0 %|(<small>)Toca para abrir · 0 %/g,'<small>No incluido en esta demostración.')}return h};
 document.addEventListener('input',e=>{if(e.target.getAttribute('aria-label')!='Buscar en mis preguntas')return;const n=x=>x.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();v.querySelectorAll('details').forEach(d=>d.hidden=!n(d.querySelector('b').textContent).includes(n(e.target.value)))});
 
 /* Estudiar: más opciones, voz y narrar */
@@ -482,7 +482,7 @@ const G9=[['Calentamiento','Actividades que preparan el cuerpo antes del esfuerz
 const nl=x=>x.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase(),esc9=x=>x.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const lista=()=>{const r=G9.filter(x=>nl(x[0]+' '+x[1]).includes(nl(busca)));return r.length?r.map(x=>`<div class="card"><b>${x[0]}</b><small>${x[1]}</small></div>`).join(''):void_('search-x','Sin resultados','Prueba con otra palabra o borra la búsqueda.')};
 P['Libro de consulta']=['book-marked',()=>`<input class="sl" id="b9" value="${esc9(busca)}" placeholder="Buscar un concepto" aria-label="Buscar un concepto"><div id="r9">${lista()}</div>`];
-P['Leer de una foto']=['camera',()=>`<div class="card">${foto?`<img src="${foto}" alt="Foto elegida" style="width:100%;border-radius:14px">`:''}<label class="btn solid" style="display:grid;place-items:center;min-height:48px">${foto?'Cambiar foto':'Tomar o elegir foto'}<input type="file" id="f9" accept="image/*" hidden></label></div>`+(est9==1?`<div class="card center" role="status"><b>Leyendo la foto…</b></div>`:est9==2?`<div class="card"><b>Texto de ejemplo</b><small>El prototipo todavía no lee la foto.</small><textarea class="sl" id="t9" rows="5" aria-label="Texto leído">${esc9(tx9)}</textarea><button class="btn solid" data-v9="copiar">Copiar texto</button></div>`:est9==3?void_('image-off','No se pudo abrir la foto','Elige otra imagen en formato JPG o PNG.'):'')];
+P['Leer de una foto']=['camera',()=>`<div class="card">${foto?`<img src="${foto}" alt="Foto elegida" style="width:100%;border-radius:14px">`:''}<label class="btn solid" style="display:grid;place-items:center;min-height:48px">${foto?'Cambiar foto':'Tomar o elegir foto'}<input type="file" id="f9" accept="image/*" hidden></label></div>`+(est9==1?`<div class="card center" role="status"><b>Leyendo la foto…</b></div>`:est9==2?`<div class="card"><b>Texto de ejemplo</b><small>La demostración todavía no lee la foto.</small><textarea class="sl" id="t9" rows="5" aria-label="Texto leído">${esc9(tx9)}</textarea><button class="btn solid" data-v9="copiar">Copiar texto</button></div>`:est9==3?void_('image-off','No se pudo abrir la foto','Elige otra imagen en formato JPG o PNG.'):'')];
 T['Leer de una foto']=['Leer de una foto','Pasa una hoja o pizarra a texto'];T['Libro de consulta']=['Libro de consulta','Conceptos de Educación Física'];BK['Leer de una foto']=BK['Libro de consulta']='Herramientas';
 const abrir9=abrir_;abrir_=(t,b)=>t=='Leer de una foto'||t=='Libro de consulta'?ir(t):abrir9(t,b);
 document.addEventListener('input',e=>{if(e.target.id=='b9'){busca=e.target.value;document.getElementById('r9').innerHTML=lista();window.lucide?.createIcons()}if(e.target.id=='t9')tx9=e.target.value});
@@ -498,8 +498,8 @@ const oscuro=matchMedia('(prefers-color-scheme:dark)');
 const seg10=(a,l,act)=>`<div class="seg">${l.map(x=>`<button data-${a}="${x[0]}" class="${x[0]==act?'on':''}" aria-pressed="${x[0]==act}">${x[1]}</button>`).join('')}</div>`;
 const aj={'Apariencia':()=>`<div class="card"><b>Tema</b>${seg10('tema',[['auto','Automático'],['claro','Claro'],['oscuro','Oscuro']],tema)}</div><div class="card"><b>Tamaño de letra</b>${seg10('letra',[[1,'Normal'],[1.1,'Grande'],[1.2,'Más grande']],letra)}</div>`,
 'Avisos y sonido':()=>[['rep','Aviso diario de repaso'],['ent','Entregas un día antes'],['pom','Sonido del pomodoro']].map(x=>`<label class="card sw"><b>${x[1]}</b><input type="checkbox" role="switch" data-av="${x[0]}" ${av[x[0]]?'checked':''}></label>`).join('')+`<div class="card"><b>Hora del aviso</b><input class="sl" type="time" data-av="hora" value="${av.hora}" aria-label="Hora del aviso"></div>`,
-'Ayuda':()=>[['¿Cómo agrego una tarea?','Toca el botón más en la parte de arriba.'],['¿Los avisos no llegan a tiempo?','En el teléfono, permite las notificaciones y quita el ahorro de batería para Mi Aula.'],['¿Se guarda lo que escribo?','En este prototipo no: se pierde al recargar.']].map(x=>`<details class="card"><summary style="min-height:32px"><b>${x[0]}</b></summary><small>${x[1]}</small></details>`).join(''),
-'Acerca de la app':()=>`<div class="card center">${ic('graduation-cap','#6b72e0')}<h2>Mi Aula UPEL</h2><small>Prototipo del rediseño, versión 10. Hecha para estudiar Educación Física.</small></div>`};
+'Ayuda':()=>[['¿Cómo agrego una tarea?','Toca el botón más en la parte de arriba.'],['¿Los avisos no llegan a tiempo?','En el teléfono, permite las notificaciones y quita el ahorro de batería para Mi Aula.'],['¿Se guarda lo que escribo?','En esta demostración no: se pierde al recargar.']].map(x=>`<details class="card"><summary style="min-height:32px"><b>${x[0]}</b></summary><small>${x[1]}</small></details>`).join(''),
+'Acerca de la app':()=>`<div class="card center">${ic('graduation-cap','#6b72e0')}<h2>Mi Aula UPEL</h2><small>Demostración de la app. Hecha para estudiar Educación Física.</small></div>`};
 const ver10=t=>{hoja(t,aj[t]()+ok('Listo'));window.lucide?.createIcons()};
 const abrir10=abrir_;abrir_=(t,b)=>aj[t]?ver10(t):abrir10(t,b);
 const ponTema=()=>document.documentElement.toggleAttribute('data-d',tema=='oscuro'||tema=='auto'&&oscuro.matches);
@@ -533,9 +533,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 if(d.tupc){tu.pc=d.tupc=='0';tu.tab=0;draw()}else if(d.tutab){tu.tab=+d.tutab;draw()}
 else if(d.tu){const t=d.tu;
 if(t.startsWith('Elegir una'))return hoja('Voy a estudiar',M.map(m=>`<button class="btn" data-ok="Elegida: ${m[0]}">${m[0]}</button>`).join('')),window.lucide?.createIcons();
-if(t=='Revisar devolución')return avisa(tu.v.resp.trim()?'Prototipo: la devolución no se procesa':'Pega primero la respuesta');
+if(t=='Revisar devolución')return avisa(tu.v.resp.trim()?'Demostración: la devolución no se procesa':'Pega primero la respuesta');
 if(t=='Copiar pedido de examen'){const n=+tu.v.n;if(!(n>=1&&n<=40))return avisa('Escribe de 1 a 40 preguntas')}
-avisa(t=='Guardar notas'?'Notas guardadas hasta recargar':'Prototipo: acción simulada')}});
+avisa(t=='Guardar notas'?'Notas guardadas hasta recargar':'Demostración: acción simulada')}});
 </script><script>
 /* v12 · A02: Respaldo */
 let ultimo='22 dic 2026 8:07 p. m.';
@@ -549,9 +549,9 @@ P.Respaldo=['shield-check',()=>`<div class="card"><b>Tus datos están solo en es
 T.Respaldo=['Respaldo','Protege tus datos'];BK.Respaldo='Ajustes';
 const abrir12=abrir_;abrir_=(t,b)=>t=='Respaldo'?(BK.Ajustes||(BK.Ajustes='Hoy'),ir('Respaldo')):abrir12(t,b);
 document.addEventListener('click',e=>{const t=e.target.closest('button')?.dataset.rs;if(!t)return;
-if(t.startsWith('Borrar'))return hoja(t,'<div class="card">Es un prototipo: no se borra nada real.</div>'+ok('Entendido')),window.lucide?.createIcons();
+if(t.startsWith('Borrar'))return hoja(t,'<div class="card">Es una demostración: no se borra nada real.</div>'+ok('Entendido')),window.lucide?.createIcons();
 if(t=='Respaldar ahora'){ultimo='hoy (simulado)';draw();return avisa('Respaldo simulado: no se guardó ningún archivo')}
-avisa('Prototipo: acción simulada')});
+avisa('Demostración: acción simulada')});
 </script><script>
 /* v13 · A03: Exportar e importar */
 const EX='Exportar e importar';
@@ -563,7 +563,7 @@ P[EX]=['arrow-left-right',()=>'<h2>Traer a la app</h2>'+list([ex('file-up','Impo
 +`<div class="card"><b>Paquetes de contenido</b><small>Opcionales: se agregan a las materias que ya tienes y no tocan lo que escribiste.</small><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><small>Agregar el paquete de mis preguntas base</small><button class="btn" data-ex="Agregar paquete" style="width:auto;padding:0 14px">Agregar</button></div></div>`];
 T[EX]=[EX,'Excel, PDF y calendario'];BK[EX]='Ajustes';
 const abrir13=abrir_;abrir_=(t,b)=>t==EX?(BK.Ajustes||(BK.Ajustes='Hoy'),ir(EX)):abrir13(t,b);
-document.addEventListener('click',e=>{const t=e.target.closest('button')?.dataset.ex;if(t)avisa(t+': simulado en el prototipo')});
+document.addEventListener('click',e=>{const t=e.target.closest('button')?.dataset.ex;if(t)avisa(t+': simulado en la demostración')});
 </script><script>
 /* v14 · A04: Convertir a PDF */
 const CV='Convertir a PDF';
@@ -578,8 +578,8 @@ P[CV]=['file-down',()=>'<div class="card"><b>Las primeras, sin internet</b><smal
 T[CV]=[CV,'Convierte archivos a PDF, con o sin internet'];
 const abrir14=abrir_;abrir_=(t,b)=>{if(t!=CV&&t!='Convertir')return abrir14(t,b);BK[CV]=tab==CV?BK[CV]:tab;ir(CV)};
 document.addEventListener('click',e=>{const t=e.target.closest('button')?.dataset.cv;if(!t)return;
-if(t=='clave')return hoja('Clave de iLovePDF','<div class="card">Es un prototipo: aquí no se pide ni se guarda ninguna clave.</div>'+ok('Entendido')),window.lucide?.createIcons();
-avisa('Conversión simulada en el prototipo')});
+if(t=='clave')return hoja('Clave de iLovePDF','<div class="card">Es una demostración: aquí no se pide ni se guarda ninguna clave.</div>'+ok('Entendido')),window.lucide?.createIcons();
+avisa('Conversión simulada en la demostración')});
 </script><script>
 /* v15 · A05: Acerca de la app (texto transcrito del video) */
 const AC='Acerca de la app';let acTab=0,acUpd=false;
@@ -656,7 +656,7 @@ T[AC]=[AC,''];BK[AC]='Ajustes';
 const abrir15=abrir_;abrir_=(t,b)=>t==AC?(BK.Ajustes||(BK.Ajustes='Hoy'),acTab=0,ir(AC)):abrir15(t,b);
 document.addEventListener('change',e=>{if(e.target.id=='acUpd'){acUpd=e.target.checked;draw()}});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-if(b.dataset.actab){acTab=+b.dataset.actab;draw();v.scrollTop=0}else if(b.dataset.ac)avisa(b.dataset.ac+': simulado en el prototipo')});
+if(b.dataset.actab){acTab=+b.dataset.actab;draw();v.scrollTop=0}else if(b.dataset.ac)avisa(b.dataset.ac+': simulado en la demostración')});
 </script><script>
 /* v16 · A06: Licencia y planes */
 const LP='Licencia y planes';
@@ -677,7 +677,7 @@ P[UP]=['school',()=>`<div class="card" style="display:block"><b>UPEL, extensión
 T[UP]=[UP,''];BK[UP]='Ajustes';
 const abrir17=abrir_;abrir_=(t,b)=>t==UP?(BK.Ajustes||(BK.Ajustes='Hoy'),ir(UP)):abrir17(t,b);
 document.addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.up;if(!k)return;
-avisa(k=='Ubicación'?'Mapa simulado en el prototipo':k=='Esta es mi institución'?'Prueba: no se guarda ningún cambio':k+': su pantalla no sale en el video')});
+avisa(k=='Ubicación'?'Mapa simulado en la demostración':k=='Esta es mi institución'?'Prueba: no se guarda ningún cambio':k+': su pantalla no sale en el video')});
 </script>
 <script>
 /* v18 · A08: Así quedó tu aula (paso 8 de 8) */
@@ -753,7 +753,7 @@ P[PR]=['wand-sparkles',()=>`<div class="card"><small>Aquí preparas el pedido bi
 +prIn('un','Unidad (opcional)')+prIn('tema','Tema del trabajo')
 +`<label style="display:block"><small>Cuartillas</small>${prIn('cu','Cuartillas','numeric')}</label>`+prSw('apa','APA 7 (si no, Manual UPEL)')
 +`<button class="btn" data-prb="mas" aria-expanded="${pr.mas}">${i('chevron-down')}Más opciones</button>`
-+(pr.mas?'<div class="card"><small>Prototipo: el contenido de «Más opciones» no sale en el video.</small></div>':'')
++(pr.mas?'<div class="card"><small>No incluido en esta demostración.</small></div>':'')
 +prSw('fotos','Incluir las fotos de la pizarra de esta materia')
 +prIn('ins','Instrucciones adicionales (opcional)')
 +`<button class="btn solid" data-prb="gen">${i('sparkles')}Generar prompt</button>`
@@ -787,7 +787,7 @@ let ay='';
 const ayFila=(k,n,t,s)=>`<button class="row" data-ay="${k}">${i(n)}<div><b>${t}</b><small>${s}</small></div>${i('chevron-right')}</button>`;
 const ayGuia=[['Materias y notas','Entra a una materia para ver sus unidades. Al anotar una nota escribes lo que sacaste de lo que vale esa evaluación.'],['¿Y si saco...?','En una materia, toca «¿Y si saco...?» para probar notas sin guardarlas.'],['Cuadernos','Un cuaderno por materia. Resalta con los botones de color y crea preguntas de repaso con lo amarillo.'],['Entregas y calendario','Anota lo que debes llevar y míralo todo junto en Agenda › Mes. En Hoy ves lo que tienes por hacer.'],['Asistencia','En Agenda › Semana, bajo cada clase ya dada, marca «Asistí» o «Falté».'],['Respaldo','Ajustes › Respaldo: guarda una copia y súbela a Drive. Si pierdes el teléfono, es lo único que te salva.']];
 aj['Ayuda']=()=>ay=='guia'?`<div class="card"><h2>Guía rápida</h2>${ayGuia.map(x=>`<p><b>${x[0]}</b><small style="display:block">${x[1]}</small></p>`).join('')}<button class="btn solid" data-ay="">Entendido</button></div>`
-:ay=='avisos'?`<div class="card"><b>¿Los avisos no llegan a tiempo?</b><small style="display:block">Prototipo: lo que abre esta opción no sale en el video.</small><button class="btn" data-ay="">Volver</button></div>`
+:ay=='avisos'?`<div class="card"><b>¿Los avisos no llegan a tiempo?</b><small style="display:block">No incluido en esta demostración.</small><button class="btn" data-ay="">Volver</button></div>`
 :`<div class="card">${ayFila('guia','circle-help','Guía rápida','Cómo sacarle el jugo a la app')}</div><div class="card">${ayFila('avisos','bell','¿Los avisos no llegan a tiempo?','Toca para ver qué hacer')}</div><div class="card"><b>Mi Aula Académica no es una app oficial de la UPEL</b><small style="display:block">La hizo un estudiante para su propia carrera. Funciona sin internet, sin cuentas y sin publicidad.</small><small style="display:block">Versión 2.1.345</small></div>`;
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-ay]');if(!b)return;ay=b.dataset.ay;ver10('Ayuda')});
 </script>
@@ -807,7 +807,7 @@ if(flt==1){while(c.nextSibling)c.nextSibling.remove();
 c.insertAdjacentHTML('afterend',evs.map(e=>`<button class="ev" style="--e:${e[6]}" data-m="${e[3]}"><time>${e[0]}<small>${e[1]}</small></time><div><b>${e[2]}</b><small>${e[3]} · ${e[4]} %</small><em>En ${e[5]} días</em></div></button>`).join('')+btn('list','Ver todas las evaluaciones')+'<h2>Clases por fecha</h2>'+upcoming())}
 c.outerHTML=agB01();return d.innerHTML};
 flt=1;
-document.addEventListener('click',e=>{if(e.target.closest('[data-ent]'))avisa('Prototipo: la pantalla de entregas no sale en el video')});
+document.addEventListener('click',e=>{if(e.target.closest('[data-ent]'))avisa('No incluido en esta demostración.')});
 </script>
 <script>
 /* v25 · B02: Portafolio (capturas 0:53, 4:50 y 4:54) */
@@ -829,20 +829,20 @@ const f=PF.find(x=>x[0]==pm),l=Object.keys(DOC).filter(k=>DOC[k].m==pm&&(!pu||DO
 return crumbB('Portafolio','raiz')+(pu?crumbB(M[pm][0],'materia'):'')+`<h2 style="margin-top:0">${pu||M[pm][0]}</h2>`+buscar()
 +(l.length?`<small style="margin:0 2px 8px">${pl(l.length,'archivo')}</small>`:'')
 +l.map(k=>`<button class="row file card" data-m="${k}">${icoD(DOC[k].t)}<div><b>${k}</b><small>11 dic 2026 · ${DOC[k].kb} · ${DOC[k].t}</small></div></button>`).join('')+nada
-+(l.length<total?`<div class="card center"><small>El video no muestra ${l.length?'los otros '+(total-l.length)+' archivos':'sus archivos'}.</small></div>`:'')
-+(!f?`<div class="card center"><small>El video no muestra la carpeta de esta materia.</small></div>`:'')
++(l.length<total?`<div class="card center"><small>Sin ejemplos de ${l.length?'los otros '+(total-l.length)+' archivos':'sus archivos'}.</small></div>`:'')
++(!f?`<div class="card center"><small>No incluido en esta demostración.</small></div>`:'')
 +`<div style="display:flex;flex-wrap:wrap;gap:8px">${[['plus','Agregar o abrir','solid'],['calendar-days','Mi horario',''],['gavel','Reglamento UPEL','']].map(x=>btn(...x).replace('class="btn','style="width:auto;padding:0 14px" class="btn')).join('')}</div>`};
 P.Archivo[1]=()=>{const d=DOC[file];return `<div class="card goal">${icoD(d.t)}<span><b>${file}</b><span class="pill">${d.t}</span></span></div><div class="card">${[['Materia',M[d.m][0]],['Unidad',d.u],['Fecha','11 dic 2026'],['Tamaño',d.kb]].map(x=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:5px 0"><small>${x[0]}</small><b style="text-align:right">${x[1]}</b></div>`).join('')}</div>`+btn('file-text','Abrir aquí','solid')+`<div class="two" style="margin-top:8px">${btn('share-2','Compartir')}${btn('folder','Ver su carpeta')}${btn('pencil','Datos')}${btn('copy','Duplicar')}</div><div style="height:8px"></div>`+btn('trash-2','Borrar archivo')};
 const abrir25=abrir_;abrir_=(t,b)=>{
 if(t=='Ver su carpeta'){pm=DOC[file].m;pu=DOC[file].u;return ir('Materias',3)}
 if(t=='Archivos'&&sel!=null){pm=sel;pu=null;return ir('Materias',3)}
 if(t=='Portafolio'){pm=pu=null}
-if(t=='Reglamento UPEL'){hoja(t,'<div class="card"><small>Prototipo: el video no muestra esta pantalla.</small></div>'+ok('Cerrar'));return window.lucide?.createIcons()}
+if(t=='Reglamento UPEL'){hoja(t,'<div class="card"><small>No incluido en esta demostración.</small></div>'+ok('Cerrar'));return window.lucide?.createIcons()}
 return abrir25(t,b)};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
 if(d.go!=null||(d.s!=null&&tab=='Materias')){if(pm!=null){pm=pu=null;if(tab=='Materias'&&sub==3)draw()}return}
 if(d.pm!=null){pm=+d.pm;pu=null}else if(d.pf=='raiz'){pm=pu=null}else if(d.pf=='materia'){pu=null}
-else{if(d.pf=='filtros'){hoja('Filtros','<div class="card"><small>Prototipo: el video no muestra las opciones de «Filtros».</small></div>'+ok('Cerrar'));window.lucide?.createIcons()}return}
+else{if(d.pf=='filtros'){hoja('Filtros','<div class="card"><small>No incluido en esta demostración.</small></div>'+ok('Cerrar'));window.lucide?.createIcons()}return}
 draw();v.scrollTop=0});
 </script>
 <style>.hx mark{background:#ffe566;color:#222}.sm{display:flex;gap:11px;align-items:center;width:100%;text-align:left}.sm>span:nth-child(2){flex:1}.sm.on{border:2px solid var(--p)}.compacta .row{padding:2px 10px}.compacta .row small{display:none}.tools{display:flex;justify-content:space-around;position:sticky;bottom:0}.tools button{min-width:44px;font-weight:800}.ley{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;font-size:.75rem;margin:4px 0 10px}.ley i{display:inline-block;width:7px;height:7px;border-radius:7px;margin-right:4px}.month .d.fin{background:var(--l);border-radius:10px}.month .d.on{background:linear-gradient(145deg,#2a2f95,#6d55d6);color:#fff;border-radius:10px}
@@ -859,9 +859,9 @@ const nada26=t=>`<div class="card center"><small>${t}</small></div>`;
 const fila_26=(h,k)=>`<button class="row" data-h26="${k}">${i('file-text')}<div><b>${h.t}</b><small>${h.f}</small></div>${h.tag?`<span class="pill">${h.tag}</span>`:''}${i('chevron-right')}</button>`;
 const nuevas_26={};
 const hojas_26=m=>[...(m==0?HS_26:[]),...(nuevas_26[m]||[])];
-const buscar_26=()=>{const q=simp_26(busca_26),r=[];M.forEach((m,k)=>hojas_26(k).forEach((h,j)=>{if(simp_26(h.t+' '+(txt[k+'-'+j]??(k==0&&j==0?PAN:''))).includes(q))r.push(`<button class="row" data-h26="${j}" data-m26="${k}">${i('file-text')}<div><b>${h.t}</b><small>${m[0]} · ${h.f}</small></div></button>`)}));return r.length?`<div class="card flush">${r.join('')}</div>`:nada26('Sin resultados en las hojas visibles del prototipo.')};
+const buscar_26=()=>{const q=simp_26(busca_26),r=[];M.forEach((m,k)=>hojas_26(k).forEach((h,j)=>{if(simp_26(h.t+' '+(txt[k+'-'+j]??(k==0&&j==0?PAN:''))).includes(q))r.push(`<button class="row" data-h26="${j}" data-m26="${k}">${i('file-text')}<div><b>${h.t}</b><small>${m[0]} · ${h.f}</small></div></button>`)}));return r.length?`<div class="card flush">${r.join('')}</div>`:nada26('Sin resultados en las hojas de la demostración.')};
 const sems_26=['Primer','Segundo','Tercer','Cuarto','Quinto','Sexto','Séptimo','Octavo'];
-const lista_26=()=>busca_26?buscar_26():sems_26.map((n,k)=>`<button class="card sm ${k?'':'on'}" data-s26="${k+1}" aria-expanded="${k?sem==k+1:abre_26}"><span class="pill">${k+1}</span><span><b>${n} semestre</b>${k?'':'<small>7 cuadernos · 15 hojas</small><span class="pill">En curso</span>'}</span>${i((k?sem==k+1:abre_26)?'chevron-up':'chevron-down')}</button>`+(!k&&abre_26?`<div class="card flush">${ORD_26.map(j=>row(MI[j],M[j][2],M[j][0],CNT_26[j]+(CNT_26[j]==1?' hoja':' hojas')).replace('data-m="','data-nb="'+j+'" data-x="')).join('')}</div>`:'')+(k&&sem==k+1?nada26('El video no muestra los cuadernos de este semestre.'):'')).join('');
+const lista_26=()=>busca_26?buscar_26():sems_26.map((n,k)=>`<button class="card sm ${k?'':'on'}" data-s26="${k+1}" aria-expanded="${k?sem==k+1:abre_26}"><span class="pill">${k+1}</span><span><b>${n} semestre</b>${k?'':'<small>7 cuadernos · 15 hojas</small><span class="pill">En curso</span>'}</span>${i((k?sem==k+1:abre_26)?'chevron-up':'chevron-down')}</button>`+(!k&&abre_26?`<div class="card flush">${ORD_26.map(j=>row(MI[j],M[j][2],M[j][0],CNT_26[j]+(CNT_26[j]==1?' hoja':' hojas')).replace('data-m="','data-nb="'+j+'" data-x="')).join('')}</div>`:'')+(k&&sem==k+1?nada26('No incluido en esta demostración.'):'')).join('');
 const tope_26=()=>`<input class="sl" id="b26" value="${busca_26.replace(/"/g,'&quot;')}" placeholder="Buscar en tus hojas" aria-label="Buscar en tus hojas">`+btn('list-filter','Filtrar hojas');
 cuaV=()=>tope_26()+`<div id="l26">${lista_26()}</div>`;
 const nbAnt=nbV;
@@ -873,14 +873,14 @@ v.innerHTML=seg([['Cuadernos','book'],['Narrador','volume-2'],['Preguntar','mess
 +btn('pencil','Escribir hoja nueva','solid').replace('data-m="Escribir hoja nueva"','data-n26')
 +`<div class="chips">${['Recientes','Antiguas','Etiqueta'].map((x,k)=>`<button class="${k==ord_26?'on':''}" data-o26="${k}">${x}</button>`).join('')}<button data-c26 aria-label="Cambiar vista" aria-pressed="${comp_26}">${i('rows-2')}</button></div>`
 +(known.length?`<div class="card flush ${comp_26?'compacta':''}">${known.map(x=>fila_26(...x)).join('')}</div>`:'')
-+(nb?nada26('El video no muestra las hojas de este cuaderno.'):'')+btn('pencil','Modificar materia')}</div>`;return}
++(nb?nada26('No incluido en esta demostración.'):'')+btn('pencil','Modificar materia')}</div>`;return}
 const key=nb+'-'+hj,h=hojas_26(nb)[hj],t=txt[key]??(nb==0&&hj==0?PAN:''),w=t.trim()?t.trim().split(/\s+/).length:0;
 hd.innerHTML=`<button class="btn solid" data-hjx style="width:auto;padding:0 18px">${i('check')}Listo</button><div></div><button class="ib" data-m="Opciones de la hoja" aria-label="Opciones de la hoja">${i('ellipsis-vertical')}</button>`;
 v.innerHTML=`<small>${h.f} · se guarda solo · <span id="pal">${w}</span> palabras · <span id="cu26">${cuart_26(w)}</span> cuart.</small><div class="seg"><button data-vp="0" class="${vp?'':'on'}">Escribir</button><button data-vp="1" class="${vp?'on':''}">Vista previa</button></div>`
 +(vp?`<div class="card hx" style="white-space:pre-wrap"><h2>${esc(h.t)||'Sin título'}</h2><div style="font-size:${hpLetra}px">${esc(t)||'Hoja vacía.'}</div></div>`
 :`<input class="sl" id="t26" value="${esc(h.t).replace(/"/g,'&quot;')}" placeholder="Título" aria-label="Título"><textarea class="sl" data-tx="${key}" rows="15" placeholder="Escribe aquí…" style="padding:12px;font-size:${hpLetra}px">${esc(t)}</textarea><div class="card tools">${[['highlighter','Resaltar'],['square','Cuadro'],['type','Texto'],['ellipsis','Más']].map(x=>`<button data-k26="${x[1]}" aria-label="${x[1]}">${i(x[0])}</button>`).join('')}</div>`)};
 const cuart_26=w=>w?(w/(+hp.palabras||250)).toFixed(1):'0';
-const abrir26=abrir_;abrir_=(t,b)=>{if(['Filtrar hojas','Modificar materia','Opciones del cuaderno'].includes(t)){hoja(t,nada26('Prototipo: el video no muestra esta pantalla.')+ok('Cerrar'));return window.lucide?.createIcons()}return abrir26(t,b)};
+const abrir26=abrir_;abrir_=(t,b)=>{if(['Filtrar hojas','Modificar materia','Opciones del cuaderno'].includes(t)){hoja(t,nada26('No incluido en esta demostración.')+ok('Cerrar'));return window.lucide?.createIcons()}return abrir26(t,b)};
 document.addEventListener('input',e=>{const x=e.target;if(x.id=='b26'){busca_26=x.value;if(busca_26){l26.innerHTML=buscar_26();window.lucide?.createIcons()}else{draw();b26.focus()}}
 else if(x.id=='t26')hojas_26(nb)[hj].t=x.value;else if(x.dataset.tx&&window.cu26)cu26.textContent=cuart_26(x.value.trim()?x.value.trim().split(/\s+/).length:0)});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -889,13 +889,13 @@ if(d.s26){if(d.s26=='1')abre_26=!abre_26;else sem=sem==+d.s26?1:+d.s26}
 else if(d.h26!=null){if(d.m26!=null)nb=+d.m26;hj=+d.h26;vp=false;busca_26=''}
 else if('n26'in d){const l=nuevas_26[nb]??=[];l.push({t:'',f:'25 dic 2026',o:25});hj=hojas_26(nb).length-1;vp=false}
 else if(d.o26)ord_26=+d.o26;else if('c26'in d)comp_26=!comp_26;
-else if(d.k26)return avisa('Prototipo: «'+d.k26+'» no aplica cambios');else return;
+else if(d.k26)return avisa('Demostración: «'+d.k26+'» no aplica cambios');else return;
 draw();v.scrollTop=0});
 draw();
 
 /* ===== v27: B04 Chat ===== */
 let pend=null,ideas=false;
-const PRUEBA='Respuesta de prueba: este prototipo no tiene IA conectada.';
+const PRUEBA='Respuesta de prueba: esta demostración no tiene IA conectada.';
 const corta=()=>{if(pend){clearInterval(pend.t);pend=null}};
 think=()=>{const c=CH[chat],j=c[4].length-1;corta();if(c[5])delete c[5][j];pend={c,j,n:0};
 pend.t=setInterval(()=>{const p=pend;p.n+=2;if(p.n>=PRUEBA.length+20){(p.c[5]??={})[p.j]=PRUEBA;corta();if(CH[chat]==p.c)draw()}else{const e=document.getElementById('st');if(e){e.textContent=PRUEBA.slice(0,p.n);v.scrollTop=v.scrollHeight}}},90);draw()};
@@ -909,7 +909,7 @@ return `<div class="msg me">${esc(t)}</div>`+(c[0]=='Saludo y ayuda'&&j==0?`<div
 :r?iaCard('Asistente con IA',`<p>${esc(r)}</p>`,`<button class="acc" data-m="Copiar">${i('copy')}Copiar</button><button class="acc" data-m="Guardar como apunte">${i('file-plus')}Guardar como apunte</button>`)
 :j==c[4].length-1?`<div class="espera"><small>Sin respuesta.</small><button data-retry="${j}">Reintentar</button></div>`:'')}).join('')
 :(c[2]=='Vacío'?`<div class="sug">${['Institución social','Homeostasis','Realidad aumentada','Barrera de aprendizaje'].map(q=>`<button data-q="¿Qué es ${q}?">¿Qué es ${q}?</button>`).join('')}</div>`:'')
-+`<div class="empty">${ic('messages-square',I)}<h2>Pregúntale a tu material</h2><small>${c[2]=='Vacío'?'Escribe una duda abajo. La IA te responde y puede usar tus materias y apuntes.':'El prototipo no incluye los mensajes guardados.'}</small></div>`;
++`<div class="empty">${ic('messages-square',I)}<h2>Pregúntale a tu material</h2><small>${c[2]=='Vacío'?'Escribe una duda abajo. La IA te responde y puede usar tus materias y apuntes.':'La demostración no incluye los mensajes guardados.'}</small></div>`;
 let q=document.getElementById('ideas');if(!q){q=document.createElement('section');q.id='ideas';q.className='sug';cm.prepend(q)}
 q.hidden=!ideas||!!mio;q.innerHTML=MENU.Ideas.map(x=>`<button data-q="${x}">${x}</button>`).join('');
 const b=cm.querySelector('[data-m="Ideas"]');b.textContent=ideas?'Ideas ▴':'Ideas ▾';b.setAttribute('aria-expanded',ideas);b.classList.toggle('on',ideas);
@@ -956,7 +956,7 @@ const an30=p=>`<span class="an30" style="--p30:${p}" role="img" aria-label="${p}
 carV=()=>`<div class="card car">${an30(39)}<div><b>Clases del semestre</b><small>19 de 49 clases dadas</small></div></div>
 <div class="card"><div class="car">${an30(0)}<div><small>Tu carrera</small><b>1.er semestre en curso</b><small>de la carrera aprobada</small></div></div><div class="cr30">${[[0,'créditos cursados'],[26,'créditos en curso'],[189,'créditos por cursar'],[215,'créditos del plan']].map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join('')}</div></div>`
 +[[7,26],[8,30],[8,28],[6,26],[9,30],[7,26],[7,26],[6,23]].map((d,k)=>{const l=k==0?M.map(m=>m[0]):k==1?S2:[];
-return `<details class="card"><summary><b>${sems_26[k]} semestre</b><small>${d[0]} materias · ${d[1]} créditos${k?'':' · En curso'}</small></summary>${l.map(n=>`<small style="padding:4px 0">• ${n}</small>`).join('')||'<small>El video no muestra sus materias.</small>'}${k==1?'<small>Se ven 5 de 8 en el video.</small>':''}</details>`}).join('')
+return `<details class="card"><summary><b>${sems_26[k]} semestre</b><small>${d[0]} materias · ${d[1]} créditos${k?'':' · En curso'}</small></summary>${l.map(n=>`<small style="padding:4px 0">• ${n}</small>`).join('')||'<small>No incluido en esta demostración.</small>'}${k==1?'<small>Se ven 5 de 8 en el video.</small>':''}</details>`}).join('')
 +`<h2>Explorar</h2>`+list([row('list-plus',B,'Elegir de mi carrera','Agrega materias del plan'),row('scroll-text',V,'Reglamento UPEL','Consulta las normas'),row('calendar-clock',G,'Mi horario','Tus clases por día')]);
 const draw30=draw;draw=()=>{draw30();if(tab=='Materias'&&sub==2&&sel==null)hd.querySelector('[data-m="Agregar"]')?.remove()};
 /* v31 · B08: Constancia, Esta semana e historial del test */
@@ -965,8 +965,8 @@ repP=()=>{if(pg!=1&&pg!=2)return repP31();
 const h=`<div style="display:flex;align-items:center;gap:8px"><button class="ib" data-pg="0" aria-label="Volver a Progreso">${i('arrow-left')}</button><h2 style="margin:0">${PG[pg-1][0]}</h2></div>`;
 if(pg==2)return h+`<div class="card"><div style="display:flex;align-items:center;gap:14px"><span class="ring" style="background:radial-gradient(var(--c) 58%,transparent 60%),conic-gradient(#4f59d6 20%,var(--l) 0)">1/5</span><span style="flex:1"><b style="display:block">1 día de repaso</b><small style="color:#4f59d6;font-weight:700">Te faltan 4 días</small></span><button class="ib" aria-label="Ajustar meta" data-meta>${i('sliders-horizontal')}</button></div><h2>Próximos días</h2><small>No tienes nada que venza en los próximos 7 días.</small></div>`;
 const x=repP31(),a=x.indexOf('<div class="card">');
-return h+x.slice(a).replace('<div class="qh">','<b>Calendario</b><div class="qh">').replace(/<small role="status">([^<]*)<\/small><\/div><small>/,`<small><span style="color:#1f8f66">■</span> Hoy: 0 repasos &nbsp; <span style="color:#1f8f6655">■</span> Ayer: 0</small><small role="status" style="display:block">${dia==25?'':'$1'}</small><small>`).replace(/<\/small>$/,'</small></div><div class="card"><h2 style="margin-top:0">Repasos por día (14)</h2><small>Prototipo: el contenido de esta sección no se ve en el video.</small></div>')};
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('hist'in b.dataset){sub=3;pg=4;draw();v.scrollTop=0}else if('meta'in b.dataset)avisa('Prototipo: esta pantalla no sale en el video')});
+return h+x.slice(a).replace('<div class="qh">','<b>Calendario</b><div class="qh">').replace(/<small role="status">([^<]*)<\/small><\/div><small>/,`<small><span style="color:#1f8f66">■</span> Hoy: 0 repasos &nbsp; <span style="color:#1f8f6655">■</span> Ayer: 0</small><small role="status" style="display:block">${dia==25?'':'$1'}</small><small>`).replace(/<\/small>$/,'</small></div><div class="card"><h2 style="margin-top:0">Repasos por día (14)</h2><small>No incluido en esta demostración.</small></div>')};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('hist'in b.dataset){sub=3;pg=4;draw();v.scrollTop=0}else if('meta'in b.dataset)avisa('No incluido en esta demostración.')});
 document.addEventListener('click',e=>{if(e.target.closest('[data-horario]'))ir('Agenda',1)});
 /* v33 · C02: Notas según el video */
 let verPts=true;const notas33=notasV;
@@ -983,7 +983,7 @@ for(let d=1;d<=N;d++){const finde=[0,6].includes(new Date(f.getFullYear(),f.getM
 const dia=new Date(f.getFullYear(),f.getMonth(),adia),cl=clasesDe(dia),e=ev(adia);
 return `<div class="qh"><button class="ib" data-am="-1" aria-label="Mes anterior" ${am<=0?'disabled':''}>${i('chevron-left')}</button><div><b>${Mm} ${f.getFullYear()}</b></div><button class="ib" data-am="1" aria-label="Mes siguiente" ${am>=2?'disabled':''}>${i('chevron-right')}</button></div><div class="ley">${[['Clase',I],['Evaluación',A],['Especial',G],['Entrega',R]].map(x=>`<span><i style="background:${x[1]}"></i>${x[0]}</span>`).join('')}</div><div class="card"><div class="month">${c}</div></div><h2>${'Domingo Lunes Martes Miércoles Jueves Viernes Sábado'.split(' ')[dia.getDay()]} ${adia} de ${m}${am==0&&adia==25?' · hoy':''}</h2>`
 +(e?`<div class="card"><b>${e[0]}</b><small style="display:block">${e[1]}</small></div>`:'')+cl.map(cls).join('')
-+(e||cl.length?'':`<small>${marcas(adia).length?'Prototipo: el detalle de este día no se ve en el video.':'Nada este día.'}</small>`)};
++(e||cl.length?'':`<small>${marcas(adia).length?'No incluido en esta demostración.':'Nada este día.'}</small>`)};
 const draw34=draw;draw=()=>{draw34();if(tab=='Agenda'&&sub==2&&sel==null)hd.querySelector('[data-m="Agregar"]')?.remove()};
 draw();
 
